@@ -47,7 +47,7 @@ The batch limit protects one model call; it is never a per-run throughput limit.
    python scripts/job_market_tracker.py pending --limit 30 --output /home/howis/.cache/job-market-tracker/pending.json
    ```
 
-4. If `jobs` is non-empty, read `references/scoring-contract.md` and score every supplied record, including obvious exclusions. Write `/home/howis/.cache/job-market-tracker/scores.json` with the `write_file` tool as an object containing the exact pending payload `run_id` and a `scores` array. Cron runs cannot approve shell heredocs, `python -c`, or `execute_code`; do not use those mechanisms. Do not invent missing evidence; record it under `uncertainties`.
+4. If `jobs` is non-empty, read `references/scoring-contract.md` and score every supplied record, including obvious exclusions. Before overwriting an existing scores.json, read its full current contents with `read_file` (continue through all pages if truncated). Repeat this before each batch overwrite so Hermes can verify the current file. Write `/home/howis/.cache/job-market-tracker/scores.json` with the `write_file` tool as an object containing the exact pending payload `run_id` and a `scores` array. Cron runs cannot approve shell heredocs, `python -c`, or `execute_code`; do not use those mechanisms. Do not invent missing evidence; record it under `uncertainties`.
 
 5. Apply the batch:
 
