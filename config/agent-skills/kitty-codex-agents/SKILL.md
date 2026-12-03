@@ -11,7 +11,7 @@ For an authorized delegated coding task, complete the launch preflight and open
 an interactive agent. Do not launch merely to edit this skill, discuss the
 workflow, or inspect an existing tab.
 
-Keep GPT-6 Astra as coordinator and explicitly launch GPT-6.1 Sol for execution
+Keep GPT-6.2 Astra as coordinator and explicitly launch GPT-6.2 Sol for execution
 and review, unless the user selects another model. Start with `high` effort for
 substantial implementation or review; use a lower supported effort for narrow
 mechanical work. Verify the actual model and effort in the TUI before sending
@@ -84,7 +84,7 @@ when assigning work or resuming a task.
 4. Launch interactive Codex directly:
 
    ```bash
-   kitty @ launch --match "window_id:$coordinator_window_id" --type=tab --tab-title "$agent_name" --var "hermes_agent=$agent_name" --cwd "$worktree_path" --env PATH=/home/howis/.local/bin:$PATH --hold /usr/bin/codex --model gpt-6.1-sol --config 'model_reasoning_effort="high"'
+   kitty @ launch --match "window_id:$coordinator_window_id" --type=tab --tab-title "$agent_name" --var "hermes_agent=$agent_name" --cwd "$worktree_path" --env PATH=/home/howis/.local/bin:$PATH --hold /usr/bin/codex --model gpt-6.2-sol --config 'model_reasoning_effort="high"'
    ```
 
 5. Fetch the screen to handle startup or trust prompts, then send the narrow task:

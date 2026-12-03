@@ -12,7 +12,7 @@ kitty @ launch --match "window_id:$coordinator_window_id" --type=tab \
   --cwd /home/howis/git/driver-shield-codex-auth \
   --env PATH=/home/howis/.local/bin:$PATH \
   --hold \
-  /usr/bin/codex --model gpt-6.1-sol --config 'model_reasoning_effort="high"'
+  /usr/bin/codex --model gpt-6.2-sol --config 'model_reasoning_effort="high"'
 ```
 
 Verify with `kitty @ ls` that the returned child window belongs to the same OS window as the coordinator. Then verify the Codex TUI is open and ready for input:

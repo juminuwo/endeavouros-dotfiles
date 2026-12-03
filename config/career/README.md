@@ -9,17 +9,23 @@ The launcher opens the private Obsidian Career folder and loads this extension. 
 - Arrows / j,k: select; Tab or 1–4: Discover, Shortlist, Applications, Dismissed.
 - Enter: action menu; /: text filter; f: role-family filter; v: expanded detail.
 - g: agent prompt filter — describe roles, edit the prompt, reapply, search thoroughly or clear it.
-- a: discuss; s: shortlist; d: dismiss; u: restore; p: prepare draft.
+- c: tailor CV and discuss in a dedicated Kitty tab; a: discuss; s: shortlist; d: dismiss; u: restore; p: prepare draft.
 - o: open listing or draft; m: confirm already applied; r: reload saved data.
 - ?: help; Esc/q: chat; Ctrl+Alt+C or `/career`: return to the board.
 
-The first ordering favours Senior DS titles, then other DS, applied science and MLE. Scores within those groups are historical tracker scores, not fresh fit judgments. The agent checks requirements when discussing/preparing; it cannot infer live vacancy status solely from an HTTP 200 response.
+Newest posted is the default order, with undated roles last. Press **h** to toggle the past 24 hours (source posting date, UTC), or **t** to switch to relevance. Relevance ordering favours Senior DS titles, then other DS, applied science and MLE. Scores within those groups are historical tracker scores, not fresh fit judgments. The agent checks requirements when discussing/preparing; it cannot infer live vacancy status solely from an HTTP 200 response.
 
 Press **s** to save a role, then **2** to find it in Shortlist, including after restarting. Preparing a draft moves it to **3 — Applications**. Filters apply to every destination: clear **g**, **/** and **f** filters if a saved role seems missing.
 
+## Tailor a CV
+
+Press **c** on a vacancy or select **Tailor CV & discuss** from Enter. The first visit to an active role starts a Codex discussion using the career-search tailoring workflow. It checks the listing, loads your master CV and evidence, and saves a complete draft under `Applications/<job-id>/CV-vNNN.md`. The Applications board picks up the saved draft. The reply leads with whether to apply and why, and links the generated PDF in `~/Documents/CVs/temp/`. Discuss revisions in the same tab. Say **I applied** to file the submitted version in `~/Documents/CVs/` and record the submission.
+
+Press **c** again to focus the open tab or resume its conversation after closing it. Each Career root and job has its own Codex working directory under `$XDG_STATE_HOME/career/codex` (default `~/.local/state/career/codex`). Codex manages the conversation history. Kitty remote control must be available through `KITTY_LISTEN_ON`. The original **p** action still prepares a broader application pack.
+
 ## Agent prompt filter
 
-Press **g** and describe what you want, e.g. “Look for forecasting roles, including tangential work in demand, capacity and inventory planning.” Quick search uses existing titles, listing summaries, fit notes and location/pay/work-pattern information for all active and saved roles in one selection request, then checks candidates against cached descriptions/excerpts. It generates no extra summaries. Roles missing both a meaningful summary and fit notes always reach description checking, even if the selector omits them. It does not require a literal title match, collect new vacancies or verify live listings. Roles with insufficient evidence may appear as **uncertain** rather than invented matches. Each included role displays a direct/related/tangential/uncertain label and reason. Direct matches sort first.
+Press **g** and describe what you want, e.g. “Look for forecasting roles, including tangential work in demand, capacity and inventory planning.” Quick search uses existing titles, listing summaries, fit notes and location/pay/work-pattern information for all active and saved roles in one selection request, then checks candidates against cached descriptions/excerpts. It generates no extra summaries. Roles missing both a meaningful summary and fit notes always reach description checking, even if the selector omits them. It does not require a literal title match, collect new vacancies or verify live listings. Roles with insufficient evidence may appear as **uncertain** rather than invented matches. Each included role displays a direct/related/tangential/uncertain label and reason. Direct matches sort first in relevance order.
 
 A separate structured request reads count/range, different-company and random-sampling instructions. Final curation applies these after all cached and fresh assessments, including thin-evidence roles. For bounded random requests, quick selection can use a diverse reserve pool capped at three times the requested maximum, plus thin-evidence roles; ordinary searches remain broad. Random sampling draws companies uniformly first when distinct companies are requested, then a role within each company. Company identity uses case/whitespace normalization only; missing/unknown companies cannot establish distinctness. A range returns up to its maximum. If fewer than its minimum are found, the board reports the checked-candidate shortage and suggests thorough search. It never fills the result with nonmatches. Counts apply to the agent result before other board filters. Cached Reapply preserves the same random set; changed evidence/prompt/mode or model can produce a fresh sample.
 
@@ -42,7 +48,7 @@ The backend serializes writes with a stable sidecar flock and checks observed pe
 ## Development
 
 - `node --test config/career/test_*.mjs`
-- `python -m unittest discover -s config/career -p 'test_backend.py'`
+- `python -m unittest discover -s config/career -p 'test_*.py'`
 - `CAREER_ROOT=/path/to/copied-fixture config/bin/career --offline`
 
 Use fixture vaults for stateful UI tests. Real inventory may be used for read-only smoke checks. Extension modules use packages provided by the installed Pi runtime; no project npm install is necessary. The launcher is linked by dotbot. Pi is a portable AUR dependency in the repository package list.

@@ -23,15 +23,18 @@ export class CareerScreen {
   invalidate() { this.filter.invalidate?.(); }
   dispose() { this.disposed = true; }
   redraw() { if (!this.disposed) this.tui.requestRender(); }
+  updateJobs(jobs: any[]) {
+    this.jobs = jobs.map((job:any)=>({...job,title:clean(job.title)||'Untitled role',company:clean(job.company)||'Unknown company',location:clean(job.location)}));
+  }
   setData(data: any) {
-    this.jobs = data.jobs.map((job:any)=>({...job,title:clean(job.title)||'Untitled role',company:clean(job.company)||'Unknown company',location:clean(job.location)}));
+    this.updateJobs(data.jobs);
     this.updated = clean(data.inventory_updated_at ?? data.updated_at);
     this.busy = false;
     this.error = false;
-    this.notice = data.warning || (this.state.semantic?.active ? 'Prompt matches first. g changes or clears the agent filter.' : 'Senior DS first. Browse with ↓ / ↑, then Enter for actions.');
+    this.notice = data.warning || 'Browse with ↓ / ↑, then Enter for actions.';
     this.normalise(); this.redraw();
   }
-  items() { return filtered(this.jobs, tabs[this.state.tab], this.state.query, this.state.lane, this.state.semantic); }
+  items() { return filtered(this.jobs, tabs[this.state.tab], this.state.query, this.state.lane, this.state.semantic, this.state.newest !== false, this.state.recent); }
   normalise() {
     const list = this.items();
     const found = list.findIndex(j => j.id === this.state.id);
@@ -77,6 +80,12 @@ export class CareerScreen {
       this.state.index = 0; this.state.id = undefined; this.scroll = 0; this.detail = false;
       this.normalise(); this.redraw(); return;
     }
+    if (data === 't' || data === 'h') {
+      if (data === 't') this.state.newest = this.state.newest === false;
+      else this.state.recent = !this.state.recent;
+      this.state.index = 0; this.state.id = undefined; this.scroll = 0;
+      this.normalise(); this.redraw(); return;
+    }
     if (data === 'f') {
       const lanes = ['All roles', 'Data science', 'ML / applied science'];
       this.state.lane = lanes[(lanes.indexOf(this.state.lane) + 1) % lanes.length];
@@ -92,7 +101,7 @@ export class CareerScreen {
       }
       this.redraw(); return;
     }
-    const keys:any = {s:'shortlist', d:'dismiss', u:'restore', a:'ask', p:'prepare', o:'open', r:'refresh', m:'applied'};
+    const keys:any = {s:'shortlist', d:'dismiss', u:'restore', a:'ask', c:'cv', p:'prepare', o:'open', r:'refresh', m:'applied'};
     if (matchesKey(data,'return')) void this.run('menu');
     else if (keys[data]) void this.run(keys[data]);
   }
@@ -105,6 +114,7 @@ export class CareerScreen {
     add(`${job.location || 'Location unknown'}${job.workplace ? ' · '+job.workplace : ''}`, 'muted');
     add(`Salary: ${typeof job.salary === 'object' && job.salary ? JSON.stringify(job.salary) : job.salary || 'not published'}`, 'muted');
     add(`Your status: ${job.status}   Listing: ${job.lifecycle}`, job.lifecycle === 'active' ? 'success' : 'warning');
+    add(`Posted: ${job.posted_at || 'unknown'}`, 'muted');
     add(`Last seen: ${job.last_seen?.slice(0,10) || 'unknown'} — verify before applying`, 'muted');
     const match=this.state.semantic?.active && this.state.semantic.matches[job.id];
     if (match) { lines.push('');add(`Prompt match: ${match.level}${this.state.semantic.assessed[job.id] !== (job.evidence_hash || '') ? ' (older evidence; reapply)' : ''}`, match.level==='uncertain'?'warning':'accent');add(match.reason); }
@@ -145,7 +155,7 @@ export class CareerScreen {
     const pending=unassessedCount(this.jobs,semantic);
     const label=semantic?.active ? `${pending ? `${pending} new/changed — reapply · ` : ''}${semantic.prompt}` : semantic?.prompt ? `off (last: ${semantic.prompt})` : 'off';
     line(th.fg(semantic?.active?'accent':'muted',` g Agent filter: ${label}`));
-    line(th.fg('dim', ` Vault profile loaded on discussion · Inventory ${this.updated?.slice(0,16).replace('T',' ') || 'not loaded'}`));
+    line(th.fg('dim', ` t Sort: ${this.state.newest === false ? 'relevance' : 'latest posted'} · h Posted: ${this.state.recent ? 'past 24h' : 'any time'} · Inventory ${this.updated?.slice(0,16).replace('T',' ') || 'not loaded'}`));
     if (this.help) {
       for (const s of [
         ' Find work without remembering prompts or file names.', '',
@@ -154,6 +164,7 @@ export class CareerScreen {
         ' g  Agent filter: edit, reapply, thorough search, clear',
         ' Includes direct, related, tangential and uncertain matches.',
         ' Enter  Show all actions        v  Expand details (↑/↓ scroll)',
+        ' c  Tailor CV & discuss in a role tab',
         ' a  Discuss fit / ask anything  p  Prepare application draft',
         ' s  Shortlist                   d  Dismiss     u  Restore',
         ' o  Open listing or draft       m  Mark applied (confirmation)',
@@ -182,7 +193,8 @@ export class CareerScreen {
       let left='';
       if (j) {
         const chosen = j.id === selected?.id;
-        const label = `${chosen ? '›' : ' '} ${j.company}  ${j.title}`;
+        const date = this.state.newest === false ? '' : (j.posted_at?.slice(0,10) || 'Undated') + '  ';
+        const label = `${chosen ? '›' : ' '} ${date}${j.company}  ${j.title}`;
         left = th.fg(chosen ? 'accent' : 'text',chosen ? th.bold(label) : label);
         if (chosen) left = th.bg('selectedBg',left);
       } else if (!list.length && row===1) left = th.fg('muted', ' No roles here. g: agent filter · /: text filter · Tab: section.');
@@ -194,7 +206,7 @@ export class CareerScreen {
     }
     line(th.fg('borderMuted','─'.repeat(w)));
     line(th.fg(this.error ? 'error' : this.busy ? 'warning' : 'success',' '+this.notice));
-    line(th.fg('muted',` ${list.length ? this.state.index+1 : 0}/${list.length} roles   Enter Actions   a Ask   s Shortlist   p Prepare   v Details`));
+    line(th.fg('muted',` ${list.length ? this.state.index+1 : 0}/${list.length} roles   Enter Actions   c Tailor CV   a Ask   s Shortlist   p Prepare   v Details`));
     line(th.fg('dim',' g Agent filter   / Text   f Role family   ? Help   Esc Chat   Ctrl+Alt+C Reopen'));
     return out;
   }

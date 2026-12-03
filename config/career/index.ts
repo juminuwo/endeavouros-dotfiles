@@ -5,12 +5,16 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { homedir } from 'node:os';
-import { randomUUID } from 'node:crypto';
+import { watchFile, unwatchFile } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { createHash, randomUUID } from 'node:crypto';
 import { CareerScreen, FilterProgress } from './ui.ts';
 import { clearFilter, restoreSessionView } from './prompt-filter.mjs';
 import { fastFilter, diskCache } from './fast-filter.mjs';
 import { clean, capability, safeUrl, saveAndReload, repairAndReload } from './model.mjs';
 
+const runFile = promisify(execFile);
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(process.env.CAREER_ROOT || join(homedir(),'Documents/online-personal/Personal/Career'));
 function backend(args: string[], input?: any, signal?: AbortSignal): Promise<any> {
@@ -34,6 +38,15 @@ function backend(args: string[], input?: any, signal?: AbortSignal): Promise<any
     child.stdin.on('error',()=>{});
     child.stdin.end(input ? JSON.stringify(input) : undefined);
   });
+}
+async function openCV(job:any) {
+  if(!process.env.KITTY_LISTEN_ON) throw new Error('Open career in Kitty to launch a role tab.');
+  const identity=createHash('sha256').update('codex\0'+root+'\0'+job.id).digest('hex');
+  const title='CV · '+clean(job.company)+' · '+clean(job.title);
+  await runFile('kitty',['@','--to',process.env.KITTY_LISTEN_ON,'launch','--type=tab',
+    '--focus-existing','var:career_role='+identity,'--var','career_role='+identity,
+    '--tab-title',title,'--cwd',root,'--env','CAREER_ROOT='+root,
+    join(here,'cv-session'),job.id,job.lifecycle==='active'?'draft':'discuss'],{timeout:10000});
 }
 function openExternal(target:string) {
   return new Promise<void>((done,fail)=>{
@@ -65,7 +78,7 @@ export default function career(pi: ExtensionAPI) {
   });
   const result=(data:any) => ({content:[{type:'text' as const,text:JSON.stringify(data)}],details:data});
   const widget=(ctx:ExtensionContext) => ctx.ui.setWidget('career',[
-    selected ? `Career · ${clean(selected.company)} · ${clean(selected.title)}` : 'Career · Senior Data Scientist first',
+    selected ? `Career · ${clean(selected.company)} · ${clean(selected.title)}` : 'Career · Data science and ML engineering',
     'Ctrl+Alt+C  Browse roles     /career  Open board     Esc  Stop agent response',
   ]);
 
@@ -78,6 +91,12 @@ export default function career(pi: ExtensionAPI) {
     try {
       const outcome:any=await ctx.ui.custom((tui:any,theme:any,_kb:any,done:any)=>{
         const screen=new CareerScreen(tui,theme,state,done,async(action:string,job:any,view:CareerScreen)=>{
+          if(action==='cv') {
+            if(!job) throw new Error('Select a vacancy first.');
+            await openCV(job);
+            view.notice='Role conversation opened in Kitty.';
+            return;
+          }
           if(action==='refresh') {
             const refreshed=await repairAndReload(()=>backend(['refresh-board']),()=>backend(['list']));
             view.setData(refreshed.data);
@@ -107,6 +126,29 @@ export default function career(pi: ExtensionAPI) {
           }
         });
         void backend(['list']).then(data=>screen.setData(data)).catch(e=>{screen.busy=false;screen.error=true;screen.notice=clean(e.message);screen.redraw();});
+        const statePath=join(root,'data','career-workspace.json');
+        let pending=false, loading=false;
+        const reload=async()=>{
+          pending=true;
+          if(loading) return;
+          loading=true;
+          try {
+            while(pending && !screen.disposed) {
+              pending=false;
+              const data=await backend(['list']);
+              if(!screen.disposed) {
+                // A board action may have committed while this snapshot was loading.
+                const newer=new Map(screen.jobs.map(j=>[j.id,j]));
+                screen.updateJobs(data.jobs.map((j:any)=>(newer.get(j.id)?.revision ?? -1)>j.revision ? newer.get(j.id) : j));
+                screen.normalise();screen.redraw();
+              }
+            }
+          } catch(e:any) {if(!screen.disposed){screen.notice=clean(e.message);screen.redraw();}}
+          finally {loading=false;}
+        };
+        watchFile(statePath,{interval:750,persistent:false},reload);
+        const dispose=screen.dispose.bind(screen);
+        screen.dispose=()=>{unwatchFile(statePath,reload);dispose();};
         return screen;
       });
       pi.appendEntry('career-view',state);
@@ -119,11 +161,15 @@ export default function career(pi: ExtensionAPI) {
       widget(ctx);
       let kind=outcome.kind;
       if(kind==='menu') {
-        const choices=['Agent prompt filter…','Discuss fit / ask a question','Prepare application draft','Shortlist','Dismiss','Restore to Discover','Open listing','Open latest draft','Mark applied','Back to roles'];
+        const choices=['Tailor CV & discuss','Agent prompt filter…','Discuss fit / ask a question','Prepare application draft','Shortlist','Dismiss','Restore to Discover','Open listing','Open latest draft','Mark applied','Back to roles'];
         const choice=await ctx.ui.select(`${selected.company} · ${selected.title}`,choices);
-        kind=({'Agent prompt filter…':'agent-filter','Discuss fit / ask a question':'ask','Prepare application draft':'prepare','Shortlist':'shortlist','Dismiss':'dismiss','Restore to Discover':'restore','Open listing':'listing','Open latest draft':'draft','Mark applied':'applied'} as any)[choice || ''] || 'back';
+        kind=({'Tailor CV & discuss':'cv','Agent prompt filter…':'agent-filter','Discuss fit / ask a question':'ask','Prepare application draft':'prepare','Shortlist':'shortlist','Dismiss':'dismiss','Restore to Discover':'restore','Open listing':'listing','Open latest draft':'draft','Mark applied':'applied'} as any)[choice || ''] || 'back';
       }
       if(kind==='agent-filter') {await agentFilter(ctx);opening=false;return await board(ctx);}
+      if(kind==='cv') {
+        try {await openCV(selected);} catch(error:any) {ctx.ui.notify(clean(error.message),'error');}
+        opening=false;return await board(ctx);
+      }
       if(kind==='ask' || kind==='prepare') {
         let question='Assess this role against my saved profile. Explain fit, gaps and questions worth checking. Do not conduct an interview or repeat career intake.';
         if(kind==='ask') {
@@ -227,7 +273,10 @@ export default function career(pi: ExtensionAPI) {
     ...presentation('context'),
     description:'Read a role and the saved vault profile. Use the selected job ID; do not ask the user to repeat career history.',
     parameters:Type.Object({job_id:Type.String()}),
-    async execute(_id,params,signal) {return result(await backend(['context',params.job_id],undefined,signal));},
+    async execute(_id,params,signal) {
+      const context=await backend(['context',params.job_id],undefined,signal);
+      return result(context);
+    },
   });
   pi.registerTool({
     name:'career_listing',label:'Check role listing',

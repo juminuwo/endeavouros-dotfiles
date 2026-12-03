@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Open or resume a Codex conversation scoped to one Career root and role."""
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import subprocess
+import sys
+
+
+def previous_thread(workspace):
+    # Query Codex's own history so closing a tab mid-turn needs no exit marker.
+    with subprocess.Popen(['codex', 'app-server'], stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, text=True) as server:
+        def send(message):
+            server.stdin.write(json.dumps(message) + '\n')
+            server.stdin.flush()
+
+        def request(number, method, params):
+            send(dict(id=number, method=method, params=params))
+            for line in server.stdout:
+                reply = json.loads(line)
+                if reply.get('id') == number:
+                    if 'error' in reply:
+                        raise RuntimeError(str(reply['error']))
+                    return reply['result']
+            raise RuntimeError('Codex closed before returning role history.')
+
+        def timeout(*_):
+            raise TimeoutError('Codex role history lookup timed out.')
+
+        signal.signal(signal.SIGALRM, timeout)
+        signal.alarm(15)
+        try:
+            request(1, 'initialize', {'clientInfo': {'name': 'career', 'version': '1'}})
+            send({'method': 'initialized'})
+            rows = request(2, 'thread/list', {'cwd': str(workspace), 'sourceKinds': ['cli'],
+                                               'currentAccountOnly': True, 'limit': 1})['data']
+            return rows[0]['id'] if rows else None
+        finally:
+            signal.alarm(0)
+            server.terminate()
+
+
+def main():
+    job = sys.argv[1]
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,127}', job):
+        raise ValueError('Invalid Career role ID.')
+    if not shutil.which('codex'):
+        raise RuntimeError('Install Codex CLI to open the tailoring tab.')
+    os.umask(0o077)
+    root = Path(os.environ['CAREER_ROOT']).resolve()
+    here = Path(__file__).resolve().parent
+    key = hashlib.sha256(os.fsencode(root)).hexdigest()
+    state = Path(os.environ.get('XDG_STATE_HOME') or Path.home() / '.local/state')
+    workspace = (state / 'career/codex' / key / job).resolve()
+    workspace.mkdir(parents=True, exist_ok=True)
+    with (workspace / 'session.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError('This role already has an open Codex tab.') from None
+        skill = here.parent / 'agent-skills/career-search/SKILL.md'
+        instructions = (here / 'cv-session.md').read_text()
+        (workspace / 'AGENTS.md').write_text(
+            f'# Career CV discussion\n\nRole ID: {job}\nCareer root: {root}\n'
+            f'Career backend: {here / "backend.py"}\nCareer-search skill: {skill}\n\n' + instructions)
+        os.chdir(workspace)
+        thread = previous_thread(workspace)
+        pdf_root = Path.home() / 'Documents/CVs'
+        (pdf_root / 'temp').mkdir(parents=True, exist_ok=True)
+        args = ['codex', '-C', str(workspace), '--add-dir', str(root), '--add-dir', str(pdf_root)]
+        if thread:
+            args.extend(['resume', thread])
+        elif sys.argv[2:3] == ['draft'] and not any((root / 'Applications' / job).glob('CV-v*.md')):
+            args.append(f'Use $career-search to tailor my CV for {job}. Save the complete first draft '
+                        'using the Career backend and generate its PDF. Tell me whether you would apply and why.')
+        os.set_inheritable(lock.fileno(), True)
+        os.execvp('codex', args)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError) as error:
+        sys.exit(str(error))

@@ -29,6 +29,35 @@ class BackendTests(unittest.TestCase):
             for key in ('job-a', 'job-b')}}
         self.write_inventory()
 
+    def test_cv_versions_coexist_with_pack_and_replay_only_same_artifact(self):
+        self.pack()
+        payload = dict(content=CONTENT, expected='draft', expected_revision=1, request_id='one')
+        save = lambda: self.b.mutate('job-a', pack=payload, cv=True)
+        self.assert_error('request_conflict', save)
+        payload['request_id'] = 'cv-1'
+        first = save()
+        self.assertEqual(first['pack_path'], 'Applications/job-a/CV-v001.md')
+        self.assertEqual(save()['pack_path'], first['pack_path'])
+        payload['request_id'] = 'cv-2'
+        self.assert_error('conflict', save)
+        payload['expected_revision'] = 2
+        self.assertTrue(save()['pack_path'].endswith('CV-v002.md'))
+        self.assertTrue(self.job()['pack_path'].endswith('CV-v002.md'))
+        index = (self.root / 'Applications/job-a/job-a.md').read_text()
+        for version in ('CV-v001', 'CV-v002', 'Application-v001'):
+            self.assertIn(version, index)
+
+    def test_country_only_adzuna_is_hidden_from_discovery_candidates(self):
+        for row in self.inventory['jobs'].values():
+            row.update(location='UK', sources=[{'source': 'adzuna'}])
+        self.inventory['jobs']['job-b']['user']['status'] = 'shortlisted'
+        self.write_inventory()
+        self.assertTrue(self.job()['uk_location_unverified'])
+        self.assertEqual([j['id'] for j in self.b.filter_candidates()['jobs']], ['job-b'])
+        self.inventory['jobs']['job-a']['location'] = 'London, UK'
+        self.write_inventory()
+        self.assertFalse(self.job()['uk_location_unverified'])
+
     def write_inventory(self):
         self.b.inventory_path.write_text(json.dumps(self.inventory))
 

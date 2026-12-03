@@ -11,6 +11,19 @@ Git workspace and may not auto-load. The root guide has stale `imoto_labs/`
 and Career layout references: use `Imoto Labs/` and `Personal/Career/`, and
 inspect the target directory before choosing a new location.
 
+## Opening notes — explicit requests only
+
+Creating, updating, exporting or syncing a note does not authorise opening or
+focusing it. Finish with a link unless the user explicitly asks to open it.
+An earlier request to open another note is not continuing permission.
+
+“Open in Obsidian” means a **new tab in an existing window for the target
+vault**, never a new window or app launch. Follow “Open a note on i3” in the `obsidian-cli` skill to focus the vault window
+and open the note through its Quick Switcher. If no matching window exists or its state
+cannot be established, report that the note is saved but not opened. Launching
+Obsidian or creating a window requires an explicit request for that action.
+Do not fall back to `xdg-open`, an Obsidian URI, a desktop launcher or a browser.
+
 ## Official skills
 
 Use the relevant upstream skill alongside this local context. Their canonical

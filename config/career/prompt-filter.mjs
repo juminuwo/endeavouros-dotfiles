@@ -2,7 +2,7 @@ import {validResultConstraints} from './result-constraints.mjs';
 import {clean} from './model.mjs';
 import {FilterOutputError,parseJSON,validatedResponse} from './filter-response.mjs';
 export const relevance = {direct:0, related:1, tangential:2, uncertain:3, none:4};
-export const eligible = job => job.lifecycle === 'active' || !['unseen','reviewed'].includes(job.status);
+export const eligible = job => (job.lifecycle === 'active' && !job.duplicate_of && !job.uk_location_unverified) || !['unseen','reviewed'].includes(job.status);
 export function restoreFilter(value) {
   if (!value || typeof value.active !== 'boolean' || typeof value.prompt !== 'string' || value.prompt.length>4000 ||
       !value.matches || typeof value.matches !== 'object' || Array.isArray(value.matches) ||

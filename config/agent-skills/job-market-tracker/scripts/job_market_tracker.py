@@ -41,6 +41,8 @@ QUERY_FAMILIES = [
     "Senior Applied Scientist",
     "Senior Machine Learning Engineer",
     "Senior Data Scientist",
+    "Data Scientist",
+    "Machine Learning Engineer",
     "Lead Data Scientist",
     "Machine Learning Scientist",
     "Computer Vision Engineer",
@@ -213,6 +215,13 @@ class Tracker:
             raise RuntimeError(f"credentials file permissions must be 0600: {self.credentials_path}")
         return load_json(self.credentials_path, {})
 
+    def search_queries(self) -> list[str]:
+        queries = list(self.config.get("queries", QUERY_FAMILIES))
+        for title in ("Data Scientist", "Machine Learning Engineer"):
+            if f"Senior {title}" in queries and title not in queries:
+                queries.append(title)
+        return queries
+
     def collect_adzuna(self, creds: dict[str, Any]) -> list[dict[str, Any]]:
         auth = creds.get("adzuna", {})
         if not auth.get("app_id") or not auth.get("app_key"):
@@ -220,7 +229,7 @@ class Tracker:
         results: list[dict[str, Any]] = []
         seen: set[str] = set()
         base = "https://api.adzuna.com/v1/api/jobs/gb/search/1"
-        for query in self.config.get("queries", QUERY_FAMILIES):
+        for query in self.search_queries():
             params = {
                 "app_id": auth["app_id"],
                 "app_key": auth["app_key"],
@@ -266,7 +275,7 @@ class Tracker:
         seen: set[str] = set()
         detail_limit = int(self.config.get("limits", {}).get("reed_detail_requests", 80))
         base = "https://www.reed.co.uk/api/1.0/search"
-        for query in self.config.get("queries", QUERY_FAMILIES):
+        for query in self.search_queries():
             params = {"keywords": query, "locationName": "United Kingdom", "resultsToTake": 100}
             payload = self.fetch_json(base + "?" + urllib.parse.urlencode(params), headers=headers)
             for item in payload.get("results", []):
@@ -350,7 +359,7 @@ class Tracker:
             location=(item.get("location") or {}).get("name"),
             url=item.get("absolute_url"),
             description=item.get("content"),
-            posted_at=item.get("updated_at"),
+            posted_at=item.get("first_published"),
             expires_at=None,
             workplace=None,
             employment=None,
@@ -571,7 +580,7 @@ class Tracker:
             if job.get("canonical_url"):
                 by_url[job["canonical_url"]] = job_id
             if job.get("fingerprint"):
-                by_fingerprint[job["fingerprint"]].add(job_id)
+                by_fingerprint[fingerprint(job)].add(job_id)
             for ref in job.get("sources", []):
                 by_source[(ref["source"], str(ref["source_id"]))] = job_id
 
@@ -640,6 +649,12 @@ class Tracker:
                 job["last_seen"] = timestamp
                 job["lifecycle"] = "active"
                 job["full_description"] = job.get("full_description", False) or bool(record.get("full_description"))
+            date = normalized_iso(record.get("posted_at"))
+            if date and (not job.get("posted_at_source") or SOURCE_RANK[record["source"]] >= SOURCE_RANK[job["posted_at_source"]]):
+                job["posted_at"] = date
+                job["posted_at_source"] = record["source"]
+            elif not job.get("posted_at_source") and record["source"] == "greenhouse":
+                job["posted_at"] = None
             self._upsert_source(job, record, url, content_hash)
             if job.get("description_source") == record["source"]:
                 self._cache_description(job_id, description, content_hash)
@@ -659,9 +674,8 @@ class Tracker:
                 job[key] = clean_html(record[key]) if isinstance(record[key], str) else record[key]
         if record.get("url"):
             job["canonical_url"] = canonical_url(record["url"])
-        for key in ("posted_at", "expires_at"):
-            if record.get(key):
-                job[key] = normalized_iso(record[key])
+        if record.get("expires_at"):
+            job["expires_at"] = normalized_iso(record["expires_at"])
 
     def _upsert_source(self, job: dict[str, Any], record: dict[str, Any], url: str, content_hash: str) -> None:
         key = (record["source"], str(record["source_id"]))
@@ -1126,7 +1140,8 @@ def normalized_iso(value: Any) -> str | None:
 
 
 def fingerprint(record: dict[str, Any]) -> str:
-    return "|".join(norm(record.get(key)) for key in ("company", "title", "location"))
+    location = re.sub(r",\s*(?:UK|United Kingdom)\s*$", "", record.get("location") or "", flags=re.I)
+    return "|".join((norm(record.get("company")), norm(record.get("title")), norm(location)))
 
 
 def effective_priority(job: dict[str, Any]) -> str | None:

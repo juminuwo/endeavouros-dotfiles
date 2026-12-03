@@ -77,6 +77,12 @@ def atomic_write(path, content):
             os.unlink(temp)
 
 
+def country_only_adzuna(row):
+    sources = {ref.get('source') for ref in row.get('sources', [])}
+    location = str(row.get('location') or '').strip().casefold()
+    return sources == {'adzuna'} and location in {'', 'uk', 'u.k.', 'united kingdom', 'great britain', 'gb', 'location not stated'}
+
+
 class Backend:
     def __init__(self, root=DEFAULT_ROOT, cache=None):
         self.root = Path(root).resolve()
@@ -139,7 +145,7 @@ class Backend:
                     if row.get(field) is not None and not isinstance(row[field], str):
                         raise ValueError(f'invalid {field}')
                 if 'pack_path' in row:
-                    if not re.fullmatch(r'Applications/' + re.escape(key) + r'/Application-v\d{3,}\.md', row['pack_path']):
+                    if not re.fullmatch(r'Applications/' + re.escape(key) + r'/(?:Application|CV)-v\d{3,}\.md', row['pack_path']):
                         raise ValueError('invalid pack path')
             for key, entry in state['requests'].items():
                 if (not isinstance(key, str) or not isinstance(entry, dict)
@@ -169,6 +175,10 @@ class Backend:
             result[key] = clean({
                 'id': key, **{field: row.get(field) for field in
                              ('title', 'company', 'location', 'workplace', 'salary', 'employment', 'last_seen')},
+                # Older Greenhouse records used the last edit as their posting date.
+                'posted_at': row.get('posted_at') if row.get('posted_at_source') or not any(
+                    ref.get('source') == 'greenhouse' for ref in row.get('sources', [])) else None,
+                'uk_location_unverified': country_only_adzuna(row),
                 'url': row.get('canonical_url') or row.get('url'),
                 'evidence_hash': row.get('content_hash') or '',
                 'lifecycle': row.get('lifecycle', 'unknown'),
@@ -186,6 +196,27 @@ class Backend:
             result[key].update({field: decision.get(field) for field in ('updated_at', 'applied_at')})
             if decision.get('pack_path'):
                 result[key]['pack_path'] = decision['pack_path']
+        # Earlier collector versions kept separate IDs for the same cross-post.
+        # Keep all saved decisions; suppress only an untouched sibling in discovery.
+        groups = {}
+        for key, row in inventory['jobs'].items():
+            city = re.sub(r",\s*(?:UK|United Kingdom)\s*$", "", row.get('location') or "", flags=re.I)
+            identity = tuple(" ".join((value or "").casefold().split()) for value in
+                             (row.get('company'), row.get('title'), city))
+            intro = " ".join((row.get('summary_excerpt') or "").casefold().split())[:80]
+            if all(identity) and len(intro) == 80:
+                groups.setdefault((*identity, intro), []).append(key)
+        for keys in groups.values():
+            saved = [k for k in keys if result[k]['status'] in {'shortlisted', 'dismissed', 'draft', 'applied'}]
+            if len(saved) != 1:
+                continue
+            def sources(k):
+                return {ref['source'] for ref in inventory['jobs'][k].get('sources', [])}
+            original = sources(saved[0])
+            for k in keys:
+                other = sources(k)
+                if original and other and original.isdisjoint(other):
+                    result[k]['duplicate_of'] = saved[0]
         return result
 
     def board(self, state):
@@ -199,7 +230,7 @@ class Backend:
             if decision.get('applied_at'):
                 lines.append(f'  - Applied: {decision["applied_at"][:10]}')
             if decision.get('pack_path'):
-                lines.append(f'  - [[{decision["pack_path"]}|Application pack]]')
+                lines.append(f'  - [[{decision["pack_path"]}|Latest draft]]')
         return clean('\n'.join(lines) + '\n')
 
     def board_warning(self, state):
@@ -218,7 +249,7 @@ class Backend:
                 if not decision.get('pack_path'):
                     continue
                 index = self.safe_path(f'Applications/{key}/{key}.md')
-                versions = sorted(index.parent.glob('Application-v*.md'))
+                versions = sorted([*index.parent.glob('Application-v*.md'), *index.parent.glob('CV-v*.md')])
                 content = ('---\ntype: index\nstatus: active\n---\n\n# ' + key +
                            '\n\nVersioned application drafts. Submission is recorded separately in [[Career Board]].\n\n' +
                            '\n'.join(f'- [[Applications/{key}/{p.stem}]]' for p in versions) + '\n')
@@ -283,10 +314,10 @@ class Backend:
         listing = self.list()
         candidates = []
         for job in listing['jobs']:
-            if job['lifecycle'] != 'active' and job['status'] in {'unseen', 'reviewed'}:
+            if (job['lifecycle'] != 'active' or job.get('uk_location_unverified') or job.get('duplicate_of')) and job['status'] in {'unseen', 'reviewed'}:
                 continue
             candidate = {key: job.get(key) for key in (
-                'id', 'title', 'company', 'location', 'workplace', 'salary', 'employment', 'lifecycle', 'status',
+                'id', 'title', 'company', 'location', 'workplace', 'salary', 'employment', 'posted_at', 'lifecycle', 'status',
                 'evidence_hash', 'summary', 'matches', 'gaps', 'uncertainties')}
             cached = self.description(job['id'])
             text = cached.get('description', '')
@@ -319,7 +350,7 @@ class Backend:
         state['updated_at'] = now()
         atomic_write(self.state_path, json.dumps(state, ensure_ascii=False, indent=2) + '\n')
 
-    def mutate(self, key, target=None, expected=None, revision=None, pack=None):
+    def mutate(self, key, target=None, expected=None, revision=None, pack=None, cv=False):
         job_id(key)
         digest = None
         if pack is None and target == 'draft':
@@ -335,7 +366,8 @@ class Backend:
             if 'expected_revision' not in pack or type(pack['expected_revision']) is not int or pack['expected_revision'] < 0:
                 raise Error('invalid_revision', 'save-pack requires a nonnegative expected_revision.')
             expected, revision = pack.get('expected'), pack['expected_revision']
-            digest = hashlib.sha256(content.encode('utf-8')).hexdigest()
+            prefix = 'CV' if cv else 'Application'
+            digest = hashlib.sha256((('CV\0' if cv else '') + content).encode('utf-8')).hexdigest()
         with self.locked():
             state = self.state()
             if pack is not None and request in state['requests']:
@@ -370,8 +402,8 @@ class Backend:
                 directory = self.safe_path(f'Applications/{key}')
                 directory.mkdir(parents=True, exist_ok=True)
                 versions = [int(m.group(1)) for p in directory.iterdir()
-                            if (m := re.fullmatch(r'Application-v(\d+)\.md', p.name))]
-                path = self.safe_path(f'Applications/{key}/Application-v{max(versions, default=0) + 1:03d}.md')
+                            if (m := re.fullmatch(prefix + r'-v(\d+)\.md', p.name))]
+                path = self.safe_path(f'Applications/{key}/{prefix}-v{max(versions, default=0) + 1:03d}.md')
                 try:
                     # Exclusive creation preserves every earlier version, including orphans.
                     with path.open('x', encoding='utf-8') as stream:
@@ -394,7 +426,7 @@ class Backend:
             history = list(state['jobs'].get(key, {}).get('history', []))
             history.append({'from': job['status'], 'to': target, 'at': stamp,
                             'revision': updated['revision'],
-                            'action': 'save-pack' if pack is not None else 'status'})
+                            'action': 'save-cv' if cv else 'save-pack' if pack is not None else 'status'})
             decision = {'status': target, 'revision': updated['revision'], 'snapshot': updated,
                         'updated_at': stamp, 'applied_at': applied_at, 'history': history}
             if updated.get('pack_path'):
@@ -443,8 +475,8 @@ def main(argv=None):
         status.add_argument('status')
         status.add_argument('--expected', required=True)
         status.add_argument('--expected-revision', type=int)
-        pack = commands.add_parser('save-pack')
-        pack.add_argument('job_id')
+        for command in ('save-pack', 'save-cv'):
+            commands.add_parser(command).add_argument('job_id')
         args = parser.parse_args(argv)
         backend = Backend(args.root)
         if args.command == 'list':
@@ -462,7 +494,7 @@ def main(argv=None):
                 payload = json.load(sys.stdin)
             except ValueError as exc:
                 raise Error('invalid_pack', f'Invalid JSON input: {exc}') from exc
-            result = backend.mutate(args.job_id, pack=payload)
+            result = backend.mutate(args.job_id, pack=payload, cv=args.command == 'save-cv')
         print(json.dumps(clean(result), ensure_ascii=False))
         return 0
     except Error as exc:

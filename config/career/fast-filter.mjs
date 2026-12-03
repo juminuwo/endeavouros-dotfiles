@@ -28,7 +28,7 @@ export function diskCache(directory) {
   };
 }
 export function listingEvidence(job) {
-  return Object.fromEntries(['id','title','company','location','workplace','salary','employment','summary','matches','gaps','uncertainties'].map(key=>[key,job[key]]));
+  return Object.fromEntries(['id','title','company','location','workplace','salary','employment','posted_at','summary','matches','gaps','uncertainties'].map(key=>[key,job[key]]));
 }
 export function thinEvidence(job) {
   return !clean(job.summary) && !(Array.isArray(job.matches) && job.matches.some(value=>clean(value)));

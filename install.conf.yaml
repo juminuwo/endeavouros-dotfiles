@@ -42,6 +42,7 @@
     ~/.claude/skills/obsidian-vault: config/agent-skills/obsidian-vault
     ~/.claude/skills/obsidian-markdown: config/agent-skills/obsidian-markdown
     ~/.claude/skills/obsidian-bases: config/agent-skills/obsidian-bases
+    ~/.claude/skills/browser-use: config/agent-skills/browser-use
     ~/.claude/skills/obsidian-cli: config/agent-skills/obsidian-cli
     ~/.claude/skills/obsidian-headless: config/agent-skills/obsidian-headless
     ~/.claude/skills/defuddle: config/agent-skills/defuddle
@@ -58,6 +59,7 @@
     ~/.agents/skills/obsidian-vault: config/agent-skills/obsidian-vault
     ~/.agents/skills/obsidian-markdown: config/agent-skills/obsidian-markdown
     ~/.agents/skills/obsidian-bases: config/agent-skills/obsidian-bases
+    ~/.agents/skills/browser-use: config/agent-skills/browser-use
     ~/.agents/skills/obsidian-cli: config/agent-skills/obsidian-cli
     ~/.agents/skills/obsidian-headless: config/agent-skills/obsidian-headless
     ~/.agents/skills/defuddle: config/agent-skills/defuddle

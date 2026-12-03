@@ -41,6 +41,8 @@ Personal system config lives in `~/git/endeavouros-dotfiles`. User services are 
 ## Obsidian Vault
 The vault lives at `~/Documents/online-personal/`. For any vault-related task, the `obsidian-vault` skill provides vault-specific context alongside the official Obsidian skills — don't duplicate vault content here.
 
+Do not open or focus Obsidian notes after creating or editing them unless explicitly requested. “Open in Obsidian” means a new tab in an existing window for the target vault; it does not authorise launching the app or creating a window. If no matching window is open, report that and leave the note saved. Only an explicit request to launch Obsidian or create a window overrides this. An earlier open request is not standing permission for later edits.
+
 ## Imoto Labs Kanban (planning surface)
 The portfolio kanban for Imoto Labs work lives at `~/Documents/online-personal/Imoto Labs/Kanban.md`. For read-only planning questions ("what's next?", "what should I work on?", "what's in flight?"), use the `kanban-planner` agent.
 

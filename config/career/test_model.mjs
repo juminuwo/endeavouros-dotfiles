@@ -39,3 +39,16 @@ test('failed projection repair does not prevent authoritative data reload',async
  assert.equal(outcome.data,data);
  assert.match(outcome.warning,/unwritable/);
 });
+
+test('latest postings cross role families and the rolling day uses source time', () => {
+  const now = Date.parse('2026-08-10T12:00:00Z');
+  const rows = [
+    {...job('old','Senior Data Scientist'), posted_at:'2026-08-09T11:59:59Z'},
+    job('unknown','Senior Data Scientist'),
+    {...job('boundary','Data Scientist'), posted_at:'2026-08-09T12:00:00Z'},
+    {...job('new','Machine Learning Engineer'), posted_at:'2026-08-10T10:00:00Z'},
+  ];
+  const ids = recent => filtered(rows,'Discover','','All roles',null,true,recent,now).map(j=>j.id);
+  assert.deepEqual(ids(false), ['new','boundary','old','unknown']);
+  assert.deepEqual(ids(true), ['new','boundary']);
+});

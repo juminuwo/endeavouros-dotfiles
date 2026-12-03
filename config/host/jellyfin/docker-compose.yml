@@ -12,6 +12,7 @@ services:
     volumes:
       - /opt/jellyfin/config:/config
       - /opt/jellyfin/cache:/cache
+      - /usr/share/fonts/noto-cjk:/usr/share/fonts/noto-cjk:ro
       - /mnt/Main/Videos/anime:/data/anime:ro
       - /mnt/Main/Videos/Movies:/data/movies:ro
     ports:
