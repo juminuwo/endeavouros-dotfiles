@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Release the reserved tile if its window closes while maximized. The initial
+# tick also catches a close that happened before the subscription was ready.
+if [[ ${1:-} == --watch ]]; then
+    exec 8>"$XDG_RUNTIME_DIR/i3-maximize-watcher.lock"
+    flock -n 8 || exit 0
+    i3-msg -r -m -t subscribe '["window","tick"]' |
+        jq --unbuffered -r 'if .change == "close" then .container.id elif .first then "startup" else empty end' |
+        while read -r closed; do
+            if [[ $closed == startup ]]; then
+                i3-msg -t get_tree | jq -r '
+                    [.. | objects | select(.id?)] as $nodes
+                    | $nodes[].marks[]?
+                    | capture("^_i3_maximize_slot_(?<owner>[0-9]+)$").owner
+                    | select(. as $owner | all($nodes[]; (.id | tostring) != $owner))
+                ' | while read -r orphan; do
+                    i3-msg "[con_mark=^_i3_maximize_slot_${orphan}$] kill" >/dev/null || true
+                done
+            else
+                i3-msg "[con_mark=^_i3_maximize_slot_${closed}$] kill" >/dev/null || true
+            fi
+        done
+    exit
+fi
+
+# Serialize key repeats so each invocation sees the previous toggle.
+exec 9>"$XDG_RUNTIME_DIR/i3-maximize.lock"
+flock 9
+
+tree=$(i3-msg -t get_tree)
+window=$(jq -c '.. | objects | select(.focused? and .window?)' <<< "$tree")
+[[ -n $window ]] || exit 0
+
+id=$(jq -r '.id' <<< "$window")
+slot=_i3_maximize_slot_$id
+prefix=_i3_maximize_${id}_
+mark=$(jq -r --arg prefix "$prefix" '.marks[] | select(startswith($prefix))' <<< "$window")
+geometry() {
+    jq -r '.rect | [.x,.y,.width,.height] | @tsv'
+}
+
+if [[ $mark == "${prefix}tiled" ]]; then
+    if jq -e --arg slot "$slot" 'any(.. | objects | .marks[]?; . == $slot)' <<< "$tree" >/dev/null; then
+        command="swap container with mark $slot, focus, unmark $mark; [con_mark=^${slot}$] kill"
+    else
+        # Older toggles did not reserve the tile.
+        command="floating disable, unmark $mark"
+    fi
+elif [[ $mark =~ ^${prefix}(-?[0-9]+)_(-?[0-9]+)_([0-9]+)_([0-9]+)$ ]]; then
+    read -r x y w h <<< "${BASH_REMATCH[*]:1}"
+    command="resize set $w px $h px, move absolute position $x px $y px, unmark $mark"
+else
+    # The floating wrapper includes the i3 border and title bar.
+    wrapper=$(jq -c --argjson id "$id" '.. | objects | select(.type? == "floating_con" and any(.nodes[]; .id == $id))' <<< "$tree")
+    placement="floating enable"
+    if [[ -n $wrapper ]]; then
+        read -r x y w h < <(geometry <<< "$wrapper")
+        mark="${prefix}${x}_${y}_${w}_${h}"
+    else
+        mark="${prefix}tiled"
+        # Swap with a floating placeholder so i3 keeps the original split slot.
+        placeholder=$(i3-msg -r open | jq -er '.[0].id')
+        i3-msg "[con_id=$placeholder] floating enable, mark $slot" >/dev/null
+        placement="swap container with mark $slot, focus"
+        "$0" --watch 9>&- >/dev/null 2>&1 &
+    fi
+    workspace=$(jq -c --argjson id "$id" '
+        .. | objects | select(.type? == "workspace")
+        | select(any(recurse(.nodes[], .floating_nodes[]); .id == $id))
+    ' <<< "$tree")
+    read -r x y w h < <(geometry <<< "$workspace")
+    command="fullscreen disable, mark --add $mark, $placement, resize set $w px $h px, move absolute position $x px $y px"
+fi
+
+i3-msg "[con_id=$id] $command" >/dev/null

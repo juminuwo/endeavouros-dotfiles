@@ -243,8 +243,10 @@ bindsym $mod+b split h
 # split in vertical orientation
 bindsym $mod+v split v
 
-# enter fullscreen mode for the focused container
-bindsym $mod+f fullscreen toggle
+# Maximize within the workspace so the top bar stays visible.
+set $maximize exec --no-startup-id ~/.config/i3/scripts/toggle-maximize
+bindsym Ctrl+f $maximize
+bindsym $mod+f $maximize
 
 # change container layout (stacked, tabbed, toggle split)
 # bindsym $mod+s layout stacking
