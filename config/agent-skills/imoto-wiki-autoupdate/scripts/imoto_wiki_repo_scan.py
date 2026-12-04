@@ -107,23 +107,31 @@ def title_to_project_page(title: str) -> Path:
 def page_for_repo(repo_slug: str, local_path: Path, remote_urls: list[str], pages: list[Path]) -> dict[str, Any]:
     alias_title = ALIASES.get(repo_slug)
 
-    # 1. Alias path exists.
-    if alias_title:
-        alias_page = title_to_project_page(alias_title)
-        if alias_page.exists():
-            return {"status": "matched", "method": "alias", "title": alias_title, "path": str(alias_page)}
+    alias_page = title_to_project_page(alias_title) if alias_title else None
+    matches = set()
+    if alias_page and alias_page.exists():
+        matches.add(alias_page)
 
-    # 2. Page text contains exact GitHub remote or local path.
-    needles = [str(local_path), f"Imoto-Labs/{repo_slug}"]
-    needles.extend(remote_urls)
+    needles = [str(local_path), f"Imoto-Labs/{repo_slug}", *remote_urls]
+    patterns = [re.compile(re.escape(n) + r"(?:\.git)?(?![\w.-])") for n in needles if n]
     for page in pages:
+        if page == VAULT_PROJECTS / "Projects.md":
+            continue  # The portfolio index can mention every repository.
         try:
             text = page.read_text(errors="ignore")
-        except Exception:
+        except OSError:
             continue
-        if any(n and n in text for n in needles):
-            title = page.stem if page.parent == VAULT_PROJECTS else page.parent.name
-            return {"status": "matched", "method": "content", "title": title, "path": str(page)}
+        if any(pattern.search(text) for pattern in patterns):
+            matches.add(page)
+
+    if len(matches) > 1:
+        return {"status": "unmapped", "method": "conflicting-pages", "title": alias_title or repo_slug,
+                "path": None, "candidates": sorted(map(str, matches))}
+    if matches:
+        page = matches.pop()
+        title = page.stem if page.parent == VAULT_PROJECTS else page.parent.name
+        return {"status": "matched", "method": "alias" if page == alias_page else "content",
+                "title": title, "path": str(page)}
 
     # 3. Slug title path exists.
     guessed = " ".join(part.capitalize() for part in repo_slug.replace("_", "-").split("-"))

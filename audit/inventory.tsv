@@ -1,0 +1,92 @@
+baseline_path	git_blob_bytes	working_bytes	claim_groups	read_processes_all_trials
+AGENTS.md	5163	43	30	cat,git,rg,tokio-rt-worker
+CLAUDE.md	9	9	1	none
+DESIGN.md	4290	874	15	none
+README.md	28057	7633	70	none
+config/AGENTS.md	9589	1537	46	rg
+config/agent-agents/kanban-planner.md	3253	1050	15	none
+config/agent-agents/resolve_scratchpad.py	0	2599	0	outside baseline
+config/agent-skills/OBSIDIAN-LICENSE	1077	1077	0	rg
+config/agent-skills/browser-use/SKILL.md	3509	3509	12	tokio-rt-worker
+config/agent-skills/career-search/SKILL.md	5475	5475	20	tokio-rt-worker
+config/agent-skills/career-search/agents/openai.yaml	234	234	1	tokio-rt-worker
+config/agent-skills/career-search/references/application-tailoring.md	12997	12502	34	none
+config/agent-skills/career-search/references/batch-career-search.md	3821	3821	12	none
+config/agent-skills/career-search/references/interview-preparation.md	4140	4140	13	none
+config/agent-skills/career-search/scripts/preview_cv.py	0	3098	0	outside baseline
+config/agent-skills/career-search/tests/test_preview_cv.py	0	2943	0	outside baseline
+config/agent-skills/close-out-work/SKILL.md	5591	5279	15	tokio-rt-worker
+config/agent-skills/close-out-work/scripts/audit_work.py	5750	5750	0	rg
+config/agent-skills/close-out-work/tests/test_audit_work.py	6258	6258	0	rg
+config/agent-skills/defuddle/SKILL.md	961	312	5	tokio-rt-worker
+config/agent-skills/dotfiles-autoupdate/SKILL.md	3913	889	15	rg,tokio-rt-worker
+config/agent-skills/imoto-one-pagers/SKILL.md	3844	1079	16	tokio-rt-worker
+config/agent-skills/imoto-one-pagers/agents/openai.yaml	205	205	1	tokio-rt-worker
+config/agent-skills/imoto-one-pagers/assets/one-pager.css	7934	7934	0	rg
+config/agent-skills/imoto-one-pagers/assets/templates/driver-evidence-pilot.html	1716	1716	0	rg
+config/agent-skills/imoto-one-pagers/assets/templates/maintenance-data-readiness.html	1815	1815	0	rg
+config/agent-skills/imoto-one-pagers/assets/templates/route-demo.html	1956	1956	0	rg
+config/agent-skills/imoto-one-pagers/references/design-standards.md	1655	1432	7	none
+config/agent-skills/imoto-one-pagers/references/product-rules.md	2092	2092	7	none
+config/agent-skills/imoto-one-pagers/references/workflow.md	2480	1685	11	none
+config/agent-skills/imoto-one-pagers/scripts/imoto_onepager.py	8393	8548	0	rg
+config/agent-skills/imoto-one-pagers/tests/test_portrait.py	0	1233	0	outside baseline
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	11192	7132	33	none
+config/agent-skills/imoto-wiki-autoupdate/scripts/imoto_wiki_repo_scan.py	10554	10946	0	rg
+config/agent-skills/imoto-wiki-autoupdate/scripts/render_activity.py	0	2836	0	outside baseline
+config/agent-skills/imoto-wiki-autoupdate/tests/test_render_activity.py	0	2793	0	outside baseline
+config/agent-skills/imoto-wiki-autoupdate/tests/test_wiki_mapping.py	0	1262	0	outside baseline
+config/agent-skills/job-market-tracker/.gitignore	19	19	0	git,rg,tokio-rt-worker
+config/agent-skills/job-market-tracker/SKILL.md	6828	2806	28	tokio-rt-worker
+config/agent-skills/job-market-tracker/agents/openai.yaml	245	245	1	tokio-rt-worker
+config/agent-skills/job-market-tracker/references/scoring-contract.md	3541	3144	15	none
+config/agent-skills/job-market-tracker/references/setup.md	1624	1148	9	none
+config/agent-skills/job-market-tracker/scripts/job_market_tracker.py	64047	64047	0	rg
+config/agent-skills/job-market-tracker/tests/test_tracker.py	24235	24235	0	rg
+config/agent-skills/kitty-codex-agents/SKILL.md	9292	8043	43	tokio-rt-worker
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	2137	0	11	none
+config/agent-skills/kitty-codex-agents/references/invocation-means-launch.md	1060	0	8	none
+config/agent-skills/kitty-codex-agents/references/task-handoff.md	1374	1374	7	none
+config/agent-skills/kitty-codex-agents/scripts/kitty_preflight.py	0	3667	0	outside baseline
+config/agent-skills/kitty-codex-agents/tests/test_kitty_preflight.py	0	2751	0	outside baseline
+config/agent-skills/knap/SKILL.md	4108	566	17	tokio-rt-worker
+config/agent-skills/obsidian-bases/SKILL.md	17121	1062	80	tokio-rt-worker
+config/agent-skills/obsidian-bases/examples/tasks.base	0	366	0	outside baseline
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	7538	0	78	none
+config/agent-skills/obsidian-bases/scripts/check_base.py	0	3344	0	outside baseline
+config/agent-skills/obsidian-bases/tests/test_check_base.py	0	2522	0	outside baseline
+config/agent-skills/obsidian-cli/SKILL.md	8591	1467	28	tokio-rt-worker
+config/agent-skills/obsidian-cli/scripts/vault_window.py	0	3861	0	outside baseline
+config/agent-skills/obsidian-cli/tests/test_vault_window.py	0	3935	0	outside baseline
+config/agent-skills/obsidian-headless/SKILL.md	4512	831	21	tokio-rt-worker
+config/agent-skills/obsidian-markdown/SKILL.md	6120	1367	25	tokio-rt-worker
+config/agent-skills/obsidian-markdown/examples/Weekly Review.md	0	270	0	outside baseline
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	1238	0	17	none
+config/agent-skills/obsidian-markdown/references/EMBEDS.md	861	0	8	none
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	1461	0	13	none
+config/agent-skills/obsidian-vault/SKILL.md	4531	3192	19	tokio-rt-worker
+config/agent-skills/obsidian-vault/references/publishing.md	1694	1694	10	none
+config/agent-skills/research-first/SKILL.md	2231	2231	8	tokio-rt-worker
+config/agent-skills/tech-wiki/SKILL.md	5904	1673	27	tokio-rt-worker
+config/agent-skills/tech-wiki/scripts/render_entry.py	0	3469	0	outside baseline
+config/agent-skills/tech-wiki/tests/test_render_entry.py	0	3272	0	outside baseline
+config/agent-skills/update-projects/SKILL.md	4404	1178	20	tokio-rt-worker
+config/agent-skills/update-projects/scripts/scan_projects.py	0	4331	0	outside baseline
+config/agent-skills/update-projects/tests/test_scan_projects.py	0	4248	0	outside baseline
+config/career/README.md	8978	1538	27	none
+config/career/cv-session	3836	3836	3	rg
+config/career/cv-session.md	1368	935	8	none
+config/career/fast-filter.mjs	7183	7183	2	rg
+config/career/filter-response.mjs	1714	1714	1	rg
+config/career/index.ts	21182	21182	11	rg
+config/career/prompt-filter.mjs	6647	6647	2	rg
+config/career/result-constraints.mjs	3422	3422	2	rg
+config/career/system.md	2613	1404	18	none
+config/codex-agents/kanban-planner.toml	3255	1067	2	none
+config/host/DRIVE-SYNC-SETUP.md	3344	829	16	none
+config/host/SYSTEMD-SETUP.md	4433	0	14	none
+config/host/calibre-web/README.md	6492	1803	24	none
+config/host/credit-claim/README.md	5749	1699	18	none
+config/koreader/README.md	886	886	3	none
+config/nvim/LICENSE	11357	11357	0	rg
+config/nvim/README.md	171	171	2	none

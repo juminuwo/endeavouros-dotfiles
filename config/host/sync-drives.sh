@@ -3,7 +3,7 @@
 # External Drive Sync Script
 # Mounts two USB drives and syncs main drive to backup drive
 
-set -e # Exit on error
+set -eo pipefail
 
 # ============================================================================
 # CONFIGURATION - UPDATE THESE VALUES
@@ -50,30 +50,13 @@ check_uuid_configured() {
   if [ -z "$MAIN_UUID" ] || [ -z "$BACKUP_UUID" ]; then
     error_exit "UUIDs not configured. Please edit this script and set MAIN_UUID and BACKUP_UUID"
   fi
+  if [[ "$MAIN_UUID" == "$BACKUP_UUID" ]]; then
+    error_exit "Main and Backup must use distinct filesystems"
+  fi
 }
 
-get_device_by_uuid() {
-  local uuid=$1
-  local device=$(blkid -U "$uuid" 2>/dev/null)
-
-  if [ -z "$device" ]; then
-    return 1
-  fi
-  echo "$device"
-  return 0
-}
-
-is_mounted() {
-  local uuid=$1
-  local device=$(blkid -U "$uuid" 2>/dev/null)
-
-  if [ -z "$device" ]; then
-    return 1
-  fi
-
-  # Check if the device is mounted
-  mount | grep -q "^$device "
-  return $?
+mounted_uuid() {
+  findmnt --noheadings --raw --output UUID --mountpoint "$1"
 }
 
 mount_drive() {
@@ -83,16 +66,20 @@ mount_drive() {
 
   log "Checking $drive_name drive (UUID: $uuid)..."
 
-  # Check if already mounted
-  if is_mounted "$uuid"; then
-    log "$drive_name drive is already mounted"
+  local actual_uuid device
+  if actual_uuid=$(mounted_uuid "$mount_point"); then
+    if [[ -z "$actual_uuid" || "$actual_uuid" != "$uuid" ]]; then
+      error_exit "$mount_point is occupied by a different filesystem"
+    fi
+    log "$drive_name drive is already mounted at $mount_point"
     return 0
   fi
 
-  # Get device path
-  local device
-  if ! device=$(get_device_by_uuid "$uuid"); then
+  if ! device=$(blkid -U "$uuid") || [[ -z "$device" ]]; then
     error_exit "$drive_name drive (UUID: $uuid) not found. Is it connected?"
+  fi
+  if findmnt --noheadings --source "$device" >/dev/null; then
+    error_exit "$drive_name drive is already mounted outside $mount_point"
   fi
 
   log "Found $drive_name drive at $device"
@@ -105,7 +92,7 @@ mount_drive() {
 
   # Mount the drive
   log "Mounting $drive_name drive to $mount_point..."
-  if run_as_root mount -o uid=$(id -u $MOUNT_USER),gid=$(id -g $MOUNT_USER) "$device" "$mount_point"; then
+  if run_as_root mount -o "uid=$(id -u "$MOUNT_USER"),gid=$(id -g "$MOUNT_USER")" "$device" "$mount_point"; then
     log "$drive_name drive mounted successfully"
     return 0
   else
@@ -116,9 +103,14 @@ mount_drive() {
 verify_mount_contents() {
   local mount_point=$1
   local drive_name=$2
+  local expected_uuid=$3
+  local actual_uuid
+  if ! actual_uuid=$(mounted_uuid "$mount_point") || [[ "$actual_uuid" != "$expected_uuid" ]]; then
+    error_exit "$drive_name drive identity changed at $mount_point"
+  fi
 
   # Check if mount point has files (basic sanity check)
-  if [ ! -d "$mount_point" ] || [ ! "$(ls -A $mount_point 2>/dev/null)" ]; then
+  if [ ! -d "$mount_point" ] || [ ! "$(ls -A -- "$mount_point" 2>/dev/null)" ]; then
     error_exit "$drive_name drive appears to be empty or not mounted correctly at $mount_point"
   fi
 
@@ -175,8 +167,8 @@ mount_drive "$MAIN_UUID" "$MAIN_MOUNT" "Main"
 mount_drive "$BACKUP_UUID" "$BACKUP_MOUNT" "Backup"
 
 # Verify both drives have content
-verify_mount_contents "$MAIN_MOUNT" "Main"
-verify_mount_contents "$BACKUP_MOUNT" "Backup"
+verify_mount_contents "$MAIN_MOUNT" "Main" "$MAIN_UUID"
+verify_mount_contents "$BACKUP_MOUNT" "Backup" "$BACKUP_UUID"
 
 # Perform the sync
 sync_drives

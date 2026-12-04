@@ -59,11 +59,4 @@ Reward industrial IoT, energy, climate, infrastructure, food tech, manufacturing
 
 Use the listing only. Full score for UK remote. Strong score for hybrid reachable from Rushden in about 90 minutes, including London via Wellingborough, with no more than two expected office days weekly. Reduce for unclear frequency or materially longer travel. Use 0 and a hard blocker for a role that requires residence/work outside the UK or incompatible full-time onsite attendance. Salary unknown is neutral.
 
-## Deterministic priorities
-
-- A: total at least 85, logistics at least 12, full description available, posted or refreshed within 14 days, and no critical unknown or hard blocker.
-- B: total 72–84, or an otherwise A-level role capped by age, incomplete logistics, or a material unknown.
-- C: total 55–71.
-- Excluded: below 55 or any hard blocker.
-
-An incomplete description cannot receive A. Do not inflate scores to compensate for missing evidence. `critical_unknown` is for something that could change an A-level recommendation, such as unknown mandatory office frequency; routine unpublished salary belongs only in `uncertainties`.
+Do not inflate scores to compensate for missing evidence. `critical_unknown` is for something that could change an A-level recommendation, such as unknown mandatory office frequency; routine unpublished salary belongs only in `uncertainties`.

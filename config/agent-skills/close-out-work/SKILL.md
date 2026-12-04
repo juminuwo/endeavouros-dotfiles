@@ -24,11 +24,6 @@ stdlib helper using its absolute source path (resolve relative to this skill):
 python scripts/audit_work.py --repo /path/to/repo --target origin/dev --release origin/main
 ```
 
-The helper emits JSON with worktrees, local and remote-tracking branches, upstream divergence,
-integration ancestry, and optional release divergence. It does not fetch,
-delete, query PRs, or determine whether an agent is active. It labels results
-as local-ref evidence; a candidate is not permission to delete.
-
 For current hosted status, fetch the relevant remote refs without pruning and
 rerun. If fetch fails, report stale/unknown remote status; do not claim current
 integration or remove artifacts based on stale evidence. Inspect the task PR

@@ -9,64 +9,9 @@ Use the `obsidian` CLI to interact with a running Obsidian instance. Requires Ob
 
 ## Before using the CLI
 
-**Local workflow policy:** do not open or focus a note unless explicitly asked.
-Creating or editing a note is not an open request, and a previous open request
-does not authorise opening later work. A request to “open in Obsidian” permits
-only a new tab in an existing window for the target vault. Launching the app or
-creating a window requires an explicit request for that action.
+Run `obsidian help` to check availability. If the command is missing, explain how to turn on the CLI using https://help.obsidian.md/cli. The `obsidian` command ships with the Obsidian installer; don't install the unrelated npm package `obsidian-cli`. If it can't find Obsidian, ask the user to open the desktop app, then retry. In a sandboxed shell the same message can mean the sandbox blocked the CLI's local socket.
 
-Before **any** `obsidian` command (even `help`), inspect desktop state without
-invoking Obsidian. On this i3 host, use `i3-msg -t get_tree` and inspect window
-class/title for an existing Obsidian window and the intended vault. A process
-check alone is insufficient: the app may run without the target vault window.
-If the matching window is absent or uncertain, do not invoke the CLI; use direct
-file reads/writes for note work and report that a requested open was not done.
-Do not use `xdg-open`, Obsidian URIs, desktop launchers or browser fallbacks.
-
-## Open a note on i3
-
-For an explicit open request, use the existing vault window's Quick Switcher.
-The local `obsidian` launcher can start a second instance even with the vault
-already open. Use this desktop workflow for note opens independently of CLI registration.
-
-List candidates across all workspaces, including class `md.obsidian.Obsidian`:
-
-```bash
-i3-msg -t get_tree | jq -r '.. | objects | select(.window? and (.window_properties.class // "" | test("obsidian"; "i"))) | [.window, .name] | @tsv'
-```
-
-Select the main note window whose title names the exact vault. Exclude Settings
-and dialogs. Resolve the requested note to an existing vault-relative path.
-Use its path without the final `.md` as the Quick Switcher query. Set
-`note_window` to the numeric ID just discovered and `note_query` to that path.
-Run the following as one guarded sequence:
-
-```bash
-i3-msg "[id=$note_window] focus" >/dev/null
-sleep 0.2
-[ "$(xdotool getactivewindow)" = "$note_window" ] || exit 1
-xdotool key --clearmodifiers ctrl+o
-sleep 0.35
-[ "$(xdotool getactivewindow)" = "$note_window" ] || exit 1
-xdotool type --clearmodifiers -- "$note_query"
-sleep 0.45
-[ "$(xdotool getactivewindow)" = "$note_window" ] || exit 1
-xdotool key --clearmodifiers ctrl+Return
-sleep 0.6
-xdotool getwindowname "$note_window"
-```
-
-Check that the returned title names the requested note and vault before reporting
-success. If the target window is ambiguous, focus fails or the title does not
-confirm the open, stop and report what you observed.
-
-## Other CLI operations
-
-If the CLI executable is missing, explain how to enable the CLI using
-https://help.obsidian.md/cli. It ships with the Obsidian installer; do not install
-the unrelated npm package `obsidian-cli`. A CLI connection error may indicate
-an unavailable app or a sandbox-blocked local socket; it is not permission to
-launch another instance.
+On WSL, run `Obsidian.com` from the Windows install folder, not `Obsidian.exe`. `Obsidian.com` is the console wrapper that prints the output; `Obsidian.exe` exits without printing anything.
 
 The CLI exits with status 0 even when a command fails, so read its output before reporting that a command succeeded.
 
@@ -74,7 +19,7 @@ Quote parameters for the current shell, and pass note text as literal argument d
 
 ## Command reference
 
-After the existing-window preflight, run `obsidian help` to see all available commands. This is always up to date. Full docs: https://help.obsidian.md/cli
+Run `obsidian help` to see all available commands. This is always up to date. Full docs: https://help.obsidian.md/cli
 
 ## Syntax
 
@@ -87,12 +32,12 @@ obsidian create name="My Note" content="Hello world"
 **Flags** are boolean switches with no value:
 
 ```bash
-obsidian create name="My Note"
+obsidian create name="My Note" open overwrite
 ```
 
 Use `overwrite` only when replacing an existing file is intended.
 
-For a create-and-open request on i3, create the file first, then follow “Open a note on i3”.
+Opening is opt-in: pass `open` to open the file, and add `newtab` to open it in a new tab. There is no `silent` flag.
 
 In `content=`, `\n` becomes a newline and `\t` a tab. Every `\n` and `\t` is converted and there's no escape, so text such as the LaTeX `\theta` or the path `C:\notes` is corrupted. Write content that contains backslashes, or is longer than about 4 KB, directly to the note's file instead.
 
@@ -120,7 +65,7 @@ Use `vault=` when the user has selected a vault. If the target is unclear and th
 ```bash
 obsidian read file="My Note"
 obsidian create name="New Note" template="Template"   # a template replaces content=
-obsidian create name="New Note" content="# Hello" open
+obsidian create name="New Note" content="# Hello" open  # also open in Obsidian
 obsidian append file="My Note" content="New line"
 obsidian rename path="folder/note.md" name="New name"
 obsidian move path="folder/note.md" to="archive/"

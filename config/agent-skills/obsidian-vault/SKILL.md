@@ -11,36 +11,22 @@ Git workspace and may not auto-load. The root guide has stale `imoto_labs/`
 and Career layout references: use `Imoto Labs/` and `Personal/Career/`, and
 inspect the target directory before choosing a new location.
 
-## Opening notes — explicit requests only
+Return a link after saving. Only an explicit request for the current note
+authorizes opening a new tab in the existing target-vault window. On i3, use
+[scripts/vault_window.py](scripts/vault_window.py) from this skill directory:
 
-Creating, updating, exporting or syncing a note does not authorise opening or
-focusing it. Finish with a link unless the user explicitly asks to open it.
-An earlier request to open another note is not continuing permission.
+```sh
+scripts/vault_window.py ~/Documents/online-personal 'Personal/My Note.md'
+```
 
-“Open in Obsidian” means a **new tab in an existing window for the target
-vault**, never a new window or app launch. Follow “Open a note on i3” in the `obsidian-cli` skill to focus the vault window
-and open the note through its Quick Switcher. If no matching window exists or its state
-cannot be established, report that the note is saved but not opened. Launching
-Obsidian or creating a window requires an explicit request for that action.
-Do not fall back to `xdg-open`, an Obsidian URI, a desktop launcher or a browser.
+Before any desktop `obsidian` command, including `help`, run the helper with
+only the vault directory for a read-only window check. If the target window
+is missing or ambiguous, use file operations and report any unfulfilled open
+request. Launching Obsidian or creating a window requires an explicit request.
+For a create-and-open request, save the note first, then use the helper.
 
-## Official skills
-
-Use the relevant upstream skill alongside this local context. Their canonical
-copies are sibling directories under `~/git/endeavouros-dotfiles/config/agent-skills/`:
-
-- `obsidian-markdown`: note syntax, wikilinks, embeds, callouts and properties.
-- `obsidian-bases`: `.base` views, filters and formulas.
-- `obsidian-cli`: operations through the running desktop app. Target
-  `vault="online-personal"` explicitly as the first parameter.
-- `defuddle`: extracting web pages as Markdown.
-- `knap`: rendering notes from templates and structured data.
-- `obsidian-headless`: only for requested Headless Sync/Publish work. This vault
-  uses desktop Obsidian Sync and the Imoto wiki uses Quartz; keep those existing
-  workflows unless the user requests a migration.
-
-Load only the skills relevant to the task. Canvas is not part of the current
-vault workflow.
+This vault uses desktop Sync and the Imoto wiki uses Quartz. A change of
+publishing or sync workflow requires an explicit request.
 
 ## Locations and local conventions
 

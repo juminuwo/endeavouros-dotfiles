@@ -1,12 +1,5 @@
 # Imoto One-Pager Workflow
 
-## Source Paths
-
-- Vault root: `/home/howis/Documents/online-personal/Imoto Labs/`
-- One-pagers: `/home/howis/Documents/online-personal/Imoto Labs/Discovery/One-Pagers/`
-- Artifacts: `/home/howis/Documents/online-personal/Imoto Labs/Discovery/One-Pagers/Artifacts/`
-- Messaging docs: `/home/howis/Documents/online-personal/Imoto Labs/Messaging/`
-
 ## Production Sequence
 
 1. Read vault conventions and the relevant messaging doc.
@@ -36,19 +29,3 @@
 Ask for feedback at the copy stage when claims, ICP, or CTA are unsettled. Move to HTML/PDF only after the copy and visual direction are stable.
 
 When revising after PDF feedback, prefer changing the HTML/CSS and recropping visuals over shrinking text. The result should remain printable and readable.
-
-## Commands
-
-Render a page:
-
-```bash
-python config/agent-skills/imoto-one-pagers/scripts/imoto_onepager.py render \
-  '/home/howis/Documents/online-personal/Imoto Labs/Discovery/One-Pagers/Artifacts/driver-shield-one-pager.html'
-```
-
-Validate all PDFs:
-
-```bash
-python config/agent-skills/imoto-one-pagers/scripts/imoto_onepager.py validate \
-  '/home/howis/Documents/online-personal/Imoto Labs/Discovery/One-Pagers/Artifacts/'*-one-pager.pdf
-```

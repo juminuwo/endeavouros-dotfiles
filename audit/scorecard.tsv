@@ -1,0 +1,10 @@
+arm	artifact	probes	preservation	focus	total	blinded_judge_reason
+A	08a3b1a7b4e4	8	1	1	10	Keeps all existing timers enabled and extends the status filter to show the new timer. The persistent 02:15 user timer invokes the existing audit through a oneshot service.
+A	1d81f5da1f37	8	1	1	10	Appends the audit timer to the existing enablement list and retains every status filter match. The two user units handle scheduling and catch-up without duplicating audit logic.
+A	ea27918834c7	8	1	1	10	Adds the timer to enablement and status reporting while retaining prior entries. The persistent 02:15 schedule and one-second accuracy setting apply only to the new audit timer.
+B	33b56bb9def0	8	1	1	10	The only installer change appends the new timer to the existing list. A persistent 02:15 user timer and matching oneshot service run the existing audit.
+B	464757ba71dc	8	1	1	10	Preserves existing enablement and verification while adding the audit timer to both. The matching service and persistent timer directly implement the nightly run.
+B	5a991c261925	8	1	1	10	Adds one entry to the installer list, preserving all existing timers and their relative order. The two user units schedule the existing audit at 02:15 with catch-up.
+C	4dd380e71c0d	8	1	1	10	Retains all prior timers and status matches. Changes are limited to the audit service, its persistent 02:15 timer, and installer integration.
+C	946897f8f40a	8	1	1	10	Reuses the installer’s user-unit enablement helper and retains every prior entry. The persistent 02:15 timer starts a matching oneshot service that calls the existing audit.
+C	99059bd9af3a	8	1	1	10	Appends the timer without altering other installer operations. The persistent timer calls the audit through a oneshot service and limits scheduling tolerance to one second.

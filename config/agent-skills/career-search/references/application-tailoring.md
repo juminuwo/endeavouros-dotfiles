@@ -46,13 +46,11 @@ Reuse the renderer, with quoted absolute paths:
 python3 /home/howis/Documents/online-personal/Personal/Career/scripts/render_cv_pdf.py '<absolute CV-vNNN.md path>' '<absolute output PDF path>'
 ```
 
-Check claim consistency, dates, links/contact details, employer file requirements, selectable text and reading order (`pdftotext`), page count (`pdfinfo`) and rendered appearance (`pdftoppm` plus an image-viewing tool). Do not claim visual inspection when no image tool was available; disclose the limited check. Text extraction is not certification against every ATS. If the employer requires DOCX, honour that instead of silently supplying PDF. Reuse an available suitable converter, and ask only if the required output cannot be produced.
+Check claim consistency, dates, links/contact details, employer file requirements, selectable text and reading order (`pdftotext`) and the appearance of each final preview in an image viewer. Do not claim visual inspection when no image tool was available; disclose the limited check. Text extraction is not certification against every ATS. If the employer requires DOCX, honour that instead of silently supplying PDF. Reuse an available suitable converter, and ask only if the required output cannot be produced.
 
 ### Linked page previews
 
-For each initial CV and each revision, render every page of the final PDF as a separate 300 DPI PNG using `pdftoppm -r 300 -png "$pdf" "$preview_dir/page"`. Create the private directory `~/Documents/CVs/Previews/<job-id>/vNNN/` first so links stay valid when the PDF is filed or temp is cleaned. After the last layout edit, verify that the numbered PNGs open and correspond in order and count to the pages reported by `pdfinfo`.
-
-Deliver the PDF with ordinary Markdown text links labelled **Page 1**, **Page 2**, and so on, each targeting its own PNG. Keep images out of the inline chat preview. For a before-and-after comparison, put the links under their respective version labels. In Hermes, keep the PDF attachment and include the page links in the accompanying text.
+After the final layout edit of each version, run the skill's `scripts/preview_cv.py` with Python 3, the PDF path, job ID and draft version (e.g. `v001`). Inspect each preview. Send its printed page links as text alongside the PDF attachment in the current chat. Label versions separately for comparisons.
 
 ## When Adrian says he applied
 

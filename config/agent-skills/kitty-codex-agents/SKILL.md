@@ -37,35 +37,22 @@ when assigning work or resuming a task.
 
 ## Start the Workflow
 
-1. Verify the control surface:
+1. Run the read-only helper from this skill directory before creating a worktree.
+   Record its stdout (the OS-window ID). Use the same coordinator ID and control
+   endpoint for preflight, launch and verification. If the environment is stale,
+   resolve the calling process and its endpoint first; the helper accepts
+   `--coordinator` and `--to` before the subcommand.
 
    ```bash
-   command -v kitty
-   kitty --version
-   command -v codex
-   codex --version
-   kitty @ ls
+   coordinator_window_id=$KITTY_WINDOW_ID
+   preflight=$PWD/scripts/kitty_preflight.py
+   os_window_id=$("$preflight" before /home/howis/git)
    ```
 
-   Capture `coordinator_window_id=$KITTY_WINDOW_ID` before launching anything.
-   Confirm this window appears exactly once in `kitty @ ls` and record its
-   containing OS-window ID. The remote-control endpoint (`KITTY_LISTEN_ON`, or
-   an explicitly verified `--to` address) must belong to that coordinator.
-   If the ID is absent or stale, resolve the calling terminal through the
-   process tree and Kitty inventory; ask which window only if still ambiguous.
-   Do not substitute a focused window, an arbitrary socket, or a new OS window.
+   Stop if preflight fails, memory is low, swapping is heavy, or this task
+   encounters OOM or ENOSPC. Use `--reserve-gib` for a larger build.
 
-2. Check resource headroom before creating a worktree or agent:
-
-   ```bash
-   free -h
-   df -h /home/howis/git
-   ps -eo pid,rss,cmd --sort=-rss | head
-   ```
-
-   Stop new agents and broad work when memory is low or swapping heavily, disk has less than 10 GiB or 10% free, an OOM kill occurred, or any command reports `ENOSPC`. Close completed agent tabs, clean eligible worktrees, and resume with a narrower task only after pressure clears. Use a larger disk reserve when the project's known build needs it.
-
-3. Resolve the repository and create the author's sibling worktree:
+2. Resolve the repository and create the author's sibling worktree:
 
    ```bash
    repo=/home/howis/git/my-project
@@ -81,13 +68,14 @@ when assigning work or resuming a task.
    and ownership match the task. Assign shared database, browser, and port
    ownership separately; a worktree does not isolate them.
 
-4. Launch interactive Codex directly:
+3. Launch interactive Codex and record its returned window ID:
 
    ```bash
-   kitty @ launch --match "window_id:$coordinator_window_id" --type=tab --tab-title "$agent_name" --var "hermes_agent=$agent_name" --cwd "$worktree_path" --env PATH=/home/howis/.local/bin:$PATH --hold /usr/bin/codex --model gpt-6.2-sol --config 'model_reasoning_effort="high"'
+   child_id=$(kitty @ launch --match "window_id:$coordinator_window_id" --type=tab --tab-title "$agent_name" --var "hermes_agent=$agent_name" --cwd "$worktree_path" --env PATH=/home/howis/.local/bin:$PATH --hold /usr/bin/codex --model gpt-6.2-sol --config 'model_reasoning_effort="high"')
+   "$preflight" after "$os_window_id" "$child_id"
    ```
 
-5. Fetch the screen to handle startup or trust prompts, then send the narrow task:
+4. After the placement check succeeds, inspect the screen. Confirm the actual model, effort, permission mode and ready Codex prompt before submitting the task. Verify the checkout before accepting trust.
 
    ```bash
    kitty @ get-text --match "var:hermes_agent=$agent_name" --extent screen
@@ -95,14 +83,8 @@ when assigning work or resuming a task.
    kitty @ send-key --match "var:hermes_agent=$agent_name" enter
    ```
 
-After launch, use the returned window ID and `kitty @ ls` to verify the child
-is in the coordinator's recorded OS window. Inspect its screen for the actual
-Codex TUI and ready input prompt before sending work. An open terminal or held
-shell is not sufficient. If placement is wrong, close only that new unused tab
-and correct targeting before retrying. Do not move the user's existing windows
-or switch desktop workspaces to conceal a misplaced launch.
-
-Keep prompts concise. See `references/interactive-spawn-and-prompt.md` only when prompt handoff or trust-screen behavior needs troubleshooting.
+If placement fails, close only the new, unused tab after establishing ownership.
+Leave existing windows and desktop workspaces in place.
 
 ## Coordinate and Review
 
@@ -153,11 +135,3 @@ Keep task tabs until results are captured. Before closing a specific tagged tab
 or stopping a service, confirm it belongs to this completed task and is idle.
 Preserve dirty, untracked, uncertain, or still-used artifacts. Use normal
 `git worktree remove`, never forced removal or `rm -rf`.
-
-## Failure Modes
-
-- If `kitty @ ls` fails, verify the command runs inside kitty or use the configured `KITTY_LISTEN_ON`.
-- If Codex shows a trust prompt, handle it before sending the task.
-- If a title changes, continue matching `var:hermes_agent=<agent-name>`.
-- If quoting becomes fragile, shorten the prompt; do not build giant shell one-liners.
-- If resource pressure appears, stop broad work first, preserve useful state, and clean only worktrees proven clean and merged.

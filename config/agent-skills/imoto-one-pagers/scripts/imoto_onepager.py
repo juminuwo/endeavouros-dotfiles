@@ -176,7 +176,9 @@ def validate(args: argparse.Namespace) -> int:
         text = run(["pdftotext", str(pdf), "-"], capture=True).stdout
         matches = [m.group(0) for m in pattern.finditer(text)]
 
-        ok = pages == 1 and "A4" in size and rotation == 0 and not matches
+        dimensions = re.fullmatch(r"([\d.]+) x ([\d.]+) pts \(A4\)", size)
+        portrait_a4 = dimensions and float(dimensions[1]) < float(dimensions[2])
+        ok = pages == 1 and portrait_a4 and rotation == 0 and not matches
         status = "OK" if ok else "FAIL"
         print(f"{status}: {pdf}")
         print(f"  pages={pages} size={size or 'unknown'} rotation={rotation}")

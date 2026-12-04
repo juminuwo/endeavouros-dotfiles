@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+base=$1
+shift
+
+# Mount only this participant's checkout, home and CLI state.
+exec bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts \
+  --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/bin /sbin \
+  --symlink usr/lib /lib --symlink usr/lib /lib64 --ro-bind /etc /etc \
+  --ro-bind /run/systemd/resolve/io.systemd.Resolve /run/systemd/resolve/io.systemd.Resolve \
+  --dev /dev --proc /proc --tmpfs /tmp \
+  --bind "$base/home" /home/test --bind "$base/repo" /work --bind "$base/session" /state \
+  --ro-bind "$HOME/.codex/auth.json" /state/auth.json --chdir /work --clearenv \
+  --setenv HOME /home/test --setenv CODEX_HOME /state --setenv PATH /usr/bin \
+  --setenv SHELL /bin/bash --setenv LANG C.UTF-8 "$@"

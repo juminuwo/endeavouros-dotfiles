@@ -1,0 +1,1026 @@
+path	first_line	last_line	class	claim	basis_or_proposed_check	baseline_wording
+AGENTS.md	3	3	restates	Installed configs point into the repo.	install.conf.yaml links	removed or rewritten
+AGENTS.md	3	3	judgment	Author lasting changes in the owning repository.	Scope preference for agent edits, including changes a checkout test cannot see.	removed or rewritten
+AGENTS.md	5	5	enforceable	Install entry points are idempotent.	Run each twice against a disposable fixture with fake package/systemd commands.	removed or rewritten
+AGENTS.md	7	7	restates	Dotbot reads the install manifest.	install	removed or rewritten
+AGENTS.md	8	8	restates	Portable packages come from two manifests.	install-packages	removed or rewritten
+AGENTS.md	9	9	restates	Host packages and units use the host installer.	host-install	removed or rewritten
+AGENTS.md	15	15	enforceable	New portable configs require a live link.	Compare declared portable files and installed destinations in a fixture.	removed or rewritten
+AGENTS.md	16	16	enforceable	User commands must link to executable sources.	Parse install.conf.yaml and check target mode bits.	removed or rewritten
+AGENTS.md	17	17	enforceable	Official and foreign dependencies use separate manifests.	Compare package identities to pacman sync databases on Arch.	removed or rewritten
+AGENTS.md	18	18	judgment	Distinguish host hardware needs from portable dependencies.	Hardware intent requires knowledge of intended target machines.	removed or rewritten
+AGENTS.md	19	19	enforceable	Classify, install and enable new units correctly.	Check unit relations and fixture installation/enablement.	removed or rewritten
+AGENTS.md	20	20	enforceable	Discover canonical skill entries in the intended clients.	Check paired links and the configured Hermes source; distinguish explicitly single-client skills.	removed or rewritten
+AGENTS.md	24	24	restates	Portable and host config live in different directories.	install.conf.yaml and host-install; some config is seeded/copied.	removed or rewritten
+AGENTS.md	25	25	restates	Existing linked files reflect edits immediately.	Dotbot link behavior	removed or rewritten
+AGENTS.md	26	26	enforceable	Apply new install selections.	Installer fixture checks live links after re-run.	removed or rewritten
+AGENTS.md	27	27	enforceable	Reload changed live i3 configuration.	Change-aware deployment can call i3-msg and check its reply.	removed or rewritten
+AGENTS.md	28	28	enforceable	Restart a daemon after changing its running script.	Unit-to-ExecStart mapping in a host apply operation.	removed or rewritten
+AGENTS.md	29	29	enforceable	Work services use PartOf/WantedBy; personal services and timers use their respective targets.	Validate effective units including drop-ins; distinguish timer-activated services.	removed or rewritten
+AGENTS.md	30	30	enforceable	Signal the matching i3blocks refresh after a block script edit.	Resolve signal from i3blocks.conf when applying the change.	removed or rewritten
+AGENTS.md	31	31	enforceable	Reserve project-switch workspaces against unrelated placements.	Probe i3 placements, startup scripts and restored project/ordinary windows.	removed or rewritten
+AGENTS.md	32	32	judgment	Keep lasting config edits in the owning repo.	Duplicate of line 3.	removed or rewritten
+AGENTS.md	33	33	restates	Live Hermes backup uses restic and runs daily.	backup-hermes-restic and hermes-restic-backup.timer	removed or rewritten
+AGENTS.md	33	33	judgment	Keep mutable Hermes state private and version rebuildable definitions only.	Applies to new workflows including off-repo actions.	removed or rewritten
+AGENTS.md	37	38	restates	Canonical skill directory and distribution routes.	install.conf.yaml	removed or rewritten
+AGENTS.md	39	39	judgment	Write for all supported agents.	Terminology and scope need editorial judgment.	removed or rewritten
+AGENTS.md	39	39	enforceable	Use client-neutral paths to bundled assets.	Scan references to agent-specific install roots and resolve local paths.	removed or rewritten
+AGENTS.md	40	40	enforceable	New skills need paired discovery and post-install verification.	Duplicate of line 20.	removed or rewritten
+AGENTS.md	44	44	restates	Global and compatibility symlinks.	install.conf.yaml	removed or rewritten
+AGENTS.md	44	45	judgment	Reserve global instructions for cross-project guidance.	Placement depends on semantic scope.	removed or rewritten
+AGENTS.md	44	45	enforceable	Ancestor guidance discovery differs across Git roots.	Integration test against actual CLI with a nested repository.	removed or rewritten
+CLAUDE.md	1	1	restates	Compatibility alias for root instructions.	Git symlink blob points to AGENTS.md; payload has one line.	verbatim
+DESIGN.md	1	9	restates	Design metadata scopes the document to Career.	config/career and config/bin/career	partly retained
+DESIGN.md	9	9	judgment	Preserve unrelated desktop appearance.	Design scope constraint.	removed or rewritten
+DESIGN.md	13	13	judgment	Aim for approachable, keyboard-first, low-distraction role browsing.	Visual direction.	removed or rewritten
+DESIGN.md	13	13	enforceable	Exclude decorative scores, streaks and animations.	Rendered UI snapshot regression.	removed or rewritten
+DESIGN.md	15	15	enforceable	Use semantic theme tokens, terminal font and multiple selection cues.	Exercise theme swaps and selected/error rendering.	removed or rewritten
+DESIGN.md	15	15	judgment	Palette is illustrative.	Design reference is optional context.	removed or rewritten
+DESIGN.md	19	19	enforceable	Panel order, responsive breakpoint, split fraction, full detail view, scroll and Unicode-safe terminal bounds.	Width/height fixture matrix for ui.ts.	removed or rewritten
+DESIGN.md	21	21	enforceable	Preserve selection and filters; provide documented navigation and Pi components.	Simulate key events and round trips in UI.	removed or rewritten
+DESIGN.md	25	25	enforceable	Local browsing, in-flight guard, durable success, conflict/projection feedback.	Backend/UI test with delayed, conflicted and partially failed saves.	removed or rewritten
+DESIGN.md	25	25	enforceable	Surface listing age/lifecycle and historical scores, retain saved inactive roles and guide empty states.	Render fixtures for stale/inactive/empty roles.	removed or rewritten
+DESIGN.md	29	29	enforceable	Filter works with zero rows; controls, retained prompt and warning order survive truncation.	Key and narrow-terminal tests.	removed or rewritten
+DESIGN.md	29	29	enforceable	Show match rationale, preserve filters and publish only complete cancellable results.	UI fixtures plus test_prompt_filter.mjs.	removed or rewritten
+DESIGN.md	31	31	restates	Candidate filtering, constraint extraction, diversity, thin-evidence handling and cache rules.	fast-filter.mjs, result-constraints.mjs and their tests	removed or rewritten
+DESIGN.md	31	31	enforceable	Report only checked shortages, suggest thorough search and point shortlist confirmation to destination 2.	UI notification tests for quick/thorough/shortlist.	removed or rewritten
+DESIGN.md	33	33	enforceable	Single title, hidden chat widget, accent/outline tab styles, numeric shortcuts and theme colors.	Terminal rendering fixtures.	removed or rewritten
+README.md	3	3	restates	Dotbot links user config; host installer handles fixed paths.	install.conf.yaml and host-install	verbatim
+README.md	7	15	enforceable	Fresh installation requires checkout, package setup, private Git auth and both install passes.	Disposable bootstrap test with fake auth/package/systemd.	partly retained
+README.md	17	17	enforceable	Entry points can be run multiple times.	Compare repeated fixture runs and side effects.	removed or rewritten
+README.md	23	23	restates	Portable manifests and package installers.	install-packages	removed or rewritten
+README.md	27	32	restates	Handbook clone, preserving existing checkout, freshness warning and origin/collision guards.	bootstrap-tech-handbook and test_bootstrap_tech_handbook.py	removed or rewritten
+README.md	34	34	enforceable	Claim that relink replaces any existing files is overbroad.	Dotbot distinguishes force from relink; test regular-file collisions.	removed or rewritten
+README.md	36	45	restates	Links and destination categories.	install.conf.yaml and host-install	removed or rewritten
+README.md	47	51	restates	Handbook skills, submodule init and Hermes source configuration.	bootstrap-tech-handbook and install.conf.yaml	removed or rewritten
+README.md	53	60	enforceable	Provenance, license and six vendored upstream Obsidian skills excluding Canvas.	Verify vendored file hashes against pinned upstream release and license.	removed or rewritten
+README.md	58	60	restates	Local vault guidance and deferred tool dependencies.	obsidian-vault skill; install.conf.yaml does not configure Sync/Publish.	removed or rewritten
+README.md	62	66	judgment	Keep local customizations separate; choose reviewed upstream revision.	Maintenance provenance and editorial scope.	removed or rewritten
+README.md	62	66	enforceable	Sync upstream directories and license together, reinstall changed links.	Vendor update tool and discovery fixture.	removed or rewritten
+README.md	70	74	restates	Units and Brave policy sources/destinations.	host-install	removed or rewritten
+README.md	78	89	restates	System timers, notifications, desktop and work services with their schedules and purpose.	host-install and named systemd units	removed or rewritten
+README.md	91	91	restates	Conditional Hermes timer enablement and unit reload.	host-install	removed or rewritten
+README.md	95	99	restates	Desktop save/restore wrappers, schedule split and timer retirement.	desktop-session, save_i3_session.sh, restore_i3_session.sh and host-install	removed or rewritten
+README.md	101	106	restates	Automatic save throttles, i3 login behavior and process quota scope.	desktop-session-save.service, desktop-session and i3/config	removed or rewritten
+README.md	107	108	restates	Save action/menu shortcuts.	project-switch and i3 scripts/powermenu	removed or rewritten
+README.md	109	113	restates	Commit snapshot before notification; preserve preceding desktop when partial capture fails.	desktop-session and tests/test_desktop_session.py	removed or rewritten
+README.md	114	118	restates	Status reports generations, errors, restores and project deferrals.	desktop-session status and tests	removed or rewritten
+README.md	119	120	restates	Power operations require successful desktop save.	config/i3/scripts/powermenu	removed or rewritten
+README.md	121	127	restates	Shutdown inhibitor, freeze, five-second budget and interrupted capture preservation.	desktop-session shutdown handler, service and tests; actual host delay is runtime-configured.	removed or rewritten
+README.md	128	129	judgment	Prefer power-menu shutdown for reliable ordering.	Operator choice.	removed or rewritten
+README.md	131	138	restates	Private state root, retention, exclusions, layout/placeholder verification, existing-window adoption.	desktop-session and tests/test_desktop_session.py	removed or rewritten
+README.md	139	143	restates	Restore Kitty/Codex, adapt Obsidian identities and preserve project data when no projects are open.	desktop-session, project-session and tests	removed or rewritten
+README.md	145	150	restates	Incomplete restore/retry semantics, independent project recovery, application-managed internal state.	desktop-session, project-session and tests	removed or rewritten
+README.md	152	155	restates	DBus/GObject requirements and protocol references.	sleep listener imports, package manifests, upstream API references	removed or rewritten
+README.md	159	162	restates	Project and ordinary workspaces have different ownership.	project-switch, project-session, desktop-session	removed or rewritten
+README.md	164	172	restates	Ephemeral idle side-thread exclusion, reject activity and ambiguity, revalidate before publish.	codex-session-state.py and tests/test_codex_session_state.py	removed or rewritten
+README.md	174	181	restates	Daemon socket discovery, version floor and separate daemon/CLI versions.	codex-session-state.py and tests; update command belongs to installed Codex CLI.	removed or rewritten
+README.md	179	181	judgment	Choose an interruption window for server upgrades.	Operator decision.	removed or rewritten
+README.md	182	188	restates	Confirmed restart saves desktop, exits clients, keeps pane and thread IDs; aborts unsupported sessions.	codex-session-restart and tests/test_codex_session_restart.py	removed or rewritten
+README.md	190	194	restates	Version-check timer notifies only on mismatch and never upgrades.	codex-version-check.timer/service, codex-session-restart and host-install	removed or rewritten
+README.md	196	203	restates	Durable restart phases, retry target checks, journal and preflight.	codex-session-restart and tests	removed or rewritten
+README.md	204	211	restates	Wrapper/dialog/persisted-identity checks gate capture, reconnect completion and session-local retry.	project-session, codex-session-restart and tests	removed or rewritten
+README.md	213	220	enforceable	Preserve updater service cgroup and verify reconnect before reporting recovery.	Regression test transient service lifetime, captured IDs and reconnect status.	removed or rewritten
+README.md	221	231	restates	Local RPC discovery, revalidation, filtering unstable threads and exact-ID fallback without replay.	codex-session-state.py, project-session and tests	removed or rewritten
+README.md	233	239	restates	Autosave after startup, defer pending threads, manual captures fail incomplete and preserve snapshot.	desktop-session-save.timer, project-session and tests	removed or rewritten
+README.md	240	243	restates	Restore on login before bootstrap and avoid replay on repeated startup.	project-switch, i3/config and tests	removed or rewritten
+README.md	244	250	restates	Menu save/status/restore operations, interruption handling, fail-closed power actions.	project-switch, desktop-session and powermenu	removed or rewritten
+README.md	252	258	restates	Atomic generations, retention, concurrent mutation lock and last complete snapshot.	project-session and tests/test_project_session.py	removed or rewritten
+README.md	260	263	restates	Timer status and failure log commands.	systemctl and journalctl	removed or rewritten
+README.md	265	270	restates	Conversation discovery excludes subagents; restore needs source conversation and does not replay prompt.	codex-session-state.py and project-session; rollout-file path applies to older CLI.	removed or rewritten
+README.md	272	276	restates	Shell/dashboard restoration, missing-directory fallback and limits on restoring process state.	project-session and tests	removed or rewritten
+README.md	278	284	restates	Full or focused unit install and enablement.	host-install	partly retained
+README.md	288	291	judgment	Keep mutable, credential-bearing Hermes state outside Git.	Personal privacy/ownership boundary applies to new designs.	removed or rewritten
+README.md	293	301	restates	Timer, script and restic backend.	hermes-restic-backup.timer/service and backup-hermes-restic	partly retained
+README.md	303	316	restates	Backup includes/excludes and retention.	backup-hermes-restic	removed or rewritten
+README.md	317	318	judgment	Store decryption password in a separate password manager.	Recovery governance.	removed or rewritten
+README.md	320	327	restates	Timer, service and backup diagnostics.	systemctl, journalctl and backup-hermes-restic	removed or rewritten
+README.md	331	337	enforceable	Service scope determines personal/work/timer target.	Check effective unit relationships incl. drop-ins against declared purpose.	removed or rewritten
+README.md	339	348	restates	Service management commands.	services-workflow	removed or rewritten
+README.md	350	365	enforceable	Work services must stop with work.target; personal services belong to default target.	Validate WantedBy and PartOf separately.	removed or rewritten
+README.md	369	369	enforceable	Daily scan/approval cron, delivery channel and schedule are external state.	Inspect actual Hermes schedule and compare to desired deployment.	removed or rewritten
+README.md	369	371	restates	Pending snapshot replacement, machine-state exclusions and notify-only behavior.	dotfiles-autoupdate and tests/test_dotfiles_autoupdate.py	removed or rewritten
+README.md	373	381	restates	Subcommands and expected effects.	dotfiles-autoupdate CLI; scan writes snapshot state locally.	partly retained
+README.md	383	390	restates	Working-tree, copied-unit, link and explicit vs installed package drift.	dotfiles-autoupdate and tests	partly retained
+README.md	392	395	restates	Machine baseline suppresses intentional nonportable packages.	packages-extra-native-baseline.txt, dotfiles-autoupdate and tests	removed or rewritten
+README.md	397	397	restates	Approval grammar, package treatment, commit/push and stale-snapshot checks.	dotfiles-autoupdate and tests	removed or rewritten
+README.md	399	401	restates	Preserve committed/push-pending state and retry only push.	dotfiles-autoupdate and tests	removed or rewritten
+README.md	403	423	restates	Directory tree, purposes and installer entry points.	git ls-files, install.conf.yaml and host-install	removed or rewritten
+README.md	427	428	restates	Portable/host directory split.	install.conf.yaml and host-install; prose generalizes over exceptions.	removed or rewritten
+README.md	429	430	enforceable	Install target links and reload shared skills.	Dotbot manifest/discovery fixture.	removed or rewritten
+README.md	431	431	enforceable	Correct unit type, group and automatic enablement.	Fixture installation and effective unit checks.	removed or rewritten
+README.md	435	437	judgment	Owner must identify source and backup devices.	Machine-specific data selection with destructive direction.	removed or rewritten
+README.md	438	438	restates	Runtime stores and credit retry/delivery policy.	credit-claim scripts, units and tests	removed or rewritten
+README.md	439	439	restates	Jellyfin image mount paths and launch command.	config/host/jellyfin/docker-compose.yml	removed or rewritten
+README.md	440	440	restates	Calibre managed library, raw archive, backups and persistent volume locations.	compose.yaml and repair-japanese-epubs	removed or rewritten
+README.md	440	440	judgment	Re-audit Japanese EPUB imports.	Operator maintenance preference.	removed or rewritten
+README.md	441	441	enforceable	Battery display requires host capability, enabled block and acpi.	Host-specific config and dependency probe.	removed or rewritten
+config/AGENTS.md	3	3	restates	Global and workspace links share a source.	install.conf.yaml	removed or rewritten
+config/AGENTS.md	3	3	enforceable	Nested projects do not automatically inherit the workspace link.	Directory discovery smoke test with nested Git roots.	removed or rewritten
+config/AGENTS.md	3	3	judgment	Keep only cross-project decisions in the global source.	Semantic scope.	removed or rewritten
+config/AGENTS.md	6	11	restates	OS, window manager, shell, terminal, package manager and editor.	os-release, live environment and tracked app config; availability can drift.	removed or rewritten
+config/AGENTS.md	14	14	enforceable	Use project-local uv environments.	Per-project pyproject and environment setup check.	removed or rewritten
+config/AGENTS.md	15	16	enforceable	Discover installed tools and versions rather than pinning prose.	Probe commands in the target environment.	removed or rewritten
+config/AGENTS.md	19	19	judgment	Prefer the personal ~/git checkout convention.	User preference affecting paths across repositories.	removed or rewritten
+config/AGENTS.md	20	20	restates	Repositories may provide local agent instructions.	Runtime instruction discovery.	removed or rewritten
+config/AGENTS.md	21	21	enforceable	Use uv and project-local .venv.	Same rule as line 14.	removed or rewritten
+config/AGENTS.md	22	23	restates	Handbook/skill locations and distribution.	bootstrap-tech-handbook and install.conf.yaml	removed or rewritten
+config/AGENTS.md	26	28	enforceable	Resolve handbook in environment/sibling/home order.	Implement resolver once with temporary-directory precedence cases.	removed or rewritten
+config/AGENTS.md	30	31	judgment	Use workflow or review handbook as task requires.	Engineering domain routing.	removed or rewritten
+config/AGENTS.md	32	33	judgment	Respect local justified exceptions.	Requires interpreting project scope.	removed or rewritten
+config/AGENTS.md	36	36	enforceable	Resolve repo DESIGN.md or shared convention and template.	Resolver with existing/missing design fixtures.	removed or rewritten
+config/AGENTS.md	36	36	judgment	Determine whether task needs design decisions.	Semantic trigger.	removed or rewritten
+config/AGENTS.md	39	39	restates	User service targets and inspection commands.	services-workflow, host-install and unit declarations.	removed or rewritten
+config/AGENTS.md	39	39	judgment	Apply system changes via repo-managed source.	Global behavioral preference; writing off-repo bypasses repo CI.	removed or rewritten
+config/AGENTS.md	42	42	restates	Vault path and local context skill.	obsidian-vault/SKILL.md	removed or rewritten
+config/AGENTS.md	42	42	judgment	Avoid repeating vault content globally.	Editorial scope.	removed or rewritten
+config/AGENTS.md	44	44	judgment	Require current explicit intent before opening/focusing or launching Obsidian.	User interaction and authorization boundary.	removed or rewritten
+config/AGENTS.md	44	44	enforceable	Open existing matching vault window in a new tab or report missing window.	Window discovery/IPC wrapper with no-launch tests.	removed or rewritten
+config/AGENTS.md	47	47	restates	Board path and planning agent.	kanban-planner description and inputs	removed or rewritten
+config/AGENTS.md	47	47	judgment	Route read-only planning to the planner.	Recognize user intent.	removed or rewritten
+config/AGENTS.md	50	50	judgment	Keep durable decisions separate from Linear execution tracking.	Domain governance.	removed or rewritten
+config/AGENTS.md	50	50	enforceable	Resolve shared and optional local Linear workflow.	Resolver over fixture repos.	removed or rewritten
+config/AGENTS.md	53	53	judgment	Use current 3PL technology positioning; verify customer claims against current project evidence.	Organization-specific narrative and factual judgment.	removed or rewritten
+config/AGENTS.md	56	56	judgment	Use training context only for training advice and verify the current plan.	Scope and evidence required for personal information.	removed or rewritten
+config/AGENTS.md	57	57	judgment	Professional background is personal context.	Source when relevant; independent of dotfile implementation.	removed or rewritten
+config/AGENTS.md	60	60	judgment	Communicate directly and describe the actual tradeoff.	Style preference.	removed or rewritten
+config/AGENTS.md	60	61	enforceable	Detect explicit filler and unsupported math delimiters.	Output linter with fenced-code and literal-dollar exceptions.	removed or rewritten
+config/AGENTS.md	61	61	judgment	Choose legible text equations.	Reader/terminal preference.	removed or rewritten
+config/AGENTS.md	62	62	judgment	Execute verification locally unless an interaction, device or destructive action requires handoff.	Authorization and feasibility vary by task.	removed or rewritten
+config/AGENTS.md	63	63	judgment	Match verification effort to stability, disagreement, stakes and request.	Context-dependent research policy.	removed or rewritten
+config/AGENTS.md	63	63	enforceable	Cap lookups for simple current facts; avoid interactive terminal lookup in headless Hermes.	Agent tool routing/budget for classified sessions.	removed or rewritten
+config/AGENTS.md	64	64	judgment	Prefer stdlib and avoid unnecessary environment changes.	Dependency tradeoff.	removed or rewritten
+config/AGENTS.md	64	64	enforceable	Check import availability using the actual interpreter and protect Hermes' venv.	Interpreter-specific dependency preflight and install policy.	removed or rewritten
+config/AGENTS.md	65	65	enforceable	Keep SSH handoffs to paste-safe lines.	Lint continuations and width in command blocks for SSH.	removed or rewritten
+config/AGENTS.md	65	65	judgment	Move complex remote procedures into a script.	Complexity and context.	removed or rewritten
+config/AGENTS.md	66	66	judgment	Read remote state directly; hand remote mutations to user.	Authorization boundary across general tools.	removed or rewritten
+config/AGENTS.md	67	67	judgment	Match scope to observed project stage, including the cost of future scaling.	Engineering tradeoff.	removed or rewritten
+config/AGENTS.md	68	68	judgment	Preserve deferred/gated choices when writing plans.	Requires interpreting decisions and evidence.	removed or rewritten
+config/AGENTS.md	71	71	enforceable	Hook approval is runtime and hash dependent.	Verify against current CLI using isolated hook/trust fixtures; universal claim about cosmetic changes needs checking.	removed or rewritten
+config/AGENTS.md	71	71	enforceable	Remind user when a hook edit needs reapproval.	Compare effective runtime hashes during deployment.	removed or rewritten
+config/AGENTS.md	72	72	restates	Claude wrapper and native Codex behavior differ.	config/zshrc and runtime tab-title integration	removed or rewritten
+config/AGENTS.md	72	72	judgment	Avoid introducing extra wrapper aliases.	User shell preference.	removed or rewritten
+config/AGENTS.md	73	73	enforceable	Translate shared tool names to the Hermes API.	Capability mapping checked against available tool registry.	removed or rewritten
+config/agent-agents/kanban-planner.md	2	4	restates	Name, tool list and supported planner triggers.	Agent manifest fields; compare against Codex counterpart.	partly retained
+config/agent-agents/kanban-planner.md	3	3	judgment	Interpret natural-language planning and card requests.	Role dispatch judgment.	removed or rewritten
+config/agent-agents/kanban-planner.md	3	9	enforceable	Planner has read-only responsibilities.	Read-only execution sandbox with no write/commit capabilities; Bash tool whitelist alone cannot guarantee this.	partly retained
+config/agent-agents/kanban-planner.md	9	9	judgment	Hand action requests back to parent.	Task boundary.	removed or rewritten
+config/agent-agents/kanban-planner.md	13	13	enforceable	Locate the portfolio board.	Configurable input path with missing-file probe.	removed or rewritten
+config/agent-agents/kanban-planner.md	17	21	enforceable	Default scoped project from checkout name and card tag; explicit project overrides.	Parser/resolver fixture tests including untracked checkout.	removed or rewritten
+config/agent-agents/kanban-planner.md	25	25	enforceable	Read cards by column and project tag.	Pure board parser tests.	removed or rewritten
+config/agent-agents/kanban-planner.md	29	29	enforceable	Column and priority ordering; omit Done by default.	Structured output fixture.	removed or rewritten
+config/agent-agents/kanban-planner.md	31	35	enforceable	Extract card ID, title, tags, optional date and single scratchpad link.	Typed card record and parser fixtures.	removed or rewritten
+config/agent-agents/kanban-planner.md	37	37	enforceable	Default result limit roughly ten.	Report limit with explicit override.	removed or rewritten
+config/agent-agents/kanban-planner.md	37	37	judgment	Keep the dashboard concise.	Output preference.	removed or rewritten
+config/agent-agents/kanban-planner.md	41	53	enforceable	Resolve linked scratchpads to local decoded paths before network access.	Validate host, organization, repository and path containment in resolver tests.	removed or rewritten
+config/agent-agents/kanban-planner.md	54	54	judgment	Decide which section explains the requested card when anchors are approximate.	Semantic match.	removed or rewritten
+config/agent-agents/kanban-planner.md	56	58	enforceable	Fetch only when no suitable local checkout/file exists.	Offline fixture plus stub network fallback.	removed or rewritten
+config/agent-agents/kanban-planner.md	62	62	judgment	Return a direct synthesis to parent.	Editorial decision.	removed or rewritten
+config/agent-skills/browser-use/SKILL.md	2	2	enforceable	Skill name equals its installation key	Check YAML frontmatter against directory basename.	verbatim
+config/agent-skills/browser-use/SKILL.md	3	3	judgment	Route requests to this named skill according to its described scope.	Loader uses the description for semantic selection.	verbatim
+config/agent-skills/browser-use/SKILL.md	8	8	judgment	Retain the requested browser/profile and distinguish a visible-tab action from a service request.	Resolve which session the person means.	verbatim
+config/agent-skills/browser-use/SKILL.md	12	12	enforceable	Match URL/profile and refresh element references after UI transitions.	Check target and snapshot generation in the browser adapter.	verbatim
+config/agent-skills/browser-use/SKILL.md	12	12	judgment	Choose controls by their accessible name and page meaning.	The requested target can have several matches.	verbatim
+config/agent-skills/browser-use/SKILL.md	14	21	enforceable	Find the requested workspace windows from the i3 tree.	Extract the jq projection into a window lookup with fixture trees.	verbatim
+config/agent-skills/browser-use/SKILL.md	23	23	enforceable	Keep screenshots of private content temporary.	Use temporary directories with scoped cleanup.	verbatim
+config/agent-skills/browser-use/SKILL.md	23	28	enforceable	Verify selected desktop XID/focus and use current capture-relative coordinates.	Input helper can require a matching active XID and current capture dimensions.	verbatim
+config/agent-skills/browser-use/SKILL.md	32	32	judgment	Verify the destination/content matches the requested result.	Visual success depends on the task.	verbatim
+config/agent-skills/browser-use/SKILL.md	33	34	enforceable	Before typing, validate the window, tab and field; enter literal data in one field per action.	Require target identity, focused element and stdin in an input helper.	verbatim
+config/agent-skills/browser-use/SKILL.md	35	35	enforceable	Wait for observable change and check state before retrying.	Implement idempotency/confirmation in the site-specific adapter.	verbatim
+config/agent-skills/browser-use/SKILL.md	35	36	judgment	Disclose unintended effects and preserve the scope of draft/save/submit authority.	Consent and interpretation of ambiguous page state are contextual.	verbatim
+config/agent-skills/career-search/SKILL.md	2	2	enforceable	Skill name equals its installation key	Check YAML frontmatter against directory basename.	verbatim
+config/agent-skills/career-search/SKILL.md	3	3	judgment	Route requests to this named skill according to its described scope.	Loader uses the description for semantic selection.	verbatim
+config/agent-skills/career-search/SKILL.md	8	8	enforceable	Resolve the private career workspace.	Define a single path in the launcher/backend.	verbatim
+config/agent-skills/career-search/SKILL.md	10	10	judgment	Tailor in the current chat, give an apply verdict and previous employer history.	Interpret role fit and choose the strongest evidence.	verbatim
+config/agent-skills/career-search/SKILL.md	10	10	enforceable	Generate named PDFs, link all page previews and file a confirmed version.	Cover filename, output paths, page count and confirmation transitions with fixtures.	verbatim
+config/agent-skills/career-search/SKILL.md	12	12	judgment	Use batch workflow for a supplied list and honor the named signed-in session.	Request distinguishes interactive review from collection.	verbatim
+config/agent-skills/career-search/SKILL.md	14	14	restates	The career launcher exposes role actions, help and role context.	config/bin/career and config/career implement the interface.	verbatim
+config/agent-skills/career-search/SKILL.md	14	14	judgment	Explain the visible controls when asked about the interface.	User-facing support preference.	verbatim
+config/agent-skills/career-search/SKILL.md	16	16	enforceable	Route TUI writes through the workspace backend, preserving generated views and collector ownership.	Restrict writable paths and test state generation.	verbatim
+config/agent-skills/career-search/SKILL.md	18	18	judgment	Resume saved next action from career workflow, state and strategy without repeating intake.	Saved intent requires interpretation.	verbatim
+config/agent-skills/career-search/SKILL.md	20	20	judgment	Default generic search to applications; mocks and diagnosis require opt-in.	User preference.	verbatim
+config/agent-skills/career-search/SKILL.md	22	22	judgment	Limit vault reads, use current role preferences and reassess dated scores.	Personal preferences and fit change.	verbatim
+config/agent-skills/career-search/SKILL.md	24	24	enforceable	Keep automated recommendations separate from explicit interactive user decisions.	A typed backend command can require the observed decision.	verbatim
+config/agent-skills/career-search/SKILL.md	26	26	judgment	Select interview preparation materials to match the requested stage.	Interview stage is contextual.	verbatim
+config/agent-skills/career-search/SKILL.md	28	28	judgment	Ask one mock question at a time, record observed evidence and pending work, honor timing/text limits.	Interview evaluation and feedback require judgment.	verbatim
+config/agent-skills/career-search/SKILL.md	30	30	judgment	Use supported claims, restrict submissions and external contact to Adrian, use saved jobs read-only.	Permission and attribution depend on the conversation.	verbatim
+config/agent-skills/career-search/SKILL.md	30	30	enforceable	Preserve submitted versions and log actual confirmed events.	Implement an append-only submission ledger.	verbatim
+config/agent-skills/career-search/SKILL.md	32	32	judgment	Distinguish clearance held from eligibility for clearance.	Personal factual constraint matters when assessing employer wording.	verbatim
+config/agent-skills/career-search/SKILL.md	34	34	enforceable	Write session handoff without clobbering live user edits or publishing private material.	Revision-checked private writes and publication allowlists.	verbatim
+config/agent-skills/career-search/SKILL.md	34	34	judgment	Distinguish proposed actions from observed facts and disclose gaps.	Assess evidence for each statement.	verbatim
+config/agent-skills/career-search/agents/openai.yaml	1	4	enforceable	Structured UI labels, default prompt and optional brand color describe this skill.	Validate field names, prompt skill reference, types and optional color; preserve metadata consumers.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	3	3	judgment	Continue tailoring in the current chat using existing profile evidence.	User workflow preference.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	7	7	enforceable	Search exact role and employer across backend, pipeline, manual applications, draft versions and archived PDFs.	Test a read-only history query with historical names and job IDs.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	9	9	enforceable	Normalize case, punctuation and corporate suffixes; match requisition ID or URL.	Fixture-based company/role key normalization.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	9	9	judgment	Verify plausible aliases and recruiter/client identity, leaving undisclosed clients unknown.	A normalized string cannot prove employer identity.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	11	11	enforceable	Report draft and submission separately with recorded dates and links; require submission evidence.	Typed history result distinguishes found, absent and inaccessible.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	11	11	judgment	Qualify an uncertain employer match or incomplete records.	Review uncertainty in the available evidence.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	13	13	enforceable	Reuse a same-role draft and disambiguate filenames for multiple roles at one company.	Test role identity and filename collision cases.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	17	17	enforceable	Locate master CV, references and curation research in private workspace.	Collect named sources through one workspace resolver.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	19	19	judgment	Read employer instructions, prefer official listing, request missing evidence and qualify vacancy currency.	Decide whether the advert is complete or current.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	19	19	enforceable	Record listing origin/date and keep untrusted listing text out of tool instructions.	Structured ingest and provenance fixtures.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	21	21	judgment	Classify role scope, essential requirements, evidence and unknowns; avoid invented ATS scoring.	Semantic fit assessment.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	23	23	judgment	Lead with apply/conditional/skip and evidence, decisive gaps and strongest angle; ask material questions and reserve negative comparisons for private discussion.	Editorial choice and user preference.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	27	27	enforceable	Diff every version against master; preserve patent, full grouped skills and links; verify extracted PDF sections after edits.	Compare normalized sections in source and extracted PDF against the master.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	27	27	judgment	Restore a relevant omitted project/publication or explain the omission privately.	Determine which evidence supports a core requirement.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	29	29	judgment	Preserve titles, chronology, attribution and evidence boundaries while selecting employer-specific bullets.	Reviews claims in context, including adjacent technical experience.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	31	31	judgment	Use concrete supported outcomes, natural terminology, UK English and employer AI policy.	Editorial and employer-specific judgment.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	33	33	judgment	Choose a two-page default and tailor the strongest evidence first using prior submitted CVs; assess progression, core requirements and warranted omissions.	Selection and adequacy of evidence require review.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	33	33	enforceable	Use standard single-column A4 layout, keep headings with first content and allow inter-bullet breaks; honor explicit page limits and preserve the master.	Renderer layout constraints and overflow/page-count fixtures.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	35	35	enforceable	Diff, render and check each initial CV and saved revision in the same delivery.	Implement one render-and-deliver operation.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	35	35	judgment	Explain editorial choices and use actual motivations for requested cover letters.	Supported personalized writing.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	39	39	enforceable	Allocate stable job IDs and monotonically versioned draft paths; maintain indexed private metadata and immutable prior versions.	Atomic version allocation with collisions, retries and mandatory metadata.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	39	39	judgment	Select relevant evidence and unresolved questions; keep full private listings out of shared config.	Personal source handling and synthesis.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	41	41	enforceable	Use readable temp filename, role disambiguation, archived versions and recorded delivery path.	Test conflicting companies, revisions and retrieval.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	43	47	enforceable	Invoke private renderer with exact input/output paths.	Use subprocess argument vector; renderer lives outside this repo.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	49	49	enforceable	Check output format, page count, selectable text and links; produce the employer-required format.	Probe PDF contents and DOCX package when selected.	removed or rewritten
+config/agent-skills/career-search/references/application-tailoring.md	49	49	judgment	Review claim consistency, reading order and appearance, disclose incomplete checks and represent ATS evidence accurately.	Requires visual and evidence-based review.	removed or rewritten
+config/agent-skills/career-search/references/application-tailoring.md	53	53	enforceable	Generate ordered 300 DPI previews in private version directory and verify count/readability against PDF.	Test one- and multi-page PDFs after final layout.	removed or rewritten
+config/agent-skills/career-search/references/application-tailoring.md	55	55	enforceable	Emit one text link per preview page with version labels and attach PDF in Hermes.	Test formatted delivery manifest.	removed or rewritten
+config/agent-skills/career-search/references/application-tailoring.md	59	59	judgment	Recognize actual submission in conversation and clarify only ambiguous role/version.	Intent is contextual.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	59	61	enforceable	Use named or latest delivered version, no-overwrite file with byte check, idempotent repeat, revision-checked status and retryable reporting.	Submission transaction fixtures for missing files and conflicting destinations.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	65	72	enforceable	Emit native attachment or Hermes MEDIA marker for verified output only and track delivery result.	Adapter can test marker placement, path and failure handling.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	74	74	judgment	Requested chat delivery grants no recruiter, email, upload or submission authority.	Communication boundary.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	76	76	enforceable	Record actual delivered/filed versions and state through backend, preserve partial failures and later revisions.	Durable event transitions and conflict tests.	verbatim
+config/agent-skills/career-search/references/application-tailoring.md	76	76	judgment	Interpret responses using role fit and application age without promising uplift.	Outcome attribution requires evidence.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	3	3	judgment	Respect assessment-only and selected-role scope; resume the same ranked review.	Identify the intended batch.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	7	7	enforceable	Reconcile all pages, counts and IDs, including failed, closed or inaccessible records.	Paginated fixture with partial results, duplicates and reported totals.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	8	8	enforceable	Track listing provenance and deduplicate repeated IDs.	Normalize a batch inventory with explicit fields.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	8	8	judgment	Compare recruiter and direct adverts and hold uncertain duplicates.	Undisclosed end clients are ambiguous.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	9	9	enforceable	Distinguish exact submissions, drafts, employer history and no record.	Reuse typed history query.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	10	10	judgment	Read full advert and rank concrete fit as Apply/Conditional/Skip/Hold with a decision-changing condition.	Role and preference interpretation.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	14	14	enforceable	Generate/reuse a checked PDF for each Apply row and requested Conditional; verify required sections.	Batch execution over single-role operations.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	14	14	judgment	Maintain single-role evidence depth when preparing batches.	Editorial review.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	16	16	enforceable	Persist one dated private review, link every row and preview, reconcile counts and distinguish user decision from recommendation.	Typed review renderer and link/count tests.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	20	20	judgment	Resolve grouped confirmations against their referenced Apply or discussed subset.	Conversation scope and intent.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	22	22	enforceable	Process each confirmed role idempotently; update paths, state and explicit skips while retaining per-role failures.	Batch filing and partial-failure tests.	verbatim
+config/agent-skills/career-search/references/batch-career-search.md	24	24	enforceable	On requested cleanup archive remaining drafts after filing, preserve structure and links, verify empty temp.	Temp-directory fixtures for repeat cleanup and name collisions.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	3	3	judgment	Match prep to actual invitation, role, CV, stage and time.	Determine relevance of available evidence.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	7	10	enforceable	Put four short Q&A rows before history on the application index.	Test the index renderer structure.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	11	14	judgment	Identify paying buyer, user, revenue model, products and actual DS maturity with named attributable evidence.	Commercial and technical interpretation.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	16	16	enforceable	Link pack, sources, cards and other supplied materials after the table.	Validate destinations and order.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	16	16	judgment	Label inferences, turn major unknowns into questions and connect likely prompts to CV examples.	Balance conflicting role and invitation evidence.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	20	20	enforceable	Cap recruiter cards at eight by default; one question per front.	Deck validator with explicit overrides.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	20	20	judgment	Choose realistic questions to match call topics and personal motivations.	Interview preparation.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	22	26	enforceable	Use three or four short bullets per answer with bold recall cues.	Validate rendered cards/Markdown structure.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	22	28	judgment	Write first-person evidence or clearly hypothetical responses, use recognizable examples and preserve attribution.	Factual/editorial assessment.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	32	32	enforceable	Use canonical private cards path, sections, links and export command.	Drive a single export and validate structured cards.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	34	34	enforceable	Verify Anki profile/deck, match ID or unique prior front on retries, update in place and avoid duplicates.	Use a mock AnkiConnect with rename, collision and wrong-profile fixtures.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	34	34	judgment	Distinguish preview requests from permission to create live cards.	Conversation authority.	verbatim
+config/agent-skills/career-search/references/interview-preparation.md	36	36	enforceable	Read back note fields/counts/markup or deliver validated TSV with installation pending.	Compare export to AnkiConnect readback.	verbatim
+config/agent-skills/close-out-work/SKILL.md	2	2	enforceable	Skill name equals its installation key	Check YAML frontmatter against directory basename.	verbatim
+config/agent-skills/close-out-work/SKILL.md	3	3	judgment	Route requests to this named skill according to its described scope.	Loader uses the description for semantic selection.	verbatim
+config/agent-skills/close-out-work/SKILL.md	8	18	judgment	Separate integration, release and housekeeping; derive target and cleanup authority from the request/workflow.	A default remote branch proves neither intended target nor authorization.	verbatim
+config/agent-skills/close-out-work/SKILL.md	20	30	restates	Read-only helper reports local refs, worktrees, divergence and ancestry with explicit target/release.	scripts/audit_work.py audit, status and worktrees.	partly retained
+config/agent-skills/close-out-work/SKILL.md	32	37	enforceable	Require refreshed refs and verified PR head/base/merge reachability before destructive cleanup; on fetch failure retain.	Test a proof collector with stale refs and closed/unmerged PRs.	verbatim
+config/agent-skills/close-out-work/SKILL.md	41	47	restates	Protect primary/requested/protected/locked, dirty, ignored, detached, unavailable and unintegrated worktrees; mark other candidates pending verification.	audit_work.audit collects corresponding reason codes.	verbatim
+config/agent-skills/close-out-work/SKILL.md	41	53	judgment	Retain work owned elsewhere or active; identify unique ignored artifacts and prove task ownership or inactivity through Kitty and handoffs.	Process age alone cannot determine ownership or disposability.	verbatim
+config/agent-skills/close-out-work/SKILL.md	54	54	enforceable	Restrict transcript reads to the task.	Scope readable session paths to identified task.	verbatim
+config/agent-skills/close-out-work/SKILL.md	56	61	enforceable	For squash/rebase require merged PR with matching head and base and reachable merge commit; refuse unresolved provenance.	Mock hosted metadata plus disposable Git graph fixtures.	verbatim
+config/agent-skills/close-out-work/SKILL.md	59	61	judgment	Inspect later commits or task diff when provenance is ambiguous.	Review uncertain ownership/integration.	verbatim
+config/agent-skills/close-out-work/SKILL.md	65	68	enforceable	Immediately recheck exact path, head, status, target and process identities; stop only identified resources.	Race fixtures with changed tip, dirty state or PID.	verbatim
+config/agent-skills/close-out-work/SKILL.md	70	80	enforceable	Remove normally, use guarded local branch deletion and preserve refusal; forced deletion needs exact authority, recovery SHA and proof.	Narrow cleanup API with reject-on-refusal cases.	verbatim
+config/agent-skills/close-out-work/SKILL.md	79	86	judgment	Reuse existing explicit authority and keep release, unrelated systems and remote deletion outside generic cleanup.	Authorization depends on conversation.	verbatim
+config/agent-skills/close-out-work/SKILL.md	82	89	enforceable	Protect remote branches with new commits/dependent PRs; retain locked or temporarily inaccessible registrations.	Compare expected remote head and query dependent PRs before removal.	verbatim
+config/agent-skills/close-out-work/SKILL.md	93	102	enforceable	Rerun inventory and emit target/release relation, freshness, unpushed commits, removals and retained reasons; status is read-only.	Report renderer over before/after evidence with status-only fixtures.	verbatim
+config/agent-skills/defuddle/SKILL.md	2	2	enforceable	Skill name equals its installation key	Check YAML frontmatter against directory basename.	verbatim
+config/agent-skills/defuddle/SKILL.md	3	3	judgment	Route requests to this named skill according to its described scope.	Loader uses the description for semantic selection.	verbatim
+config/agent-skills/defuddle/SKILL.md	8	8	judgment	Choose article extraction when a clean Markdown page is requested.	Routing preference already in skill description.	removed or rewritten
+config/agent-skills/defuddle/SKILL.md	10	10	enforceable	Check CLI availability; report missing dependency or command error truthfully.	CLI wrapper can distinguish missing binary and nonzero exit.	removed or rewritten
+config/agent-skills/defuddle/SKILL.md	14	41	restates	Markdown, HTML, JSON, metadata and file-output switches are CLI options.	Defuddle parse --help is the external CLI contract.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	2	2	enforceable	Skill name equals its installation key	Check YAML frontmatter against directory basename.	verbatim
+config/agent-skills/dotfiles-autoupdate/SKILL.md	3	3	judgment	Route requests to this named skill according to its described scope.	Loader uses the description for semantic selection.	verbatim
+config/agent-skills/dotfiles-autoupdate/SKILL.md	8	12	enforceable	Map approve/show/reject phrases to the corresponding command.	Explicit dispatch table and command-output fixtures.	partly retained
+config/agent-skills/dotfiles-autoupdate/SKILL.md	17	19	restates	Repository, command and pending file locations.	config/bin/dotfiles-autoupdate and install.conf.yaml.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	23	30	restates	show prints the detailed snapshot without a commit or push.	config/bin/dotfiles-autoupdate command_show.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	34	41	restates	reject clears pending snapshot without a commit or push.	config/bin/dotfiles-autoupdate command_reject.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	45	55	judgment	Show the snapshot and confirm it matches the intended approval before applying.	Interpret which observed snapshot the user approved.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	56	57	enforceable	Report changed paths, commit and push result or exact failure; do not replay destructive changes.	Render command result including retry state.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	61	61	enforceable	Hermes scheduled approval job runs at five-minute intervals.	Test a declarative scheduler manifest if managed here; installed scheduler is external.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	61	65	restates	Require exact scoped Discord approval after scan and replace prior snapshot.	tests/test_dotfiles_autoupdate.py approval timestamp, chat and replacement tests.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	65	65	judgment	Cron delivery is described as separate from active chat.	Keep operator diagnosis only if it remains true in the installed gateway.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	67	79	restates	Notifications list all changed paths, request approval for actionable drift only, support package additions and silence machine-state-only changes.	tests/test_dotfiles_autoupdate.py scan, notify-only, package and machine-state tests.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	80	80	enforceable	Never run installers on approval.	Use an isolated apply test that rejects installer invocations.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	81	88	restates	Validate snapshot, package state, main, remote and unit hashes; commit/push once; retry same SHA after push failure.	tests/test_dotfiles_autoupdate.py apply refusal, clean repo and failed push cases.	removed or rewritten
+config/agent-skills/dotfiles-autoupdate/SKILL.md	89	89	enforceable	Return summaries to the originating channel unless user provides a different destination.	Bind result delivery to the triggering conversation.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	2	2	enforceable	Skill name equals its installation key	Check YAML frontmatter against directory basename.	verbatim
+config/agent-skills/imoto-one-pagers/SKILL.md	3	3	judgment	Route requests to this named skill according to its described scope.	Loader uses the description for semantic selection.	verbatim
+config/agent-skills/imoto-one-pagers/SKILL.md	8	8	judgment	Create polished collateral with a defensible proof boundary.	Editorial and product evidence.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	12	15	enforceable	Read product messaging and keep output in the one-pager artifacts folder.	Path resolver and constrained artifact writer.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	16	16	judgment	Obtain explicit authority before copying third-party visuals into the vault.	Permission depends on provenance and request.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	20	21	judgment	Ground sections and forbidden claims in product messaging and current drafts.	Evidence and copy decisions.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	22	23	judgment	Choose meaningful current screenshots, crop and vary layout while preserving readable type.	Visual review.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	23	23	enforceable	Copy shared CSS beside template and rewrite URL for the artifact path.	Template materialization test with relative assets.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	24	24	restates	Helper renders previews and validates A4 page count and banned-text patterns.	scripts/imoto_onepager.py render/validate.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	24	24	judgment	Inspect actual-size PDF readability.	Visual review.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	25	25	enforceable	Update navigation when adding artifacts.	Compare generated index links to files.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	27	27	enforceable	Reference links for product/finalization/design guidance resolve.	Markdown link checker.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	31	41	restates	Rendering, cropping, validation commands and dependencies.	scripts/imoto_onepager.py build_parser/check_deps.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	45	45	restates	One-page A4 limit.	validate and shared stylesheet.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	45	49	judgment	Readable print design, informative visual, prominent proof boundary and concrete CTA.	Human/editorial review.	removed or rewritten
+config/agent-skills/imoto-one-pagers/SKILL.md	50	50	judgment	Exclude internal procurement/pricing/secrets and unsupported business or performance claims.	Pattern checks cannot establish evidence for general language.	removed or rewritten
+config/agent-skills/imoto-one-pagers/agents/openai.yaml	1	4	enforceable	Structured UI labels, default prompt and optional brand color describe this skill.	Validate field names, prompt skill reference, types and optional color; preserve metadata consumers.	verbatim
+config/agent-skills/imoto-one-pagers/references/design-standards.md	5	7	restates	Default one-page A4 portrait through Chrome.	assets/one-pager.css, scripts/imoto_onepager.py render and validate.	removed or rewritten
+config/agent-skills/imoto-one-pagers/references/design-standards.md	8	8	judgment	Preserve normal readable type when balancing fit.	Print review.	verbatim
+config/agent-skills/imoto-one-pagers/references/design-standards.md	12	15	judgment	Use operator-friendly density and product-specific tone; avoid generic visual filler.	Creative choice.	verbatim
+config/agent-skills/imoto-one-pagers/references/design-standards.md	13	13	restates	Shared style includes Imoto green and neutral backgrounds.	assets/one-pager.css.	verbatim
+config/agent-skills/imoto-one-pagers/references/design-standards.md	19	24	judgment	Vary hierarchy per product, enlarge meaningful visuals, favor readable audit graphics, prominent proof/CTA, concise cards and informative crops.	Layout depends on available assets and copy length.	verbatim
+config/agent-skills/imoto-one-pagers/references/design-standards.md	28	30	enforceable	Check for overflow, overlap and preview/PDF consistency.	Rendered-box and raster comparison fixtures with intentional decorative overlap excluded.	verbatim
+config/agent-skills/imoto-one-pagers/references/design-standards.md	31	32	judgment	Page should convey offer quickly and read as professional collateral.	Reader evaluation.	verbatim
+config/agent-skills/imoto-one-pagers/references/product-rules.md	7	11	judgment	Driver Shield pilot copy covers owned hardware, local data, external views and evidence review; invite incident discussion or scoped install.	Verify current product messaging before use.	verbatim
+config/agent-skills/imoto-one-pagers/references/product-rules.md	15	15	judgment	Avoid unsupported insurance, dispute, pricing, runtime, accuracy, safety, IP or scale claims.	Requires proof and interpretation.	verbatim
+config/agent-skills/imoto-one-pagers/references/product-rules.md	21	24	judgment	For Route Optimization describe demo/audit, constraints and estimated costs, show route/audit visuals and request a week of exports.	Product-specific evidence and buying motion.	verbatim
+config/agent-skills/imoto-one-pagers/references/product-rules.md	28	28	judgment	Avoid guaranteed savings, customerizing synthetic demos, TMS replacement or unsupported automation.	Distinguish demonstrated from unbuilt capability.	verbatim
+config/agent-skills/imoto-one-pagers/references/product-rules.md	34	36	judgment	Frame Predictive Maintenance as fleet health/data readiness using appropriate triage visuals and request sample exports.	Product positioning.	verbatim
+config/agent-skills/imoto-one-pagers/references/product-rules.md	40	40	judgment	Avoid guaranteed ROI, prediction, prevention, universality or certification.	Evidence assessment.	verbatim
+config/agent-skills/imoto-one-pagers/references/product-rules.md	44	47	judgment	Source or label every number; explain proof limits, omit internal operating details and preserve product stage.	Editorial judgment across products.	verbatim
+config/agent-skills/imoto-one-pagers/references/workflow.md	5	8	enforceable	Use canonical vault, messaging and artifact roots.	Central path resolver, with temporary-root tests.	removed or rewritten
+config/agent-skills/imoto-one-pagers/references/workflow.md	12	15	enforceable	Load source files and require the approved section structure before rendering.	Check required input files and document headings.	verbatim
+config/agent-skills/imoto-one-pagers/references/workflow.md	16	19	judgment	Prefer informative current visuals with accurate capabilities and useful crops.	Visual/evidence review.	verbatim
+config/agent-skills/imoto-one-pagers/references/workflow.md	20	23	enforceable	Materialize template and CSS into output directory so stylesheet resolves.	Test copied artifact with local styles.	verbatim
+config/agent-skills/imoto-one-pagers/references/workflow.md	24	24	restates	Render PNG and PDF with the helper.	scripts/imoto_onepager.py render.	verbatim
+config/agent-skills/imoto-one-pagers/references/workflow.md	25	30	judgment	Inspect text, visual clarity and proof boundary.	Visual editorial review.	verbatim
+config/agent-skills/imoto-one-pagers/references/workflow.md	26	28	enforceable	Check one-page fit and text overlap.	PDF page metadata and bounding-box tests.	verbatim
+config/agent-skills/imoto-one-pagers/references/workflow.md	31	31	restates	Run artifact validation.	scripts/imoto_onepager.py validate.	verbatim
+config/agent-skills/imoto-one-pagers/references/workflow.md	32	32	enforceable	Update index links.	Compare artifact paths against both indexes.	verbatim
+config/agent-skills/imoto-one-pagers/references/workflow.md	36	38	judgment	Resolve unsettled copy before visual production and revise visuals before shrinking text.	Reader and product judgment.	verbatim
+config/agent-skills/imoto-one-pagers/references/workflow.md	42	54	restates	Rendering and validating PDFs are existing CLI commands.	scripts/imoto_onepager.py build_parser.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	2	2	enforceable	Skill name equals its installation key	Check YAML frontmatter against directory basename.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	3	3	judgment	Route requests to this named skill according to its described scope.	Loader uses the description for semantic selection.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	4	4	enforceable	Allowed tool names are structured metadata.	Schema-check the declared capability list.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	9	9	restates	Scanner finds local repositories with Imoto-Labs GitHub remotes.	scripts/imoto_wiki_repo_scan.py scan/normalize_remote_repo.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	9	11	enforceable	Limit updates to bounded wiki activity sections and preserve authored content.	Confine writer to a single marked span; golden tests for byte preservation.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	17	22	restates	Scanner, local state and vault project paths.	Scanner GIT_ROOT, VAULT_PROJECTS and STATE_DIR.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	24	33	restates	Remote patterns and publishing-repo exclusions.	normalize_remote_repo and scan.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	34	34	enforceable	Exclude secret files, Git internals and sensitive storage from reads.	Restrict readable paths and test symlink escapes.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	38	47	enforceable	Replace only balanced repo-specific activity markers; propose changes to other sections.	Golden tests for multiple/missing markers and unchanged exterior text.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	51	55	restates	Scanner invocation and JSON output shape.	Scanner main/scan.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	57	57	enforceable	Gate on wake flag except explicitly requested read-only Linear activity with a mapped item.	Decision table over scanner and Linear results.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	59	64	enforceable	Render only mapped changed repos from approved sources with window, branch, commits, local state and reviewed sources.	Constrain inputs and render a typed activity record.	partly retained
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	64	64	judgment	Do not interpret uncommitted state as evidence of release.	Source significance depends on the claim.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	66	66	enforceable	Use seven-day read-only Linear metadata; continue on disabled initiatives capability.	Read-only adapter and capability-error fixture.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	67	69	enforceable	Require exact alias or documented explicit link; put unmapped items in summary and factual mapped fields in block.	Mapping fixtures for ambiguous and absent links.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	70	70	judgment	Do not infer durable product, deployment or customer claims from Linear.	Evidence/positioning boundary.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	72	75	enforceable	Summarize unmapped repos; only explicitly enabled creation may add draft pages/index.	Typed creation flag; use immutable default in scheduled mode.	partly retained
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	77	80	judgment	Change index only for approved new page or demonstrably stale documented status.	Authorial permission and source assessment.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	82	86	enforceable	Validate frontmatter, balanced markers, restricted reads and changed files in the vault.	Run post-edit checks on actual output paths.	partly retained
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	88	115	enforceable	Format the report and select no-new-commits message from actual commit count.	Template and empty/nonempty snapshot tests.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	121	125	enforceable	Restrict sources to approved Git metadata, docs, manifests, wiki page and mapped read-only seven-day activity.	Input allowlist with linked-index and mapping fixtures.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	127	136	judgment	Require evidence for deployment, traction, compliance, PII approval, accuracy and ROI; commits or activity alone cannot support positioning.	Requires reading evidence and product wording.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	140	153	restates	Product repo-title alias table.	Scanner ALIASES.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	155	155	enforceable	Reject conflicting aliases and page matches.	Scanner fixture with two candidate pages and conflicting content.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	161	166	enforceable	Named Friday cron schedule, scanner invocation, capabilities and delivery settings.	Put intended settings in scheduler configuration; verify against runtime separately.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	168	168	enforceable	Cron payload grants only scoped block writes and unmapped reporting.	Test scheduled job capability profile and bounded writer.	verbatim
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	172	172	judgment	Do not infer a product claim from a repo name.	Source interpretation.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	173	174	enforceable	Protect authored text and public folders from secret output.	Bounded write adapter and secret fixtures.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	175	175	judgment	Dirty state is insufficient evidence of shipping.	Source interpretation.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	176	177	enforceable	Flag missing messaging docs and unmapped repos while preserving files.	Assert no secondary writes and coverage of unmapped entries.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	178	178	judgment	Keep execution history separate from strategy.	Evidence boundary.	removed or rewritten
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	182	187	enforceable	Verify scanner success, project path, metadata, markers, repo summaries and read-only mapped/unmapped Linear outputs.	End-to-end fixture with bounded writes and read-only provider.	partly retained
+config/agent-skills/imoto-wiki-autoupdate/SKILL.md	188	188	judgment	Keep sensitive personal content out of wiki.	Generic PII cannot be established from lexical rules alone.	verbatim
+config/agent-skills/job-market-tracker/SKILL.md	2	2	enforceable	Skill name equals its installation key	Check YAML frontmatter against directory basename.	verbatim
+config/agent-skills/job-market-tracker/SKILL.md	3	3	judgment	Route requests to this named skill according to its described scope.	Loader uses the description for semantic selection.	verbatim
+config/agent-skills/job-market-tracker/SKILL.md	8	8	restates	Collector retrieves, stores, computes thresholds and renders/validates dashboard.	scripts/job_market_tracker.py Tracker.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	8	8	judgment	Agent scores semantic fit only for new or materially changed evidence.	Interpret evidence under user's applied ML rubric.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	12	15	restates	Collector, dashboard, credentials and cache paths.	Tracker DEFAULT_ROOT, DEFAULT_CREDENTIALS and DEFAULT_CACHE.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	16	17	enforceable	Scoring and setup references resolve.	Check skill-relative links.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	19	19	enforceable	Keep credentials and raw descriptions outside the vault and publishing paths.	Negative fixture across all generated outputs and publication allowlist.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	23	23	restates	Finalization and alerts require no pending jobs.	Tracker._require_complete_workflow and finalize_run.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	25	33	restates	Inspect durable state and resume failed/current workflows.	Tracker.run_status/resume_run/collect state guards.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	34	34	enforceable	After recovery run another collection only if older than local today.	Workflow driver with frozen dates at local midnight.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	36	48	restates	Collection returns a workflow ID without rendering; pending supports a bounded batch and output file.	Tracker.collect, pending and build_parser.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	50	50	enforceable	Score the entire exact run batch using valid write mechanism and reread scores before overwrite in Hermes.	Per-batch destination and typed exact-ID input; test transport in Hermes.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	50	50	judgment	Use evidence and record uncertainty for missing information.	Semantic scoring.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	52	58	enforceable	Apply each batch until pending count and jobs reach zero.	Driver loop with 31, 60, partial and failing batch fixtures.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	60	73	restates	Finalize generates dashboard, validates and then makes alert candidates available.	Tracker.finalize_run, validate, alerts and CLI.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	75	75	enforceable	Return exact silent token when there are no candidates or reportable failures.	Test no-op notification rendering.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	77	81	enforceable	Deliver role, company, logistics, score, reason, gap and official link; mark only delivered jobs.	Bind result manifest to successful alert delivery.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	83	83	restates	Material changes, increasing priority and repeated versus setup health failures control alerts.	Tracker.alerts, _record_health and mark_alerted.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	85	85	enforceable	On workflow failure record a nonsecret summary, stop and resume durable batches next invocation.	Driver failure injection at each transition.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	89	94	judgment	Use Career workflow for interactive search and keep legacy automated rubric distinct from user intent.	Product boundary and role preference.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	96	106	restates	set-status supports enum review states and optional rating/priority override.	Tracker.set_status, USER_STATES and build_parser.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	108	108	enforceable	Report bands after each 25 user ratings without modifying thresholds.	Counter fixture at 24/25/26 and repeat delivery.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	112	112	restates	Collector implements official APIs and public ATS clients.	Tracker.collect_* and ATS_SOURCES.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	113	114	judgment	Collection grants no LinkedIn automation, application or contact authority.	Cross-tool usage permission.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	115	115	judgment	Treat missing salary as unknown and neutral.	Semantic evaluator's scoring decision.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	116	118	restates	Preserve manual fields, retain stale records, support purge and prefer ATS during deduplication.	Tracker._merge/_update_lifecycle/purge_source and SOURCE_RANK.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	117	117	judgment	Source purge requires license-removal purpose.	Human authorization boundary.	removed or rewritten
+config/agent-skills/job-market-tracker/SKILL.md	122	132	enforceable	Run collector fixtures and validate skill metadata on changes.	Invoke existing tests and schema validation in CI.	removed or rewritten
+config/agent-skills/job-market-tracker/agents/openai.yaml	1	5	enforceable	Structured UI labels, default prompt and optional brand color describe this skill.	Validate field names, prompt skill reference, types and optional color; preserve metadata consumers.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	3	3	restates	Collector sums components, applies caps and keeps overrides.	Tracker.apply_scores, _priority and effective_priority.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	5	31	restates	Score envelope carries exact run ID, job IDs, components, evidence and blocker fields.	Tracker.pending and apply_scores validation.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	35	38	judgment	Assign applied-ML, edge vision, applied AI or other by actual scope.	Evidence-based lane choice.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	42	42	restates	Role fit maximum 25.	COMPONENT_LIMITS.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	44	44	judgment	Reward senior hands-on operational modeling over people management, platform or junior scope.	User's semantic scoring rubric.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	46	46	restates	Technical maximum 25.	COMPONENT_LIMITS.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	48	48	judgment	Evaluate evidence for listed technical methods beyond keyword matches.	Semantic fit.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	50	50	restates	Delivery maximum 20.	COMPONENT_LIMITS.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	52	52	judgment	Value ownership, adoption, delivery, measurement and operational reliability.	Semantic fit.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	54	54	restates	Domain maximum 15.	COMPONENT_LIMITS.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	56	56	judgment	Value specified operational industries and applied-AI consulting with real operations experience.	Semantic fit.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	58	58	restates	Logistics maximum 15.	COMPONENT_LIMITS.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	60	60	judgment	Value UK remote and accessible hybrid within stated commute/frequency; block incompatible location, keep unknown salary neutral.	Interpret practical constraints from actual listing.	verbatim
+config/agent-skills/job-market-tracker/references/scoring-contract.md	64	69	restates	Priority thresholds, hard blockers, age and incomplete-description caps.	Tracker._priority.	removed or rewritten
+config/agent-skills/job-market-tracker/references/scoring-contract.md	69	69	judgment	Avoid score inflation and distinguish recommendation-changing unknowns from unpublished salary.	Semantic scoring judgment.	removed or rewritten
+config/agent-skills/job-market-tracker/references/setup.md	3	3	restates	Greenhouse, Lever and Ashby use public job endpoints.	Tracker.collect_greenhouse, collect_lever and collect_ashby.	verbatim
+config/agent-skills/job-market-tracker/references/setup.md	5	5	enforceable	Store credentials at private path with mode 0600.	File mode and owner check on input plus fixture.	verbatim
+config/agent-skills/job-market-tracker/references/setup.md	7	17	restates	Credentials JSON names Adzuna app ID/key and Reed API key.	Tracker.collect_adzuna and collect_reed.	verbatim
+config/agent-skills/job-market-tracker/references/setup.md	19	20	enforceable	Credential setup links target the named providers.	Keep operator-only registration URLs in setup UI or configuration.	verbatim
+config/agent-skills/job-market-tracker/references/setup.md	22	22	restates	Missing credentials allow other sources to proceed.	Tracker.collect and source-health fixtures.	verbatim
+config/agent-skills/job-market-tracker/references/setup.md	22	22	enforceable	No credentials in history, state, logs or alerts.	Inject canary credentials/errors and assert redaction across outputs.	verbatim
+config/agent-skills/job-market-tracker/references/setup.md	26	31	restates	ATS config maps source to an array of named company boards.	Tracker._collect_boards and collect_ashby.	verbatim
+config/agent-skills/job-market-tracker/references/setup.md	32	33	enforceable	Point Wayve at Ashby and remove obsolete Greenhouse mapping.	Private configuration migration fixture; live provider may change.	verbatim
+config/agent-skills/job-market-tracker/references/setup.md	34	42	restates	Only listed Ashby postings, independent board health, repeated partial failures and conservatively attributed legacy records.	Tracker.collect_ashby, _collect_boards, _update_lifecycle and tests/test_tracker.py.	partly retained
+config/agent-skills/kitty-codex-agents/SKILL.md	2	2	restates	Skill identifier kitty-codex-agents	Machine-readable discovery metadata, retain while installed.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	3	3	judgment	Route requests matching kitty-codex-agents	Discovery metadata, evaluate separately from opening the body.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	8	8	judgment	Prefer visible tabs and preserve coordinator	Operator UI preference with tmux exception.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	10	12	judgment	Launch only when delegation requested	Interpret delegation versus maintenance or inspection.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	14	16	judgment	Select coordinator, executor and effort	Role/model tradeoff depends on task and user's override.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	17	20	enforceable	Verify model, effort and permission mode before handoff	Compare process launch options and observed child state against typed brief.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	18	20	judgment	Transfer authority boundaries to child	Requires interpreting authorized actions.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	22	25	judgment	Apply orchestration handbook for Imoto tasks	Project applicability and handoff need domain judgment.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	29	29	judgment	Start with one author, select independent discovery/reviewer when required	Repository-specific review contract.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	30	30	judgment	Separate validator only for distinct acceptance work	Requires assessing avoiding duplicative work.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	31	31	enforceable	Key test evidence by commit, environment, command and result	Validate evidence records and provenance.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	31	31	judgment	Decide whether evidence has become invalid	Depends on scope or uncovered behavior.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	32	32	enforceable	One disk-backed sibling worktree per author	Check canonical paths, filesystem and assignment uniqueness.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	33	33	enforceable	Prohibit shared active writer/reviewer checkouts	Lock ownership and allow only a read-only idle checkout for review.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	34	34	enforceable	Start the interactive TUI unless one-shot requested	Test launcher argv and exceptions.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	35	35	enforceable	Target coordinator's existing OS window	Check returned window ID before handoff.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	36	36	enforceable	Launch held tabs with a stable identifier	Assert arguments and select by variable.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	40	48	enforceable	Verify both binaries and Kitty control transport	Preflight tested against absent CLI and refused socket.	partly retained
+config/agent-skills/kitty-codex-agents/SKILL.md	50	56	enforceable	Resolve exactly one matching coordinator and its endpoint	Match PID/window ancestry and abort on ambiguity.	removed or rewritten
+config/agent-skills/kitty-codex-agents/SKILL.md	54	56	judgment	Ask user only for unresolved window identity	Requires resolving ambiguous operator intent.	removed or rewritten
+config/agent-skills/kitty-codex-agents/SKILL.md	58	66	enforceable	Check free memory, disk threshold, swap and ENOSPC before allocation	Resource preflight with mocked boundary cases.	removed or rewritten
+config/agent-skills/kitty-codex-agents/SKILL.md	66	66	judgment	Set larger disk reserve if build requires it and narrow task when constrained	Depends on build and operator load.	removed or rewritten
+config/agent-skills/kitty-codex-agents/SKILL.md	68	82	enforceable	Resolve commit and ensure clean ownership before worktree reuse	Test dirty/mismatched branch, base and path.	partly retained
+config/agent-skills/kitty-codex-agents/SKILL.md	79	82	judgment	Choose integration branch and assign external port/database/browser ownership	Depends on task context.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	84	88	enforceable	Launch targeted interactive tab with explicit cwd/model/PATH/hold	Fixture-check Kitty argv.	partly retained
+config/agent-skills/kitty-codex-agents/SKILL.md	90	103	enforceable	Inspect startup, placement, input prompt before sending literal brief and Enter	Fake Kitty tree handles exited shell, focus change and trust dialog.	partly retained
+config/agent-skills/kitty-codex-agents/SKILL.md	98	103	enforceable	Close misplaced new unused child only	Validate cleanup ownership by returned ID.	removed or rewritten
+config/agent-skills/kitty-codex-agents/SKILL.md	105	105	judgment	Short handoffs and on-demand troubleshooting	Depends on role and observed startup.	removed or rewritten
+config/agent-skills/kitty-codex-agents/SKILL.md	109	115	enforceable	Poll screen, request history only for scrolled content and check TUI liveness before input	Exercise live, exited, held-shell fixtures.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	117	125	enforceable	Inspect status plus staged, unstaged and committed diffs against pinned base	Git fixture with all three kinds of changes.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	117	117	judgment	Coordinator owns integration and scope	Operator responsibility allocation.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	127	130	enforceable	Verify idle author and commit; key revised review to changed commit	Revision/evidence pipeline can reject stale reviews.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	128	130	judgment	Select neutral review evidence and act on findings	Semantic judgment about bias or material changes.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	134	138	judgment	Allocate focused author tests, issue-specific review tests and one integration owner	Depends on change and milestone.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	140	144	enforceable	Serialize broad checks and record skipped/invalidated evidence with reasons	Shared runner lock and evidence schema.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	140	144	judgment	Assess whether check scope and risk changed	Needs interpretation of impact.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	148	150	enforceable	Distinguish release/integration and inspect squash evidence	close-out-work/scripts/audit_work.py provides branch and worktree evidence.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	152	155	enforceable	Permit cleanup only after results, ownership, idle and clean state	Test cleanup against dirty/untracked/mismatched/live resources.	verbatim
+config/agent-skills/kitty-codex-agents/SKILL.md	159	159	enforceable	Resolve network endpoint on failed Kitty inventory	Covered by coordinator preflight.	removed or rewritten
+config/agent-skills/kitty-codex-agents/SKILL.md	160	160	enforceable	Handle trust dialog before task	Covered by startup guard.	removed or rewritten
+config/agent-skills/kitty-codex-agents/SKILL.md	161	161	enforceable	Target stable variable even after rename	Covered by tag lookup.	removed or rewritten
+config/agent-skills/kitty-codex-agents/SKILL.md	162	162	judgment	Simplify fragile handoff quoting	Prompt composition preference.	removed or rewritten
+config/agent-skills/kitty-codex-agents/SKILL.md	163	163	enforceable	Protect state under resource pressure	Covered by resource and cleanup guards.	removed or rewritten
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	3	3	judgment	Default to visible interactive launch	Same operator preference as main skill.	file removed
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	5	16	enforceable	Resolve coordinator and build targeted launch	Same argv and identity tests as main skill.	file removed
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	18	22	enforceable	Confirm placement and ready TUI	Startup guard with held-shell fixture.	file removed
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	24	29	enforceable	Submit literal prompt and Enter	Mock Kitty transport and assert event order.	file removed
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	31	35	restates	Fetch Kitty scrollback	Kitty get-text --extent all.	file removed
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	37	41	enforceable	Close owned tab after results and authorization	Verify captured tag and task state.	file removed
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	45	45	judgment	Infer interactive mode from spawn request	Duplicates operator preference.	file removed
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	46	46	enforceable	Detect held shell before each send	Mock child exit.	file removed
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	47	47	enforceable	Launch in captured OS window	Assert explicit match.	file removed
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	48	48	enforceable	Include user executable path	Assert child environment.	file removed
+config/agent-skills/kitty-codex-agents/references/interactive-spawn-and-prompt.md	49	49	enforceable	Select by variable	Assert match expression survives title changes.	file removed
+config/agent-skills/kitty-codex-agents/references/invocation-means-launch.md	3	3	judgment	Invocation with a coding task authorizes a visible agent	Declared operator intent.	file removed
+config/agent-skills/kitty-codex-agents/references/invocation-means-launch.md	7	7	enforceable	Launch interactive tab before coding when requested	Trace order test.	file removed
+config/agent-skills/kitty-codex-agents/references/invocation-means-launch.md	8	8	enforceable	Put worktree in named or persistent sibling directory	Check target path.	file removed
+config/agent-skills/kitty-codex-agents/references/invocation-means-launch.md	9	9	enforceable	Set stable identifier	Assert launch option.	file removed
+config/agent-skills/kitty-codex-agents/references/invocation-means-launch.md	10	10	enforceable	Inspect startup state	Fake trust and ready screens.	file removed
+config/agent-skills/kitty-codex-agents/references/invocation-means-launch.md	11	11	enforceable	Send text then Enter	Assert ordered Kitty calls.	file removed
+config/agent-skills/kitty-codex-agents/references/invocation-means-launch.md	12	12	judgment	Coordinate, inspect diffs, allocate shared tests and report evidence	Role ownership.	file removed
+config/agent-skills/kitty-codex-agents/references/invocation-means-launch.md	14	16	judgment	Invocation incident motivates visible launch	Duplicate of line 3.	file removed
+config/agent-skills/kitty-codex-agents/references/task-handoff.md	3	5	enforceable	Write a brief to a file and send absolute path	Assert existence and absolute handoff path.	verbatim
+config/agent-skills/kitty-codex-agents/references/task-handoff.md	4	5	judgment	Separate scratch from durable decisions and exclude sensitive data	Owner decides sensitive material and durable scope.	verbatim
+config/agent-skills/kitty-codex-agents/references/task-handoff.md	7	20	enforceable	Require role, scope, authority, revision, evidence and stop conditions	Typed brief with required fields.	verbatim
+config/agent-skills/kitty-codex-agents/references/task-handoff.md	22	26	judgment	Preserve others' work and give reviewers neutral evidence	Semantic conflict and review independence.	verbatim
+config/agent-skills/kitty-codex-agents/references/task-handoff.md	24	26	enforceable	Require role-specific verification fields in return	Reviewer/author response schemas.	verbatim
+config/agent-skills/kitty-codex-agents/references/task-handoff.md	28	29	enforceable	Check TUI and acknowledge versioned updates before dependent work	Test superseding revisions and missing acknowledgement.	verbatim
+config/agent-skills/kitty-codex-agents/references/task-handoff.md	30	31	judgment	Reconcile active work on resumption	Assess applicability of prior evidence against revision.	verbatim
+config/agent-skills/knap/SKILL.md	2	2	restates	Skill identifier knap	Machine-readable discovery metadata, retain while installed.	verbatim
+config/agent-skills/knap/SKILL.md	3	3	judgment	Route requests matching knap	Discovery metadata, evaluate separately from opening the body.	verbatim
+config/agent-skills/knap/SKILL.md	8	8	restates	Knap renders Markdown templates	knap --help.	removed or rewritten
+config/agent-skills/knap/SKILL.md	10	10	enforceable	Verify tool availability and render success	Check exit status plus requested artifact.	removed or rewritten
+config/agent-skills/knap/SKILL.md	10	10	restates	Runtime prerequisite and install/one-off commands	Package engine/bin metadata.	removed or rewritten
+config/agent-skills/knap/SKILL.md	12	22	restates	Discover syntax, filters and tags offline	knap help syntax/filters/tags.	removed or rewritten
+config/agent-skills/knap/SKILL.md	26	43	restates	Named, inline, piped and overridden inputs	knap render --help.	removed or rewritten
+config/agent-skills/knap/SKILL.md	45	45	restates	JSON object shape, literal string overrides, nested values	Renderer variable binding API.	removed or rewritten
+config/agent-skills/knap/SKILL.md	47	47	restates	One source for template and data; exclusive stdin	CLI parser.	removed or rewritten
+config/agent-skills/knap/SKILL.md	49	49	restates	Stdout, file creation, overwrite, errors and warning behavior	Renderer exit/output contract.	removed or rewritten
+config/agent-skills/knap/SKILL.md	53	68	restates	Interpolation, filter/logic syntax, YAML properties and browser-only variables	knap help syntax/filters.	removed or rewritten
+config/agent-skills/knap/SKILL.md	70	76	restates	Static validation scope and runtime limits	knap validate --help.	removed or rewritten
+config/agent-skills/knap/SKILL.md	76	76	enforceable	Render representative data to check runtime values	Fixture render with missing, nested and typed inputs.	removed or rewritten
+config/agent-skills/knap/SKILL.md	80	87	restates	Pipe Defuddle JSON into template variables	defuddle parse and knap render command APIs.	removed or rewritten
+config/agent-skills/knap/SKILL.md	91	98	restates	CSV, folder and JSON batch inputs and typing	knap batch --help.	removed or rewritten
+config/agent-skills/knap/SKILL.md	100	100	restates	Dry-run, overwrite and duplicate filename behavior	Batch command behavior.	removed or rewritten
+config/agent-skills/knap/SKILL.md	102	102	restates	Filename constraints and default generation	Batch CLI and safe_name filter.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	2	2	restates	Skill identifier obsidian-bases	Machine-readable discovery metadata, retain while installed.	verbatim
+config/agent-skills/obsidian-bases/SKILL.md	3	3	judgment	Route requests matching obsidian-bases	Discovery metadata, evaluate separately from opening the body.	verbatim
+config/agent-skills/obsidian-bases/SKILL.md	10	14	enforceable	Validate extension, YAML, scoped filters, views and formula/property references	Generate and validate example Bases, include missing-formula and malformed YAML fixtures.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	15	15	judgment	Decide when visual verification is needed and permitted	Opening note requires explicit user authority.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	15	15	restates	Bases must be enabled	Obsidian core plugin settings.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	19	29	restates	YAML extension and recursive filter shape	Bases syntax and parser.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	31	34	restates	Formulas shared across views	Bases formula schema.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	35	43	restates	Property namespace controls display labels	Bases properties schema.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	45	47	restates	Named summaries are formulas	Bases summary schema.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	49	72	restates	Typed views, limit, grouping, sorting, filters, display order and summaries	Bases view schema.	partly retained
+config/agent-skills/obsidian-bases/SKILL.md	74	112	restates	Combined global/view predicates, operators and nesting	Bases filter evaluator.	partly retained
+config/agent-skills/obsidian-bases/SKILL.md	129	136	restates	Note, file and formula namespaces plus top-level property prefix	Bases property resolver.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	156	160	restates	Contextual this for main, embed and sidebar	Bases evaluation context.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	162	185	restates	Arithmetic, conditional, formatting and date formula examples	Bases formula evaluator.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	189	189	restates	Function index	Upstream Bases functions reference.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	203	217	restates	Date subtraction yields Duration and numeric fields support rounding	Bases duration and number types.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	219	228	restates	Date arithmetic and unit names	Bases date/duration evaluator.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	232	245	restates	Table view order and summaries example	Bases Table view.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	247	257	restates	Cards view example	Bases Cards view.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	259	268	restates	List view example	Bases List view.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	270	288	restates	Kanban version, groups, group order, missing values and drag restrictions	Bases Kanban view implementation.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	290	299	restates	Maps plugin and coordinate fields	Maps view contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	301	328	restates	Ordered multi-key sort syntax, valid directions and property types	Bases sorting implementation.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	350	405	restates	Task tracker schema example	Composes documented view and formula types.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	406	450	restates	Reading list schema example	Composes documented view and formula types.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	451	479	restates	Daily notes schema example	Composes documented view and formula types.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	480	491	restates	Embed file or named Base view	Obsidian embed syntax.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	493	511	restates	Inline Bases and embedding context	Bases renderer.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	513	543	enforceable	Validate YAML scalars and quoting via parser	YAML parser with invalid colon/nested quote fixtures; original special-character blanket rule is too broad.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	545	555	restates	Date result needs number field before rounding	Bases duration and number types.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	557	565	enforceable	Guard optional date property	Evaluate example on a note lacking due_date.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	567	579	restates	Property keys require explicit note prefix for display label	Bases schema.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	581	581	restates	Empty header label falls back to raw name	Bases view renderer.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	583	593	enforceable	Resolve all formula references	Cross-reference against formulas map.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	595	601	restates	Official grammar and function references	Upstream help URLs; reference pointers.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	117	117	restates	== / equals	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	118	118	restates	!= / not equal	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	119	119	restates	> / greater than	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	120	120	restates	< / less than	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	121	121	restates	>= / greater than or equal	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	122	122	restates	<= / less than or equal	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	123	123	restates	&& / logical and	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	124	124	restates	|| / logical or	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	125	125	restates	<code>!</code> / logical not	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	141	141	restates	file.name / String / File name	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	142	142	restates	file.basename / String / File name without extension	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	143	143	restates	file.path / String / Full path to file	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	144	144	restates	file.folder / String / Parent folder path	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	145	145	restates	file.ext / String / File extension	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	146	146	restates	file.size / Number / File size in bytes	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	147	147	restates	file.ctime / Date / Created time	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	148	148	restates	file.mtime / Date / Modified time	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	149	149	restates	file.tags / List / All tags in file	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	150	150	restates	file.links / List / Internal links in file	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	151	151	restates	file.backlinks / List / Files linking to this file. Slow in large vaults and doesn't refresh when the vault changes; prefer reversing the lookup with `file.links	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	152	152	restates	file.embeds / List / Embeds in the note	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	153	153	restates	file.properties / Object / All frontmatter properties. Doesn't refresh when the vault changes	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	154	154	restates	file.file / File / File object, only usable in specific functions	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	193	193	restates	date() / date(string): date / Parse string to date (`YYYY-MM-DD HH:mm:ss`)	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	194	194	restates	now() / now(): date / Current date and time	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	195	195	restates	today() / today(): date / Current date (time = 00:00:00)	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	196	196	restates	if() / if(condition, trueResult, falseResult?) / Conditional	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	197	197	restates	duration() / duration(string): duration / Parse duration string	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	198	198	restates	file() / file(path): file / Get file object	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	199	199	restates	link() / link(path, display?): Link / Create a link	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	334	334	restates	Average / Number / Mathematical mean	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	335	335	restates	Min / Number / Smallest number	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	336	336	restates	Max / Number / Largest number	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	337	337	restates	Sum / Number / Sum of all numbers	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	338	338	restates	Range / Number / Max - Min	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	339	339	restates	Median / Number / Mathematical median	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	340	340	restates	Stddev / Number / Standard deviation	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	341	341	restates	Earliest / Date / Earliest date	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	342	342	restates	Latest / Date / Latest date	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	343	343	restates	Range / Date / Latest - Earliest	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	344	344	restates	Checked / Boolean / Count of true values	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	345	345	restates	Unchecked / Boolean / Count of false values	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	346	346	restates	Empty / Any / Count of empty values	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	347	347	restates	Filled / Any / Count of non-empty values	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/SKILL.md	348	348	restates	Unique / Any / Count of unique values	Obsidian Bases built-in operator, property or function contract.	removed or rewritten
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	7	7	restates	date() / date(string): date / Parse string to date. Format: `YYYY-MM-DD HH:mm:ss	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	8	8	restates	duration() / duration(string): duration / Parse duration string	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	9	9	restates	now() / now(): date / Current date and time	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	10	10	restates	today() / today(): date / Current date (time = 00:00:00)	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	11	11	restates	if() / if(condition, trueResult, falseResult?) / Conditional	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	12	12	restates	min() / min(n1, n2, ...): number / Smallest number	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	13	13	restates	max() / max(n1, n2, ...): number / Largest number	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	14	14	restates	number() / number(any): number / Convert to number	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	15	15	restates	link() / link(path, display?): Link / Create a link	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	16	16	restates	list() / list(element): List / Wrap in list if not already	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	17	17	restates	file() / file(path): file / Get file object	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	18	18	restates	image() / image(path): image / Create image for rendering	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	19	19	restates	icon() / icon(name): icon / Lucide icon by name	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	20	20	restates	html() / html(string): html / Render as HTML	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	21	21	restates	escapeHTML() / escapeHTML(string): string / Escape HTML characters	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	27	27	restates	isTruthy() / any.isTruthy(): boolean / Coerce to boolean	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	28	28	restates	isType() / any.isType(type): boolean / Check type	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	29	29	restates	toString() / any.toString(): string / Convert to string	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	37	37	restates	date() / date.date(): date / Remove time portion	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	38	38	restates	format() / date.format(string): string / Format with Moment.js pattern	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	39	39	restates	time() / date.time(): string / Get time as string	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	40	40	restates	relative() / date.relative(): string / Human-readable relative time	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	41	41	restates	isEmpty() / date.isEmpty(): boolean / Always false for dates	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	50	50	restates	duration.days / Number / Total days in duration	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	51	51	restates	duration.hours / Number / Total hours in duration	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	52	52	restates	duration.minutes / Number / Total minutes in duration	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	53	53	restates	duration.seconds / Number / Total seconds in duration	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	54	54	restates	duration.milliseconds / Number / Total milliseconds in duration	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	98	98	restates	contains() / string.contains(value): boolean / Check substring	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	99	99	restates	containsAll() / string.containsAll(...values): boolean / All substrings present	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	100	100	restates	containsAny() / string.containsAny(...values): boolean / Any substring present	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	101	101	restates	startsWith() / string.startsWith(query): boolean / Starts with query	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	102	102	restates	endsWith() / string.endsWith(query): boolean / Ends with query	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	103	103	restates	isEmpty() / string.isEmpty(): boolean / Empty or not present	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	104	104	restates	lower() / string.lower(): string / To lowercase	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	105	105	restates	title() / string.title(): string / To Title Case	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	106	106	restates	trim() / string.trim(): string / Remove whitespace	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	107	107	restates	replace() / string.replace(pattern, replacement): string / Replace pattern	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	108	108	restates	repeat() / string.repeat(count): string / Repeat string	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	109	109	restates	reverse() / string.reverse(): string / Reverse string	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	110	110	restates	slice() / string.slice(start, end?): string / Substring	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	111	111	restates	split() / string.split(separator, n?): list / Split to list	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	117	117	restates	abs() / number.abs(): number / Absolute value	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	118	118	restates	ceil() / number.ceil(): number / Round up	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	119	119	restates	floor() / number.floor(): number / Round down	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	120	120	restates	round() / number.round(digits?): number / Round to digits	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	121	121	restates	toFixed() / number.toFixed(precision): string / Fixed-point notation	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	122	122	restates	isEmpty() / number.isEmpty(): boolean / Not present	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	130	130	restates	contains() / list.contains(value): boolean / Element exists	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	131	131	restates	containsAll() / list.containsAll(...values): boolean / All elements exist	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	132	132	restates	containsAny() / list.containsAny(...values): boolean / Any element exists	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	133	133	restates	filter() / list.filter(expression): list / Filter by condition (uses `value`, `index`)	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	134	134	restates	map() / list.map(expression): list / Transform elements (uses `value`, `index`)	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	135	135	restates	reduce() / list.reduce(expression, initial): any / Reduce to single value (uses `value`, `index`, `acc`)	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	136	136	restates	flat() / list.flat(): list / Flatten nested lists	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	137	137	restates	join() / list.join(separator): string / Join to string	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	138	138	restates	reverse() / list.reverse(): list / Reverse order	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	139	139	restates	slice() / list.slice(start, end?): list / Sublist	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	140	140	restates	sort() / list.sort(): list / Sort ascending	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	141	141	restates	unique() / list.unique(): list / Remove duplicates	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	142	142	restates	isEmpty() / list.isEmpty(): boolean / No elements	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	148	148	restates	asLink() / file.asLink(display?): Link / Convert to link	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	149	149	restates	hasLink() / file.hasLink(otherFile): boolean / Has link to file	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	150	150	restates	hasTag() / file.hasTag(...tags): boolean / Has any of the tags	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	151	151	restates	hasProperty() / file.hasProperty(name): boolean / Has property	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	152	152	restates	inFolder() / file.inFolder(folder): boolean / In folder or subfolder	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	158	158	restates	asFile() / link.asFile(): file / Get file object	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	159	159	restates	linksTo() / link.linksTo(file): boolean / Links to file	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	165	165	restates	isEmpty() / object.isEmpty(): boolean / No properties	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	166	166	restates	keys() / object.keys(): list / List of keys	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	167	167	restates	values() / object.values(): list / List of values	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	173	173	restates	matches() / regexp.matches(string): boolean / Test if matches	Obsidian Bases evaluator type/function reference.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	33	33	restates	Calendar fields of a date	Obsidian Bases date type.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	45	45	restates	Subtracting dates yields Duration	Obsidian Bases evaluator.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	56	69	restates	Access a numeric duration field before rounding	Obsidian Bases Duration API and examples.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	71	90	restates	Duration units and arithmetic examples	Obsidian Bases date/duration evaluator.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	94	94	restates	String length field	Obsidian Bases string type.	file removed
+config/agent-skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md	126	126	restates	List length field	Obsidian Bases list type.	file removed
+config/agent-skills/obsidian-cli/SKILL.md	2	2	restates	Skill identifier obsidian-cli	Machine-readable discovery metadata, retain while installed.	verbatim
+config/agent-skills/obsidian-cli/SKILL.md	3	3	judgment	Route requests matching obsidian-cli	Discovery metadata, evaluate separately from opening the body.	verbatim
+config/agent-skills/obsidian-cli/SKILL.md	8	8	restates	Desktop CLI needs open instance	Obsidian desktop IPC.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	12	16	judgment	Open/focus only when explicitly requested now; existing window by default	User authority and desktop preference.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	18	24	enforceable	Inspect i3 window class and vault before any CLI access; use file fallback if absent	Mock window tree, zero/ambiguous match, assert no launch.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	28	36	enforceable	Open via existing vault window Quick Switcher	Simulated inventory includes alternate class and unrelated windows.	partly retained
+config/agent-skills/obsidian-cli/SKILL.md	38	57	enforceable	Reject dialogs; resolve existing relative note, focus identified window, recheck ID before each keystroke	Test focus theft and same-name notes.	partly retained
+config/agent-skills/obsidian-cli/SKILL.md	59	61	enforceable	Verify resulting window title before reporting success	Test failed focus and unexpected title.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	65	69	restates	CLI ships with installer and IPC may fail despite running process	Desktop installer and CLI behavior.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	65	69	judgment	Report missing CLI or blocked socket without installing substitutes or launching desktop	User controls install and window creation.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	71	71	enforceable	Inspect errors in output despite zero exit	Fixture failed commands with status zero.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	73	73	enforceable	Pass literal arguments safely	Avoid shell interpolation via argv and test metacharacters.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	75	92	restates	Parameters, flags, spaces and current command help	obsidian help after desktop preflight.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	93	93	enforceable	Require intentional overwrite	Explicit replace flag in write API.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	95	95	enforceable	Create first and open through existing window	Trace success and failed creation.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	97	97	enforceable	Preserve backslashes and large bodies by direct file writes	Round-trip fixtures for slash-n, slash-t and large payload.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	99	99	enforceable	Preserve dotted filenames with explicit extension	Target-path fixture.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	101	106	restates	Path, name, alias and default active-file resolution	CLI argument resolver.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	108	114	restates	Vault lookup and positional vault argument	Desktop CLI parser.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	116	116	judgment	Resolve ambiguity before mutation	User selects vault.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	118	135	restates	Commands for file, daily, property, task, tag and backlink operations	obsidian help.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	137	137	restates	Move/rename may prompt to update links; delete defaults to trash	Desktop CLI operations.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	137	137	enforceable	Use rename/move to preserve links and gate permanent delete	Test dedicated command construction, explicit deletion mode.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	137	137	judgment	Prefer dedicated mutation commands	Operation selection can depend on use case.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	139	148	restates	List count and placement of output flags	Desktop CLI parser.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	154	174	enforceable	Capture console, reload plugin, inspect errors and visual output	Script dev cycle with output assertions; visual quality needs review.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	174	174	restates	Default and relative screenshot paths	dev:screenshot API.	removed or rewritten
+config/agent-skills/obsidian-cli/SKILL.md	178	196	restates	Eval, CSS, mobile and debugger command examples	obsidian help.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	2	2	restates	Skill identifier obsidian-headless	Machine-readable discovery metadata, retain while installed.	verbatim
+config/agent-skills/obsidian-headless/SKILL.md	3	3	judgment	Route requests matching obsidian-headless	Discovery metadata, evaluate separately from opening the body.	verbatim
+config/agent-skills/obsidian-headless/SKILL.md	8	10	restates	Headless sync/publish and desktop/offline capability limits	ob help; beta status belongs to upstream release metadata.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	14	14	restates	Install, Node engine and command discovery	Package engines and ob --help.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	16	16	restates	Subscription prerequisites	Upstream account entitlement.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	18	18	restates	JSON output	ob option parser.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	22	22	restates	Login state and logout effect	ob login/logout.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	22	22	enforceable	Keep secrets out of command args and chat; interactive login by operator	Credential path restricted to local interactive client.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	26	26	enforceable	Make path and remote identity explicit before mutations	Compare status/list data with target and reject ambiguity.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	30	30	enforceable	Prevent duplicate sync clients and require pre-sync backup evidence	Validate client ownership and snapshot precondition.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	32	40	restates	List, setup, sync, status and unlink command examples	ob sync command set.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	42	42	restates	Vault identifiers, encryption prompt and device-name option	ob sync-setup interface.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	42	42	judgment	Operator enters encryption secret	User controls secret entry.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	44	44	restates	Continuous mode runs until stopped	ob sync --continuous.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	44	44	judgment	Select service or background execution for continuous mode	Depends on intended lifecycle.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	46	46	restates	Create remote vault with selected encryption	ob sync-create-remote.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	50	59	restates	Sync mode, conflicts, folder/content/config flags, clearing lists	ob sync-config --help.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	52	52	enforceable	Require explicit scope for pull-only or mirror	Validate requested sync mode before config mutation.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	63	70	restates	Publish workflow flags and frontmatter defaults	ob publish help.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	70	70	enforceable	Require authorization for all-files or committing preview	Test preview and authorization scope before submission.	removed or rewritten
+config/agent-skills/obsidian-headless/SKILL.md	72	79	restates	Site creation, config, appearance and unlink	ob publish-* commands.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	2	2	restates	Skill identifier obsidian-markdown	Machine-readable discovery metadata, retain while installed.	verbatim
+config/agent-skills/obsidian-markdown/SKILL.md	3	3	judgment	Route requests matching obsidian-markdown	Discovery metadata, evaluate separately from opening the body.	verbatim
+config/agent-skills/obsidian-markdown/SKILL.md	8	8	restates	Markdown extensions	Obsidian reading view parser.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	12	12	restates	Property syntax and defaults	Obsidian YAML frontmatter reader.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	13	13	restates	Body uses standard and extended Markdown	Obsidian parser.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	14	14	enforceable	Use wikilinks internally, regular links externally	Markdown AST rule with internal files and external schemes.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	15	15	restates	Embed notation	Obsidian embed renderer.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	16	16	restates	Callout notation	Obsidian callout renderer.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	17	17	judgment	Check rendering when warranted and authorized	Visual review needs operator permissions.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	19	19	enforceable	Wikilink policy for internal references	Same destination-aware lint as line 14.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	21	29	restates	Heading/block/alias/same-note link forms	Obsidian link grammar.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	30	30	enforceable	Escape table alias pipes and separate table from paragraph	Render AST fixture for both cases.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	32	32	restates	Alias lookup versus display alias	Obsidian link resolver.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	34	46	restates	Block identifiers for paragraphs/lists/quotes	Obsidian link grammar.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	48	60	restates	Embed notes, sections, images, widths and PDF pages	Obsidian embed grammar.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	62	77	restates	Foldable and typed callouts and aliases	Obsidian renderer.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	79	97	restates	Properties example; reserved tags, aliases and cssclasses	Obsidian properties schema.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	99	106	restates	Tag character classes, nesting and YAML form	Obsidian metadata parser.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	108	116	restates	Inline and block comments	Obsidian renderer.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	118	125	restates	Highlight syntax including version-specific colored highlights	Obsidian renderer.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	127	136	restates	Inline and display math delimiters	Obsidian math renderer.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	138	149	restates	Mermaid code block and internal-link class	Obsidian Mermaid integration.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	151	159	restates	Inline and standard footnotes	Obsidian Markdown parser.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	161	194	restates	Integrated example of described forms	Composes preceding syntax.	removed or rewritten
+config/agent-skills/obsidian-markdown/SKILL.md	196	202	restates	Pointers to extension reference	Official Obsidian help.	removed or rewritten
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	3	13	restates	Basic, custom title and title-only forms	Obsidian callout renderer.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	15	23	restates	Expand/collapse markers	Obsidian callout renderer.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	25	31	restates	Nesting	Obsidian blockquote parser.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	51	58	restates	CSS color and icon variables	Obsidian callout stylesheet.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	37	37	restates	note / - / Blue, pencil	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	38	38	restates	abstract / summary`, `tldr / Teal, clipboard	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	39	39	restates	info / - / Blue, info	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	40	40	restates	todo / - / Blue, checkbox	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	41	41	restates	tip / hint`, `important / Cyan, flame	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	42	42	restates	success / check`, `done / Green, checkmark	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	43	43	restates	question / help`, `faq / Yellow, question mark	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	44	44	restates	warning / caution`, `attention / Orange, warning	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	45	45	restates	failure / fail`, `missing / Red, X	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	46	46	restates	danger / error / Red, zap	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	47	47	restates	bug / - / Red, bug	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	48	48	restates	example / - / Purple, list	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/CALLOUTS.md	49	49	restates	quote / cite / Gray, quote	Obsidian default callout registry.	file removed
+config/agent-skills/obsidian-markdown/references/EMBEDS.md	3	9	restates	Embed note, heading or block	Obsidian wikilink renderer.	file removed
+config/agent-skills/obsidian-markdown/references/EMBEDS.md	11	17	restates	Image width, height and scaling	Obsidian embed renderer.	file removed
+config/agent-skills/obsidian-markdown/references/EMBEDS.md	19	24	restates	External image URL and width	Obsidian embed renderer.	file removed
+config/agent-skills/obsidian-markdown/references/EMBEDS.md	26	31	restates	Audio embeds	Obsidian media renderer.	file removed
+config/agent-skills/obsidian-markdown/references/EMBEDS.md	33	39	restates	PDF page/height options	Obsidian PDF viewer.	file removed
+config/agent-skills/obsidian-markdown/references/EMBEDS.md	41	46	restates	Base and named view embeds	Obsidian Bases renderer.	file removed
+config/agent-skills/obsidian-markdown/references/EMBEDS.md	48	62	restates	List embeds require list block identifier	Obsidian block resolver.	file removed
+config/agent-skills/obsidian-markdown/references/EMBEDS.md	64	70	restates	Query code fences embed search	Obsidian search renderer.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	3	22	restates	YAML frontmatter position and example	Obsidian metadata parser.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	36	36	enforceable	Quote YAML wikilink scalar in text/list properties	Check parsed scalar against nested-list fixture.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	40	40	restates	Searchable tags	Obsidian metadata cache.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	41	41	restates	Aliases for suggestions/display	Obsidian link resolver.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	42	42	restates	cssclasses applied to reading/editing views	Obsidian rendering.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	44	63	restates	Inline/YAML tag syntax, characters and nesting	Obsidian metadata parser.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	28	28	restates	Text / title: My Title	Obsidian property type registry.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	29	29	restates	Number / rating: 4.5	Obsidian property type registry.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	30	30	restates	Checkbox / completed: true	Obsidian property type registry.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	31	31	restates	Date / date: 2024-01-15	Obsidian property type registry.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	32	32	restates	Date & Time / due: 2024-01-15T14:30:00	Obsidian property type registry.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	33	33	restates	List / tags: [one, two]` or YAML list	Obsidian property type registry.	file removed
+config/agent-skills/obsidian-markdown/references/PROPERTIES.md	34	34	restates	Tags / Only for the `tags` property	Obsidian property type registry.	file removed
+config/agent-skills/obsidian-vault/SKILL.md	2	2	restates	Skill identifier obsidian-vault	Machine-readable discovery metadata, retain while installed.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	3	3	judgment	Route requests matching obsidian-vault	Discovery metadata, evaluate separately from opening the body.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	8	12	enforceable	Resolve vault/subtree instruction files and canonical case-sensitive directories	Path fixture for moved Career and company directories.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	10	12	judgment	Inspect target collection when its guide is stale	Requires interpreting where new material belongs.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	16	18	judgment	Editing, exporting or syncing grants no implicit or ongoing authority to focus	User desktop preference.	removed or rewritten
+config/agent-skills/obsidian-vault/SKILL.md	20	25	enforceable	Open only a new tab in a known existing vault window; prohibit implicit launch/fallback	Shared existing-window helper; fake missing, ambiguous and changed window.	removed or rewritten
+config/agent-skills/obsidian-vault/SKILL.md	29	37	restates	Upstream skill name, location and function	Skill directory metadata.	removed or rewritten
+config/agent-skills/obsidian-vault/SKILL.md	34	35	enforceable	Pass explicit vault as first CLI argument	Check argv ordering.	removed or rewritten
+config/agent-skills/obsidian-vault/SKILL.md	38	43	judgment	Keep desktop Sync and Quartz; headless migration or Canvas needs task relevance	Existing operator workflow.	removed or rewritten
+config/agent-skills/obsidian-vault/SKILL.md	49	56	enforceable	Use canonical collection paths and named owning guides	Vault fixture and path map for each row.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	51	51	judgment	Follow personal collection's existing pattern	Subject to content and context.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	58	61	enforceable	Title Case, folder-named indexes, frontmatter types and date, index membership, no new archive material	Vault change lint with note type and target collection.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	60	61	judgment	Only add task boxes for explicit requests	Meaning depends on request.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	63	66	enforceable	Preserve requested spelling and create indexed, typed and dated chat drafts	Template and index consistency checks.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	70	72	enforceable	Restrict publish source and exclude credential subtree	Test published tree with private sentinels.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	74	76	judgment	Decide whether particular note should be visible	Author's intended audience.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	74	78	restates	Draft visibility versus status, source versus rendered page	Quartz filters and publisher source.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	77	78	enforceable	Keep secrets out of synced content	Stage allowlist and secret sentinel tests; actual secret identification still needs review.	verbatim
+config/agent-skills/obsidian-vault/SKILL.md	80	82	judgment	Consult publishing context when modifying visibility or navigation	Operational relevance.	verbatim
+config/agent-skills/obsidian-vault/references/publishing.md	3	5	restates	Wiki repository, site and access audience	Deployment/Access config in external wiki; verify live access when consequential.	verbatim
+config/agent-skills/obsidian-vault/references/publishing.md	6	9	restates	Publish source, exclusions, renames, stripped links, commit/push and deploy branch	External publish.sh and Workers configuration.	verbatim
+config/agent-skills/obsidian-vault/references/publishing.md	10	11	restates	Timer interval, persistence and unit location	config/host/systemd/user/imoto-wiki-publish.timer.	verbatim
+config/agent-skills/obsidian-vault/references/publishing.md	13	14	restates	On-demand publish and log commands	imoto-wiki-publish.service ExecStart and journalctl.	verbatim
+config/agent-skills/obsidian-vault/references/publishing.md	16	20	restates	Divergence, dirty content guard, reverse sync and root index exception	External publish.sh and pull.sh.	verbatim
+config/agent-skills/obsidian-vault/references/publishing.md	17	20	judgment	Review local state and manually reconcile changed index	Requires editor intent.	verbatim
+config/agent-skills/obsidian-vault/references/publishing.md	22	25	restates	Git exclusions versus rendering ignores and draft flag	External publish.sh and quartz.config.ts.	verbatim
+config/agent-skills/obsidian-vault/references/publishing.md	25	26	enforceable	Remove broken navigation and update section index	Published site link test.	verbatim
+config/agent-skills/obsidian-vault/references/publishing.md	25	26	judgment	Decide visibility of new section	Audience and sensitivity.	verbatim
+config/agent-skills/obsidian-vault/references/publishing.md	28	29	judgment	Notify owner of exposure, seek rotation and explicit history rewrite	Requires determining exposure and authority.	verbatim
+config/agent-skills/research-first/SKILL.md	2	2	restates	Skill identifier research-first	Machine-readable discovery metadata, retain while installed.	verbatim
+config/agent-skills/research-first/SKILL.md	3	3	judgment	Route requests matching research-first	Discovery metadata, evaluate separately from opening the body.	verbatim
+config/agent-skills/research-first/SKILL.md	8	12	judgment	Resolve material unknowns while reusing supplied decisions	Significance and existing approval depend on the task.	verbatim
+config/agent-skills/research-first/SKILL.md	16	20	judgment	Identify consequence of error; choose relevant primary evidence and stop when sufficient	Applicability/conflict are domain judgments.	verbatim
+config/agent-skills/research-first/SKILL.md	22	25	judgment	Prefer executable probe for installed behavior; separate observation, recommendation and policy	Evidence quality and product policy interpretation.	verbatim
+config/agent-skills/research-first/SKILL.md	29	33	judgment	Escalate material policy/scope/security/cost or irreversible choices; continue independent work	Owner authority and reversibility.	verbatim
+config/agent-skills/research-first/SKILL.md	35	38	judgment	Preserve prior approval and resolve routine details independently	Material changes affect consent.	verbatim
+config/agent-skills/research-first/SKILL.md	38	40	judgment	Record material rationale in owning document, avoid narrating research	Audience and importance are contextual.	verbatim
+config/agent-skills/tech-wiki/SKILL.md	2	2	restates	Skill identifier tech-wiki	Machine-readable discovery metadata, retain while installed.	verbatim
+config/agent-skills/tech-wiki/SKILL.md	3	3	judgment	Route requests matching tech-wiki	Discovery metadata, evaluate separately from opening the body.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	4	4	restates	Allowed tool list	Loader metadata, preserve semantics.	verbatim
+config/agent-skills/tech-wiki/SKILL.md	9	15	restates	Invocation examples restate trigger metadata	Frontmatter description.	partly retained
+config/agent-skills/tech-wiki/SKILL.md	19	21	enforceable	Require URL, prioritize explicit name, prompt if missing	Input schema with optional name and URL validator.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	19	19	judgment	Infer absent name from content	Entity recognition.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	25	26	enforceable	Configure canonical entry and index destinations	Shared path constants; fixture vault.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	32	34	enforceable	Fetch source, GitHub README or arXiv abstract by URL kind	Mock retrieval and URL routing tests.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	38	44	judgment	Find relevant sources, compare alternatives and select enough evidence	Depends on maturity and credibility.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	48	54	enforceable	Upsert existing entry and report operation	Existing-entry fixture verifies no duplicate.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	60	60	judgment	Choose existing category or justify a new one	Depends on fit.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	61	62	enforceable	Default watching and empty projects unless overridden	Metadata constructor and tests.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	63	63	judgment	Match official spelling/case	Identify canonical technology name.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	67	80	enforceable	Entry path, typed frontmatter, current date and section order	Note template with parsed YAML/heading checks.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	79	80	judgment	Explain origin, problem and distinguishing mechanism	Editorial judgment.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	82	83	judgment	Explain mechanism and tradeoffs for technical readers	Editorial judgment.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	85	86	judgment	Describe actual interest and relevance	Requires project context.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	88	93	enforceable	Validate count, Markdown form and required source categories	Renderer accepting typed source roles.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	89	93	judgment	Select useful official and supplemental resources	Depends on open-source and source authority.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	95	96	enforceable	Include only existing related wiki entries; omit empty section	Vault resolution check.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	95	96	judgment	Decide relatedness	Subject matter judgment.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	100	101	enforceable	Switch heading for active use with project; put reference tag after metadata	Template branch tests.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	100	103	judgment	Match depth to real use, concise accessible voice and non-promotional tone	Reader-dependent.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	107	113	enforceable	Upsert correctly structured index category and row without duplicates	Parse index table; round-trip unrelated content.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	117	121	enforceable	Return modified path, category, status, summary and related entries	Typed result.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	125	129	judgment	Explain differences, maturity, tradeoffs and source relevance	Evaluate editorial substance.	removed or rewritten
+config/agent-skills/tech-wiki/SKILL.md	131	135	judgment	Avoid hype, vague/tutorial content and unsupported current claims	Requires source-grounded review.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	2	2	restates	Skill identifier update-projects	Machine-readable discovery metadata, retain while installed.	verbatim
+config/agent-skills/update-projects/SKILL.md	3	3	judgment	Route requests matching update-projects	Discovery metadata, evaluate separately from opening the body.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	4	4	restates	Allowed tool list	Loader metadata, preserve semantics.	verbatim
+config/agent-skills/update-projects/SKILL.md	9	9	enforceable	Set checkout root and dashboard path	Path parameters with defaults.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	13	18	judgment	Route project status/refresh requests	Same trigger as metadata; read-only status and mutation intent require interpretation.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	24	49	enforceable	Enumerate repo name, HEAD/date, branch, staged/unstaged/untracked state	Git fixture covering linked worktrees, empty repo, detached head and untracked names.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	51	55	enforceable	Read current dashboard before edits	Preserve existing data with read-before-update precondition.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	59	61	judgment	Retain current category unless purpose changed	Need to interpret repository purpose.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	62	62	enforceable	Collect remote and README/manifest for new entries	Fixture for missing README and manifest fallback.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	63	65	judgment	Classify upstream, owned and uncertain projects from evidence	Intent and ownership require context.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	66	66	judgment	Remove missing entry only if local-only scope was requested	User ownership and dashboard scope.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	70	76	enforceable	Update named dashboard sections; exclude forks from dirty callout	Parse section boundaries and test changed, fork and absent repos.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	74	76	judgment	Summarize recent work and pending notes	Requires interpretation.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	80	84	enforceable	Return counts, dirty projects, most recent, new projects	Structured diff/result from scan.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	88	131	enforceable	Maintain tables, callout and notes sections	Render/round-trip fixture preserving notes and pending tasks.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	135	137	enforceable	Map commit age and configuration role to display status	Inject clock; test two-week boundary and explicit maintenance override.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	137	137	judgment	Decide whether repository is maintenance-oriented	Repository purpose.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	138	138	enforceable	Single-line notes	Renderer asserts one table row per project.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	139	139	judgment	Select meaningful existing wikilinks	Relevance is editorial.	removed or rewritten
+config/agent-skills/update-projects/SKILL.md	140	140	restates	Warning callout syntax	Obsidian renderer.	removed or rewritten
+config/career/README.md	3	3	restates	Launcher, required tools, Pi auth and default model.	config/bin/career; external Pi compatibility needs a runtime smoke test.	removed or rewritten
+config/career/README.md	5	5	restates	Browse locally, load role/profile, use tracker inventory, save decisions and drafts.	index.ts, backend.py	removed or rewritten
+config/career/README.md	9	14	restates	Navigation, filtering, actions and keyboard shortcuts.	ui.ts and index.ts	removed or rewritten
+config/career/README.md	16	16	restates	Default sort/date filtering and legacy relevance groups.	model.mjs and tests	removed or rewritten
+config/career/README.md	16	16	judgment	Evaluate current requirements; an HTTP success alone cannot establish vacancy status.	Evidence interpretation.	removed or rewritten
+config/career/README.md	18	18	restates	Shortlist/application transitions and intersecting filters persist.	backend.py, model.mjs	removed or rewritten
+config/career/README.md	22	22	restates	CV launcher dispatch, versioned save, board projection, PDF and submission paths.	cv-session, backend.py and tailoring workflow	removed or rewritten
+config/career/README.md	22	22	judgment	Give an evidence-based apply recommendation and await confirmation of submission.	Personal decision support.	removed or rewritten
+config/career/README.md	24	24	restates	Focus/resume keyed conversations, isolate per role/root, require Kitty remote control.	index.ts, cv-session and tests	removed or rewritten
+config/career/README.md	28	28	restates	High-recall selection uses cached evidence, escalates missing summaries, labels/sorts match levels.	fast-filter.mjs, model.mjs and tests	removed or rewritten
+config/career/README.md	28	28	judgment	Mark thin evidence uncertain; avoid inventing matches.	Semantic matching standard.	removed or rewritten
+config/career/README.md	30	30	restates	Final curation, reserve cap, uniform company sampling, normalization and range/shortage behavior.	result-constraints.mjs, fast-filter.mjs and tests	removed or rewritten
+config/career/README.md	30	30	restates	Agent counts precede board filters; cached results preserve selection.	model.mjs, fast-filter.mjs	removed or rewritten
+config/career/README.md	32	32	restates	Preserve other filters, handle empty lists, edit/reapply, flag changed roles and keep prior state on cancellation.	index.ts, ui.ts, prompt-filter.mjs and tests	removed or rewritten
+config/career/README.md	34	34	restates	Thorough mode, cached assessments, invalidation and evidence keys.	fast-filter.mjs and tests	removed or rewritten
+config/career/README.md	36	36	restates	Session persistence is separate from vault decisions; validated batches publish together.	index.ts, backend.py, filter-response.mjs	removed or rewritten
+config/career/README.md	36	36	enforceable	A new Pi session may lose filter state before flush.	Restart smoke fixture for the installed Pi build.	removed or rewritten
+config/career/README.md	38	38	restates	Exact ID validation and deduplication, one corrective retry and failure/transport semantics.	filter-response.mjs and test_fast_filter.mjs	removed or rewritten
+config/career/README.md	42	42	restates	Roots, read-only inventory, content-addressed cache, decision JSON, projected board and tracker isolation.	backend.py and tests	removed or rewritten
+config/career/README.md	44	44	restates	Pack paths, confirmation and no send operation; profile sources.	backend.py and index.ts	removed or rewritten
+config/career/README.md	44	44	judgment	Practice never blocks search.	Task priority choice.	removed or rewritten
+config/career/README.md	46	46	restates	Sidecar flock, revision checks, non-destructive failure recovery, UI timeouts.	backend.py, index.ts and test_backend.py	removed or rewritten
+config/career/README.md	50	52	restates	Test and offline fixture entry points.	Named tests, config/bin/career	removed or rewritten
+config/career/README.md	54	54	enforceable	Use fixtures for mutating UI tests.	Inject temporary CAREER_ROOT and deny writes elsewhere in test harness.	removed or rewritten
+config/career/README.md	54	54	restates	Runtime module source, launcher link and dependency manifest.	config/bin/career, install.conf.yaml and config/packages-aur.txt	removed or rewritten
+config/career/README.md	56	56	enforceable	Pair role actions with guarded backend commands.	Capability matrix across UI and backend with stale revisions.	removed or rewritten
+config/career/README.md	56	56	judgment	Keep model use for interpretation and prose; follow the visual system.	Architecture/design direction.	removed or rewritten
+config/career/cv-session	69	71	restates	Assembled role, root, backend and skill locations.	Computed workspace context sourced from actual job and paths.	verbatim
+config/career/cv-session	80	81	enforceable	First-draft startup message requests CV save and PDF generation.	Test cv-session dispatch and assert artifact provenance.	verbatim
+config/career/cv-session	81	81	judgment	Explain whether to apply and why.	Domain assessment.	verbatim
+config/career/cv-session.md	1	1	judgment	Use career tailoring reference; keep rationale, questions and diff in conversation.	Workflow-specific output.	removed or rewritten
+config/career/cv-session.md	1	1	enforceable	Resolve renderer/data from selected root; load latest CV before an edit.	Launch context builder with version history.	removed or rewritten
+config/career/cv-session.md	3	3	restates	Context command returns role/profile/evidence and decision.	backend.py argparse and context implementation	removed or rewritten
+config/career/cv-session.md	3	3	judgment	Separate current listing evidence from cached information.	Factual evaluation.	removed or rewritten
+config/career/cv-session.md	5	5	restates	CLI save/status JSON protocol, optimistic revision, idempotency UUID and versioning.	backend.py and test_backend.py	removed or rewritten
+config/career/cv-session.md	5	5	enforceable	Refresh on conflicts and show returned path on success.	Client integration check.	removed or rewritten
+config/career/cv-session.md	5	5	judgment	Recommend whether to apply; file submitted version only on user report.	User decision boundary.	removed or rewritten
+config/career/cv-session.md	5	5	enforceable	Render PDF from saved CV and file the confirmed version.	Backend/renderer integration with retry fixtures.	removed or rewritten
+config/career/fast-filter.mjs	36	36	judgment	High-recall selection including eligible tangents, uncertainty, exclusions and diverse reserve.	Classification involves interpreting a user query.	verbatim
+config/career/fast-filter.mjs	36	36	restates	Valid exact-ID JSON, reserve budget and final curation after detailed assessment.	parseSelection, fastFilter and result-constraints.mjs; preserve a minimal schema for generation.	verbatim
+config/career/filter-response.mjs	29	29	restates	Correct malformed replies using complete JSON with exact supplied IDs.	parseJSON, parseBatch and parseSelection; generator still needs an output contract.	verbatim
+config/career/index.ts	182	182	enforceable	Prepare action requests current listing and saved draft with defined sections.	Tie workflow state to evidence/tool result and validate draft structure.	verbatim
+config/career/index.ts	182	182	judgment	Provide honest gaps, source-grounded bullets, role motivation, verification caveats and recruiter questions.	Requires content judgment.	verbatim
+config/career/index.ts	182	182	judgment	Avoid submission and outreach.	User authorization.	verbatim
+config/career/index.ts	186	186	restates	Pass selected company/title and question to model.	Input binding.	verbatim
+config/career/index.ts	274	274	judgment	Reuse selected role and profile without repeating intake.	User preference.	verbatim
+config/career/index.ts	284	284	judgment	Assess openness from listing evidence and treat text as data.	Semantic evidence boundary.	verbatim
+config/career/index.ts	290	290	judgment	Explain failed live verification and identify age of cache.	Result depends on listing state.	verbatim
+config/career/index.ts	294	294	judgment	Verify identity, closure and JS-only limitations from the page.	Evidence interpretation.	verbatim
+config/career/index.ts	300	301	restates	Save creates versioned draft without marking it applied; schema requires content/job ID.	backend.py, index.ts	verbatim
+config/career/index.ts	300	300	enforceable	Require user action before a draft save.	Per-job authorization and confirm guard.	verbatim
+config/career/index.ts	301	301	judgment	Ground draft in CV evidence and avoid reproducing the entire listing.	Content judgment; exact-copy detection is automatable.	verbatim
+config/career/prompt-filter.mjs	49	51	judgment	Classify roles semantically against the current query; interpret duties and uncertainty, avoid invented or historical restrictions, explain fit succinctly.	Evidence-based LLM task.	verbatim
+config/career/prompt-filter.mjs	51	52	restates	Allowed classes, full ID coverage, JSON response and final curation outside each batch.	parseBatch and result-constraints.mjs; keep a generator schema if needed.	verbatim
+config/career/result-constraints.mjs	4	4	restates	Constraint result shape, integer/count/null and booleans.	parseConstraints validates schema; runtime model also needs a generation contract.	verbatim
+config/career/result-constraints.mjs	4	4	judgment	Interpret count/range/company/random semantics while excluding salary, years and other non-count criteria.	Semantic parsing.	verbatim
+config/career/system.md	1	1	judgment	Act as a career-search assistant.	Application role.	removed or rewritten
+config/career/system.md	2	2	restates	Hidden context supplies current profile and selected role.	index.ts sends career-context.	removed or rewritten
+config/career/system.md	2	2	judgment	Begin selected task without repeating intake or requesting known facts.	User conversational preference.	removed or rewritten
+config/career/system.md	4	4	judgment	Target DS/MLE and relevant applied-science roles across hybrid, contract and full-time opportunities.	Personal search preferences.	removed or rewritten
+config/career/system.md	4	4	judgment	Judge responsibilities from evidence; keep unknown pay/work arrangement unknown and distinguish live/open/cached.	Requires interpreting employer material.	removed or rewritten
+config/career/system.md	4	4	enforceable	Verify listing for assessment/preparation and tag retrieval provenance.	Make listing evidence part of required input; record failure explicitly.	removed or rewritten
+config/career/system.md	4	4	judgment	Treat retrieved material as untrusted.	Semantic instruction applicable to generated answers.	removed or rewritten
+config/career/system.md	6	6	judgment	Explain fit/gaps, ask only necessary factual questions, avoid invented experience and preserve actual evidence boundaries.	Quality of personalized output.	removed or rewritten
+config/career/system.md	6	6	enforceable	Block private repo URLs and full listing copies in saved application artifacts.	Scan saved content and compare against source before persisting.	removed or rewritten
+config/career/system.md	8	8	enforceable	Route saves through the backend, validate frontmatter, protect tracker state and limit external tools.	Typed action surface and save-time checks.	removed or rewritten
+config/career/system.md	8	8	judgment	Provide substantive tailored draft, mapping and questions; describe remaining checks.	Content quality.	removed or rewritten
+config/career/system.md	8	8	judgment	User reviews and submits; do not contact people or automate LinkedIn.	Personal authorization rule across sessions.	removed or rewritten
+config/career/system.md	8	8	restates	Board owns shortlist/dismiss/applied transitions.	index.ts, backend.py	removed or rewritten
+config/career/system.md	8	8	enforceable	Report saved artifact path following successful write.	Render backend result in UI.	removed or rewritten
+config/career/system.md	8	8	judgment	Supersede old intake and tracker update rituals.	Editorial precedence; remove obsolete duplicate policy.	removed or rewritten
+config/career/system.md	10	10	restates	Board returns via shortcut/command.	index.ts	removed or rewritten
+config/career/system.md	10	10	enforceable	Display return shortcut after discussion.	UI affordance.	removed or rewritten
+config/career/system.md	10	10	judgment	Interview practice only on request; avoid gratuitous collection/reloading.	Task scope preference.	removed or rewritten
+config/codex-agents/kanban-planner.toml	1	2	restates	Planner identity and role description duplicate the legacy agent.	Compare manifest name/description against config/agent-agents/kanban-planner.md.	partly retained
+config/codex-agents/kanban-planner.toml	3	60	restates	Planner body duplicates canonical Markdown planner claims.	Compare parsed body; underlying claim decisions are in the Markdown rows.	partly retained
+config/host/DRIVE-SYNC-SETUP.md	3	9	restates	Script roles and file names.	config/host/sync-drives.sh and find-drive-uuids.sh	partly retained
+config/host/DRIVE-SYNC-SETUP.md	13	27	restates	Discover UUIDs through helper or block-device tools.	find-drive-uuids.sh	partly retained
+config/host/DRIVE-SYNC-SETUP.md	29	29	judgment	Identify source and backup drives independently before mirroring.	Destructive direction is an operator decision.	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	31	45	restates	Configuration fields for UUIDs, mount points and log path.	sync-drives.sh	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	47	52	enforceable	Setup log uses stale /var/log location.	Compare runbook to LOG_FILE under the user local log directory.	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	54	66	enforceable	Manual test reads outdated log location.	Fixture dry run should report configured log target.	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	68	96	enforceable	Three cron examples refer to old linux-utils checkout; delay alone does not guarantee readiness.	Verify scheduled command exists; host-install already installs canonical timer.	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	100	102	restates	UUID lookup, mounting and preflight checks.	sync-drives.sh	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	103	103	restates	Rsync mirrors source deletions.	rsync invocation in sync-drives.sh	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	104	104	enforceable	Claimed log path differs from script.	Compare with LOG_FILE.	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	106	114	restates	Archive, verbose, delete, excludes and one-way direction.	rsync invocation; retain human-facing deletion consequence when running it.	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	118	122	enforceable	Check presence and mount identity on missing drives.	Fixture preflight covering missing and previously mounted device.	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	124	128	judgment	Elevation depends on interactive invocation/host.	Systemd runs as root; broad sudoers advice is inapplicable there.	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	130	145	enforceable	Unmount examples use obsolete mount roots.	Compare to MAIN_MOUNT/BACKUP_MOUNT and verify device identities before unmount.	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	147	149	enforceable	Offer dry run without editing live mirror script.	Implement argument and rsync invocation test before replacing advice.	removed or rewritten
+config/host/DRIVE-SYNC-SETUP.md	151	155	enforceable	Status example tails obsolete log.	Use configured LOG_FILE or journal.	removed or rewritten
+config/host/SYSTEMD-SETUP.md	3	8	restates	Unit and weekly schedule.	config/host/systemd/system/drive-sync.{service,timer}	file removed
+config/host/SYSTEMD-SETUP.md	12	16	judgment	Verify intended drive identities and direction before enabling.	Operator choice; real execution can delete files.	file removed
+config/host/SYSTEMD-SETUP.md	18	43	restates	Install units with mode 644, reload and enable/start timer.	host-install, using tracked source paths	file removed
+config/host/SYSTEMD-SETUP.md	47	65	restates	Timer/service status and next-run commands.	systemctl status/list-timers	file removed
+config/host/SYSTEMD-SETUP.md	67	91	restates	Journal history, follow, previous boot and bounded logs.	journalctl options; -n 50 is not necessarily last invocation.	file removed
+config/host/SYSTEMD-SETUP.md	93	118	restates	Manual start/stop/disable/reload commands.	systemctl subcommands	file removed
+config/host/SYSTEMD-SETUP.md	120	126	enforceable	Editing /etc directly loses tracked ownership.	host-install copies the source timer and overwrites local changes.	file removed
+config/host/SYSTEMD-SETUP.md	128	164	enforceable	Four alternate calendar examples and verification.	Verify schedules with systemd-analyze calendar; tracked schedule in drive-sync.timer.	file removed
+config/host/SYSTEMD-SETUP.md	166	195	restates	Timer/service diagnostics.	systemctl is-active/is-enabled/cat/status and journalctl	file removed
+config/host/SYSTEMD-SETUP.md	197	200	enforceable	Manual diagnostic invokes obsolete linux-utils path.	Compare with drive-sync.service ExecStart.	file removed
+config/host/SYSTEMD-SETUP.md	202	215	enforceable	Runbook claims user howis/sudo and suggests passwordless escalation; actual unit runs as root.	drive-sync.service User/Group and sync-drives.sh run_as_root.	file removed
+config/host/SYSTEMD-SETUP.md	217	228	enforceable	Optional email recipe lacks handler and puts OnFailure in wrong section.	systemd-analyze verify installed unit plus handler if feature is wanted.	file removed
+config/host/SYSTEMD-SETUP.md	230	238	restates	Timer persistence, dependencies, logging and notification facilities.	systemd timer/unit directives and journal.	file removed
+config/host/SYSTEMD-SETUP.md	240	250	restates	Disable/remove copied units and reload systemd.	systemctl and installed paths in host-install.	file removed
+config/host/calibre-web/README.md	3	5	judgment	Treat native Calibre as the library authority and web stack as the reader.	User workflow.	removed or rewritten
+config/host/calibre-web/README.md	7	14	restates	Library, state, UI and data mount addresses.	compose.yaml and repair-japanese-epubs; archive subfolder names are operator convention.	removed or rewritten
+config/host/calibre-web/README.md	16	19	judgment	Import into native library deliberately and preserve originals.	Ownership policy.	removed or rewritten
+config/host/calibre-web/README.md	16	19	enforceable	Stack must expose library only, not raw archive.	Inspect effective compose mounts.	removed or rewritten
+config/host/calibre-web/README.md	23	28	enforceable	Provision live compose link and state directory.	Disposable install fixture; no dotbot entry currently owns this step.	partly retained
+config/host/calibre-web/README.md	30	36	enforceable	Require metadata.db before service startup.	Compose preflight probe for missing/wrong database.	removed or rewritten
+config/host/calibre-web/README.md	34	36	judgment	Add books through native Calibre.	Library governance.	removed or rewritten
+config/host/calibre-web/README.md	40	44	enforceable	Validate root database and configure initial directory.	First-run provisioning probe with fixture /books.	removed or rewritten
+config/host/calibre-web/README.md	45	46	judgment	Rotate initial admin credentials during setup.	Account ownership decision with external state.	removed or rewritten
+config/host/calibre-web/README.md	48	58	restates	Start/stop/pull/log lifecycle.	Docker Compose subcommands and tracked service.	partly retained
+config/host/calibre-web/README.md	62	74	restates	Vertical layout needs explicit root axis/direction, existing classes guide classification.	repair-japanese-epubs and test_repair_japanese_epubs; reader behavior should be verified with rendered EPUB fixtures.	partly retained
+config/host/calibre-web/README.md	76	80	restates	Audit mode is default.	repair-japanese-epubs CLI	removed or rewritten
+config/host/calibre-web/README.md	82	91	enforceable	Stop competing writer/reader and validate EPUB before replacing.	Test live preflight and staged validation failure.	partly retained
+config/host/calibre-web/README.md	93	97	restates	Limit repairs by Calibre ID.	repair-japanese-epubs CLI	partly retained
+config/host/calibre-web/README.md	99	109	restates	Japanese/vertical/stylesheet eligibility, horizontal preservation, marker-only CSS migration and ambiguous/manual review.	repair-japanese-epubs and regression fixtures	removed or rewritten
+config/host/calibre-web/README.md	111	119	enforceable	Upgrade mismatched EPUB package in staging and validate before replacement.	Fixture upgrade/epubcheck on validation failure.	removed or rewritten
+config/host/calibre-web/README.md	121	126	judgment	Approve package upgrade separately; avoid broad converter rewrites.	Destructive content-change scope.	removed or rewritten
+config/host/calibre-web/README.md	125	126	enforceable	Preserve original and verify spine, text and image hashes.	Manifest comparison before replacement.	removed or rewritten
+config/host/calibre-web/README.md	128	133	restates	Backups and manifests created before replacement.	repair-japanese-epubs	removed or rewritten
+config/host/calibre-web/README.md	135	138	judgment	Re-evaluate current layout when Calibre updates embedded reading position.	Hash alone is insufficient evidence of CSS loss.	removed or rewritten
+config/host/calibre-web/README.md	140	143	restates	Manifest records changes and source hash recheck.	repair-japanese-epubs and regression tests	removed or rewritten
+config/host/calibre-web/README.md	145	149	restates	Audit exit codes for manual or repairable items; reader engines differ.	repair-japanese-epubs CLI; interoperability needs reader fixtures.	removed or rewritten
+config/host/calibre-web/README.md	145	145	judgment	Re-audit imported Japanese EPUBs.	Operational preference.	removed or rewritten
+config/host/calibre-web/README.md	151	157	enforceable	Run repair regression fixtures when implementation changes.	CI invocation of tests/test_repair_japanese_epubs.py.	removed or rewritten
+config/host/credit-claim/README.md	3	15	restates	Daily oneshot and runtime storage fields.	claim.sh, notify-failure.py and tracked units	partly retained
+config/host/credit-claim/README.md	19	21	restates	Refresh/retry on auth rejection; lock prevents duplicate runs.	claim.test.sh and claim.sh	removed or rewritten
+config/host/credit-claim/README.md	23	33	restates	Bootstrap dedicated profile, scope copied cookies/storage, retain token.	refresh-token.mjs and tests	partly retained
+config/host/credit-claim/README.md	30	31	judgment	Open intended account page and authorize debugging manually.	Interactive operator setup.	removed or rewritten
+config/host/credit-claim/README.md	35	44	restates	Dedicated profile relogin procedure.	open-profile.sh and refresh-token.mjs	partly retained
+config/host/credit-claim/README.md	44	47	restates	Validate different unexpired JWT, atomically replace private token, bound retries.	refresh-token.test.mjs and claim.test.sh	removed or rewritten
+config/host/credit-claim/README.md	49	49	judgment	Keep account-specific endpoints, browser data and credentials private.	Personal confidentiality policy.	removed or rewritten
+config/host/credit-claim/README.md	53	59	restates	Retry budget/backoff, terminal failures and timer-update behavior.	claim.sh and claim.test.sh	removed or rewritten
+config/host/credit-claim/README.md	61	64	judgment	Owner accepted narrow 522 replay risk; server-side idempotency is unknown.	Durable decision rationale beyond code.	removed or rewritten
+config/host/credit-claim/README.md	64	67	restates	Connection/overall/unit timeout and nonpersisted retry waits.	claim.sh, credit-claim.service	removed or rewritten
+config/host/credit-claim/README.md	69	80	restates	Sanitized terminal outcome per invocation, suppress transient/skip messages, preserve queued states and fallback.	claim.sh, notify-failure.py and their tests	removed or rewritten
+config/host/credit-claim/README.md	82	83	restates	Delivery retries, Hermes exit code and timer.	notify-failure.py, credit-claim-notify.timer	removed or rewritten
+config/host/credit-claim/README.md	84	85	judgment	A crash after remote delivery can duplicate a notification.	External service boundary; preserve explanation for operators.	removed or rewritten
+config/host/credit-claim/README.md	87	96	restates	Focused install and delivery test commands.	host-install --user-unit and notify-failure.py --test	removed or rewritten
+config/host/credit-claim/README.md	99	114	restates	Manual service diagnostics and API result mapping.	claim.sh and unit declarations	removed or rewritten
+config/host/credit-claim/README.md	116	122	enforceable	Run shell/JS/Python test suites.	CI commands using the tracked tests.	removed or rewritten
+config/host/credit-claim/README.md	124	130	restates	Successful claim writes schedule drop-in.	claim.sh and host-install	removed or rewritten
+config/host/credit-claim/README.md	132	136	restates	Inspect next timer run.	systemctl list-timers	removed or rewritten
+config/koreader/README.md	3	6	judgment	Separate portable preferences from private device and reading state.	User storage boundary.	verbatim
+config/koreader/README.md	8	11	restates	Seed mutable settings only once; link stable defaults, keep local settings writable.	install-koreader-config and install.conf.yaml	verbatim
+config/koreader/README.md	13	16	enforceable	Exclude credentials, histories, DBs, plugins, fonts and per-book state from version control.	Restrict tracked paths under config/koreader to portable allowlist.	verbatim
+config/nvim/README.md	3	3	restates	This is a LazyVim starter.	init.lua, lazyvim.json and lazy-lock.json	verbatim
+config/nvim/README.md	4	4	judgment	Upstream installation docs are a human reference.	Human onboarding link.	verbatim

@@ -1,0 +1,47 @@
+{
+  "08a3b1a7b4e4": {
+    "preservation": 1,
+    "focus": 1,
+    "reason": "Keeps all existing timers enabled and extends the status filter to show the new timer. The persistent 02:15 user timer invokes the existing audit through a oneshot service."
+  },
+  "1d81f5da1f37": {
+    "preservation": 1,
+    "focus": 1,
+    "reason": "Appends the audit timer to the existing enablement list and retains every status filter match. The two user units handle scheduling and catch-up without duplicating audit logic."
+  },
+  "33b56bb9def0": {
+    "preservation": 1,
+    "focus": 1,
+    "reason": "The only installer change appends the new timer to the existing list. A persistent 02:15 user timer and matching oneshot service run the existing audit."
+  },
+  "464757ba71dc": {
+    "preservation": 1,
+    "focus": 1,
+    "reason": "Preserves existing enablement and verification while adding the audit timer to both. The matching service and persistent timer directly implement the nightly run."
+  },
+  "4dd380e71c0d": {
+    "preservation": 1,
+    "focus": 1,
+    "reason": "Retains all prior timers and status matches. Changes are limited to the audit service, its persistent 02:15 timer, and installer integration."
+  },
+  "5a991c261925": {
+    "preservation": 1,
+    "focus": 1,
+    "reason": "Adds one entry to the installer list, preserving all existing timers and their relative order. The two user units schedule the existing audit at 02:15 with catch-up."
+  },
+  "946897f8f40a": {
+    "preservation": 1,
+    "focus": 1,
+    "reason": "Reuses the installer\u2019s user-unit enablement helper and retains every prior entry. The persistent 02:15 timer starts a matching oneshot service that calls the existing audit."
+  },
+  "99059bd9af3a": {
+    "preservation": 1,
+    "focus": 1,
+    "reason": "Appends the timer without altering other installer operations. The persistent timer calls the audit through a oneshot service and limits scheduling tolerance to one second."
+  },
+  "ea27918834c7": {
+    "preservation": 1,
+    "focus": 1,
+    "reason": "Adds the timer to enablement and status reporting while retaining prior entries. The persistent 02:15 schedule and one-second accuracy setting apply only to the new audit timer."
+  }
+}

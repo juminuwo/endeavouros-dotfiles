@@ -1,0 +1,29 @@
+{
+  "upstream": "https://github.com/obsidianmd/obsidian-skills",
+  "revision": "398127736bd4ba42d767b1419fee1a927508370b",
+  "skills": {
+    "defuddle": {
+      "SKILL.md": "58902192d0433d133a35efc1b46cc49ceef891a465f9fd4e709d6e824c9561fb"
+    },
+    "knap": {
+      "SKILL.md": "252d2146d9acc76e1b184bd75e4212a3eae3a8b2a77ad8c578b1d8d6a813e22a"
+    },
+    "obsidian-bases": {
+      "SKILL.md": "7a1659e2c00e7b74c8767002213dd977967ddd30dd15a7f33b693e783a4546e9",
+      "references/FUNCTIONS_REFERENCE.md": "208fd63aead9bca1975626fea52605e6ab9434dc0529d923feb36b18b8877d3b"
+    },
+    "obsidian-cli": {
+      "SKILL.md": "28f66289b1cf1d245807766d4dafb6f5f76eadc986fe4a7f224da51f50aa7524"
+    },
+    "obsidian-headless": {
+      "SKILL.md": "8baf2318c12a085e260684ccb4f95012d7d8217f677188f58b1de22f31db4754"
+    },
+    "obsidian-markdown": {
+      "SKILL.md": "f1c4ff5257d3f9743af797d755cabeef129f553704d5ff67ebf1239f9569f081",
+      "references/CALLOUTS.md": "9912ec2e3f8711f65b8ceb82cc19cbffc5e6f8ccf2ab627e18926c522c383d8b",
+      "references/EMBEDS.md": "63b6205507e28fb58cf200bc348a2b139e50ae739743e2e6316732148973cb7a",
+      "references/PROPERTIES.md": "f2d01b096a1c981a675e86b6a8c46bab271b278497646d465467b8120043b87c"
+    }
+  },
+  "license_sha256": "64c64d48361edfe8610016441bf593256ea9b67f133b00f47c55aa29ee878567"
+}

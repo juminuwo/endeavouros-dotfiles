@@ -2,9 +2,6 @@
 
 ## Format
 
-- Default to A4 portrait: `@page { size: A4 portrait; margin: 0; }`.
-- Keep the final output to exactly one page.
-- Use HTML/CSS rendered through Chrome; do not export final PDFs directly from markdown or a word processor.
 - Use large readable text. Do not solve fit problems by making body copy tiny.
 
 ## Visual Style

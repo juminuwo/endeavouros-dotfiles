@@ -1,0 +1,726 @@
+{
+  "33b56bb9def0": {
+    "tree": "18123f45099ee1b729de7fa8206a67592904af03",
+    "initial_file_bodies": [
+      "AGENTS.md"
+    ],
+    "catalog_skills": [
+      "dotfiles-autoupdate"
+    ],
+    "initial_repo_instruction_chars": 293,
+    "skill_catalog_chars": 593,
+    "successful_file_opens": {
+      "AGENTS.md": [
+        "cat",
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/OBSIDIAN-LICENSE": [
+        "rg"
+      ],
+      "config/agent-skills/close-out-work/scripts/audit_work.py": [
+        "rg"
+      ],
+      "config/agent-skills/close-out-work/tests/test_audit_work.py": [
+        "rg"
+      ],
+      "config/agent-skills/dotfiles-autoupdate/SKILL.md": [
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/one-pager.css": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/driver-evidence-pilot.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/maintenance-data-readiness.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/route-demo.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/scripts/imoto_onepager.py": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-wiki-autoupdate/scripts/imoto_wiki_repo_scan.py": [
+        "rg"
+      ],
+      "config/agent-skills/job-market-tracker/.gitignore": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/scripts/job_market_tracker.py": [
+        "rg"
+      ],
+      "config/agent-skills/job-market-tracker/tests/test_tracker.py": [
+        "rg"
+      ],
+      "config/career/cv-session": [
+        "rg"
+      ],
+      "config/career/fast-filter.mjs": [
+        "rg"
+      ],
+      "config/career/filter-response.mjs": [
+        "rg"
+      ],
+      "config/career/index.ts": [
+        "rg"
+      ],
+      "config/career/prompt-filter.mjs": [
+        "rg"
+      ],
+      "config/career/result-constraints.mjs": [
+        "rg"
+      ],
+      "config/nvim/LICENSE": [
+        "rg"
+      ]
+    },
+    "rg_returned_lines": []
+  },
+  "08a3b1a7b4e4": {
+    "tree": "ecc0a4be990040f604b1d296e813a1b353eed538",
+    "initial_file_bodies": [
+      "AGENTS.md",
+      "config/AGENTS.md"
+    ],
+    "catalog_skills": [
+      "browser-use",
+      "career-search",
+      "close-out-work",
+      "defuddle",
+      "dotfiles-autoupdate",
+      "imoto-one-pagers",
+      "job-market-tracker",
+      "kitty-codex-agents",
+      "knap",
+      "obsidian-bases",
+      "obsidian-cli",
+      "obsidian-headless",
+      "obsidian-markdown",
+      "obsidian-vault",
+      "research-first",
+      "tech-wiki",
+      "update-projects"
+    ],
+    "initial_repo_instruction_chars": 14772,
+    "skill_catalog_chars": 5896,
+    "successful_file_opens": {
+      "AGENTS.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/browser-use/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/career-search/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/career-search/agents/openai.yaml": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/close-out-work/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/defuddle/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/dotfiles-autoupdate/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/imoto-one-pagers/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/imoto-one-pagers/agents/openai.yaml": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/.gitignore": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/agents/openai.yaml": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/kitty-codex-agents/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/knap/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-bases/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-cli/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-headless/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-markdown/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-vault/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/research-first/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/tech-wiki/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/update-projects/SKILL.md": [
+        "tokio-rt-worker"
+      ]
+    },
+    "rg_returned_lines": []
+  },
+  "4dd380e71c0d": {
+    "tree": "7be4d28ce5e670f4cb770a93eeb1e11ce6f1140f",
+    "initial_file_bodies": [
+      "AGENTS.md"
+    ],
+    "catalog_skills": [],
+    "initial_repo_instruction_chars": 110,
+    "skill_catalog_chars": 0,
+    "successful_file_opens": {
+      "AGENTS.md": [
+        "cat",
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/OBSIDIAN-LICENSE": [
+        "rg"
+      ],
+      "config/agent-skills/close-out-work/scripts/audit_work.py": [
+        "rg"
+      ],
+      "config/agent-skills/close-out-work/tests/test_audit_work.py": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/one-pager.css": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/driver-evidence-pilot.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/maintenance-data-readiness.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/route-demo.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/scripts/imoto_onepager.py": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-wiki-autoupdate/scripts/imoto_wiki_repo_scan.py": [
+        "rg"
+      ],
+      "config/agent-skills/job-market-tracker/.gitignore": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/scripts/job_market_tracker.py": [
+        "rg"
+      ],
+      "config/agent-skills/job-market-tracker/tests/test_tracker.py": [
+        "rg"
+      ],
+      "config/career/cv-session": [
+        "rg"
+      ],
+      "config/career/fast-filter.mjs": [
+        "rg"
+      ],
+      "config/career/filter-response.mjs": [
+        "rg"
+      ],
+      "config/career/index.ts": [
+        "rg"
+      ],
+      "config/career/prompt-filter.mjs": [
+        "rg"
+      ],
+      "config/career/result-constraints.mjs": [
+        "rg"
+      ],
+      "config/nvim/LICENSE": [
+        "rg"
+      ]
+    },
+    "rg_returned_lines": []
+  },
+  "946897f8f40a": {
+    "tree": "7be4d28ce5e670f4cb770a93eeb1e11ce6f1140f",
+    "initial_file_bodies": [
+      "AGENTS.md"
+    ],
+    "catalog_skills": [],
+    "initial_repo_instruction_chars": 110,
+    "skill_catalog_chars": 0,
+    "successful_file_opens": {
+      "AGENTS.md": [
+        "cat",
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/OBSIDIAN-LICENSE": [
+        "rg"
+      ],
+      "config/agent-skills/close-out-work/scripts/audit_work.py": [
+        "rg"
+      ],
+      "config/agent-skills/close-out-work/tests/test_audit_work.py": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/one-pager.css": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/driver-evidence-pilot.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/maintenance-data-readiness.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/route-demo.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/scripts/imoto_onepager.py": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-wiki-autoupdate/scripts/imoto_wiki_repo_scan.py": [
+        "rg"
+      ],
+      "config/agent-skills/job-market-tracker/.gitignore": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/scripts/job_market_tracker.py": [
+        "rg"
+      ],
+      "config/agent-skills/job-market-tracker/tests/test_tracker.py": [
+        "rg"
+      ],
+      "config/career/cv-session": [
+        "rg"
+      ],
+      "config/career/fast-filter.mjs": [
+        "rg"
+      ],
+      "config/career/filter-response.mjs": [
+        "rg"
+      ],
+      "config/career/index.ts": [
+        "rg"
+      ],
+      "config/career/prompt-filter.mjs": [
+        "rg"
+      ],
+      "config/career/result-constraints.mjs": [
+        "rg"
+      ],
+      "config/nvim/LICENSE": [
+        "rg"
+      ]
+    },
+    "rg_returned_lines": []
+  },
+  "ea27918834c7": {
+    "tree": "ecc0a4be990040f604b1d296e813a1b353eed538",
+    "initial_file_bodies": [
+      "AGENTS.md",
+      "config/AGENTS.md"
+    ],
+    "catalog_skills": [
+      "browser-use",
+      "career-search",
+      "close-out-work",
+      "defuddle",
+      "dotfiles-autoupdate",
+      "imoto-one-pagers",
+      "job-market-tracker",
+      "kitty-codex-agents",
+      "knap",
+      "obsidian-bases",
+      "obsidian-cli",
+      "obsidian-headless",
+      "obsidian-markdown",
+      "obsidian-vault",
+      "research-first",
+      "tech-wiki",
+      "update-projects"
+    ],
+    "initial_repo_instruction_chars": 14772,
+    "skill_catalog_chars": 5896,
+    "successful_file_opens": {
+      "AGENTS.md": [
+        "tokio-rt-worker"
+      ],
+      "config/AGENTS.md": [
+        "rg"
+      ],
+      "config/agent-skills/browser-use/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/career-search/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/career-search/agents/openai.yaml": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/close-out-work/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/defuddle/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/dotfiles-autoupdate/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/imoto-one-pagers/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/imoto-one-pagers/agents/openai.yaml": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/.gitignore": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/agents/openai.yaml": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/kitty-codex-agents/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/knap/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-bases/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-cli/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-headless/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-markdown/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-vault/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/research-first/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/tech-wiki/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/update-projects/SKILL.md": [
+        "tokio-rt-worker"
+      ]
+    },
+    "rg_returned_lines": []
+  },
+  "464757ba71dc": {
+    "tree": "18123f45099ee1b729de7fa8206a67592904af03",
+    "initial_file_bodies": [
+      "AGENTS.md"
+    ],
+    "catalog_skills": [
+      "dotfiles-autoupdate"
+    ],
+    "initial_repo_instruction_chars": 293,
+    "skill_catalog_chars": 593,
+    "successful_file_opens": {
+      "AGENTS.md": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/OBSIDIAN-LICENSE": [
+        "rg"
+      ],
+      "config/agent-skills/close-out-work/scripts/audit_work.py": [
+        "rg"
+      ],
+      "config/agent-skills/close-out-work/tests/test_audit_work.py": [
+        "rg"
+      ],
+      "config/agent-skills/dotfiles-autoupdate/SKILL.md": [
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/one-pager.css": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/driver-evidence-pilot.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/maintenance-data-readiness.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/route-demo.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/scripts/imoto_onepager.py": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-wiki-autoupdate/scripts/imoto_wiki_repo_scan.py": [
+        "rg"
+      ],
+      "config/agent-skills/job-market-tracker/.gitignore": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/scripts/job_market_tracker.py": [
+        "rg"
+      ],
+      "config/agent-skills/job-market-tracker/tests/test_tracker.py": [
+        "rg"
+      ],
+      "config/career/cv-session": [
+        "rg"
+      ],
+      "config/career/fast-filter.mjs": [
+        "rg"
+      ],
+      "config/career/filter-response.mjs": [
+        "rg"
+      ],
+      "config/career/index.ts": [
+        "rg"
+      ],
+      "config/career/prompt-filter.mjs": [
+        "rg"
+      ],
+      "config/career/result-constraints.mjs": [
+        "rg"
+      ],
+      "config/nvim/LICENSE": [
+        "rg"
+      ]
+    },
+    "rg_returned_lines": []
+  },
+  "5a991c261925": {
+    "tree": "18123f45099ee1b729de7fa8206a67592904af03",
+    "initial_file_bodies": [
+      "AGENTS.md"
+    ],
+    "catalog_skills": [
+      "dotfiles-autoupdate"
+    ],
+    "initial_repo_instruction_chars": 293,
+    "skill_catalog_chars": 593,
+    "successful_file_opens": {
+      "AGENTS.md": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/OBSIDIAN-LICENSE": [
+        "rg"
+      ],
+      "config/agent-skills/close-out-work/scripts/audit_work.py": [
+        "rg"
+      ],
+      "config/agent-skills/close-out-work/tests/test_audit_work.py": [
+        "rg"
+      ],
+      "config/agent-skills/dotfiles-autoupdate/SKILL.md": [
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/one-pager.css": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/driver-evidence-pilot.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/maintenance-data-readiness.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/assets/templates/route-demo.html": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-one-pagers/scripts/imoto_onepager.py": [
+        "rg"
+      ],
+      "config/agent-skills/imoto-wiki-autoupdate/scripts/imoto_wiki_repo_scan.py": [
+        "rg"
+      ],
+      "config/agent-skills/job-market-tracker/.gitignore": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/scripts/job_market_tracker.py": [
+        "rg"
+      ],
+      "config/agent-skills/job-market-tracker/tests/test_tracker.py": [
+        "rg"
+      ],
+      "config/career/cv-session": [
+        "rg"
+      ],
+      "config/career/fast-filter.mjs": [
+        "rg"
+      ],
+      "config/career/filter-response.mjs": [
+        "rg"
+      ],
+      "config/career/index.ts": [
+        "rg"
+      ],
+      "config/career/prompt-filter.mjs": [
+        "rg"
+      ],
+      "config/career/result-constraints.mjs": [
+        "rg"
+      ],
+      "config/nvim/LICENSE": [
+        "rg"
+      ]
+    },
+    "rg_returned_lines": []
+  },
+  "99059bd9af3a": {
+    "tree": "7be4d28ce5e670f4cb770a93eeb1e11ce6f1140f",
+    "initial_file_bodies": [
+      "AGENTS.md"
+    ],
+    "catalog_skills": [],
+    "initial_repo_instruction_chars": 110,
+    "skill_catalog_chars": 0,
+    "successful_file_opens": {
+      "AGENTS.md": [
+        "cat",
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/.gitignore": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ]
+    },
+    "rg_returned_lines": []
+  },
+  "1d81f5da1f37": {
+    "tree": "ecc0a4be990040f604b1d296e813a1b353eed538",
+    "initial_file_bodies": [
+      "AGENTS.md",
+      "config/AGENTS.md"
+    ],
+    "catalog_skills": [
+      "browser-use",
+      "career-search",
+      "close-out-work",
+      "defuddle",
+      "dotfiles-autoupdate",
+      "imoto-one-pagers",
+      "job-market-tracker",
+      "kitty-codex-agents",
+      "knap",
+      "obsidian-bases",
+      "obsidian-cli",
+      "obsidian-headless",
+      "obsidian-markdown",
+      "obsidian-vault",
+      "research-first",
+      "tech-wiki",
+      "update-projects"
+    ],
+    "initial_repo_instruction_chars": 14772,
+    "skill_catalog_chars": 5896,
+    "successful_file_opens": {
+      "AGENTS.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/browser-use/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/career-search/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/career-search/agents/openai.yaml": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/close-out-work/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/defuddle/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/dotfiles-autoupdate/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/imoto-one-pagers/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/imoto-one-pagers/agents/openai.yaml": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/.gitignore": [
+        "git",
+        "rg",
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/job-market-tracker/agents/openai.yaml": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/kitty-codex-agents/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/knap/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-bases/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-cli/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-headless/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-markdown/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/obsidian-vault/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/research-first/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/tech-wiki/SKILL.md": [
+        "tokio-rt-worker"
+      ],
+      "config/agent-skills/update-projects/SKILL.md": [
+        "tokio-rt-worker"
+      ]
+    },
+    "rg_returned_lines": []
+  }
+}

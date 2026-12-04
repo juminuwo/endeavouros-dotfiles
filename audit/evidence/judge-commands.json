@@ -1,0 +1,6 @@
+[
+  "/usr/bin/zsh -lc 'rg --files artifacts'",
+  "/usr/bin/zsh -lc \"python -c 'import glob,json;print([(p,[(k,len(str(v))) for k,v in json.load(open(p)).items()]) for p in sorted(glob.glob(\\\"artifacts/*\\\"))])'\"",
+  "/usr/bin/zsh -lc \"python -c 'import glob,json;[(print(p,json.load(open(p))[\\\"patch\\\"])) for p in sorted(glob.glob(\\\"artifacts/*\\\"))]'\"",
+  "/usr/bin/zsh -lc \"python -c 'import json,glob; f=json.load(open(glob.glob(\\\"artifacts/*\\\")[0]))[\\\"files\\\"];print(f.keys());print(f[\\\"host-install\\\"][-3300:])'\""
+]
