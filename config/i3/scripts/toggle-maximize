@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ ${1:-} == --watch-mouse ]]; then
+    exec 8>"$XDG_RUNTIME_DIR/i3-maximize-mouse.lock"
+    flock -n 8 || exit 0
+    exec python3 "${0%/*}/maximize-mouse-lock.py"
+fi
+
 # Release the reserved tile if its window closes while maximized. The initial
 # tick also catches a close that happened before the subscription was ready.
 if [[ ${1:-} == --watch ]]; then
@@ -52,6 +58,7 @@ elif [[ $mark =~ ^${prefix}(-?[0-9]+)_(-?[0-9]+)_([0-9]+)_([0-9]+)$ ]]; then
     read -r x y w h <<< "${BASH_REMATCH[*]:1}"
     command="resize set $w px $h px, move absolute position $x px $y px, unmark $mark"
 else
+    "$0" --watch-mouse 9>&- &
     # The floating wrapper includes the i3 border and title bar.
     wrapper=$(jq -c --argjson id "$id" '.. | objects | select(.type? == "floating_con" and any(.nodes[]; .id == $id))' <<< "$tree")
     placement="floating enable"
@@ -71,7 +78,7 @@ else
         | select(any(recurse(.nodes[], .floating_nodes[]); .id == $id))
     ' <<< "$tree")
     read -r x y w h < <(geometry <<< "$workspace")
-    command="fullscreen disable, mark --add $mark, $placement, resize set $w px $h px, move absolute position $x px $y px"
+    command="fullscreen disable, $placement, resize set $w px $h px, move absolute position $x px $y px, mark --add $mark"
 fi
 
 i3-msg "[con_id=$id] $command" >/dev/null

@@ -63,6 +63,7 @@ python-jinja
 python-lxml
 python-packaging
 python-pyqt6
+python-xlib
 jq
 epubcheck
 strace

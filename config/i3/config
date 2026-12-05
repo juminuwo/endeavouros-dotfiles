@@ -243,10 +243,11 @@ bindsym $mod+b split h
 # split in vertical orientation
 bindsym $mod+v split v
 
-# Maximize within the workspace so the top bar stays visible.
+# Maximize within the workspace and lock i3 mouse drags until restored.
 set $maximize exec --no-startup-id ~/.config/i3/scripts/toggle-maximize
 bindsym Ctrl+f $maximize
 bindsym $mod+f $maximize
+exec_always --no-startup-id ~/.config/i3/scripts/toggle-maximize --watch-mouse
 
 # change container layout (stacked, tabbed, toggle split)
 # bindsym $mod+s layout stacking
