@@ -506,8 +506,11 @@ def main():
                             return
                     raise
             elif args.action in {'startup', 'restore'}:
-                command('systemctl', '--user', 'import-environment', 'DISPLAY', 'XAUTHORITY', 'I3SOCK')
-                command('systemctl', '--user', 'restart', 'desktop-session-shutdown.service')
+                try:
+                    command('systemctl', '--user', 'import-environment', 'DISPLAY', 'XAUTHORITY', 'I3SOCK')
+                    command('systemctl', '--user', 'restart', 'desktop-session-shutdown.service')
+                except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+                    print(f'Desktop session systemd setup failed: {error}', file=sys.stderr)
                 restore()
             elif args.action == 'status':
                 text = status()

@@ -307,6 +307,22 @@ class DesktopTests(unittest.TestCase):
         self.assertIn('desktop-session-shutdown.service', events[1])
         self.assertEqual(events[2], 'restore')
 
+    def test_missing_shutdown_listener_allows_first_save_after_startup(self):
+        (self.state / 'restore.json').unlink()
+
+        def command(*args, **kwargs):
+            if args[-1] == 'desktop-session-shutdown.service':
+                raise RuntimeError('Unit desktop-session-shutdown.service not found')
+
+        with patch.object(sys, 'argv', [str(SCRIPT), 'startup']), \
+             patch.object(ds, 'command', side_effect=command), \
+             contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as stderr:
+            ds.main()
+
+        self.assertIn('Unit desktop-session-shutdown.service not found', stderr.getvalue())
+        self.capture()
+        self.assertEqual(ds.pointer()[1]['windows'], 2)
+
     def test_shutdown_capture_commits_or_preserves_snapshot_and_releases_inhibitor(self):
         for times_out in (True, False):
             with self.subTest(times_out=times_out):

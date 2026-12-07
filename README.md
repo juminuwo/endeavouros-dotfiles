@@ -2,7 +2,18 @@
 
 Personal EndeavourOS (i3 + Kitty + zsh) configuration. Installed via [dotbot](https://github.com/anishathalye/dotbot) for user-owned symlinked configs, plus a small `host-install` script for configuration that needs to live in fixed system paths.
 
-## Installation on a fresh machine
+## Installation by machine
+
+**MAIN** is the original Intel/NVIDIA desktop that owns the external drive mirror and the scheduled services configured for that host. A new EndeavourOS machine starts with the shared i3, Kitty and zsh setup and can enable desktop session recovery with its own user units.
+
+| Command | Scope |
+| --- | --- |
+| `./install-packages` | Installs the shared pacman and AUR package manifests, including `i3-resurrect`. |
+| `./install` | Links user configuration and scripts through Dotbot and bootstraps the shared handbook. |
+| `./host-install --user-unit UNIT...` | Copies the named user units and reloads the user systemd manager. Enable the selected units separately. |
+| `./host-install` | Applies the full MAIN setup. Installs hardware packages and Brave policy, enables the drive mirror, and provisions the host's user services and timers. |
+
+### New machines and laptops
 
 ```bash
 git clone --recursive https://github.com/juminuwo/endeavouros-dotfiles ~/git/endeavouros-dotfiles
@@ -11,10 +22,15 @@ cd ~/git/endeavouros-dotfiles
 ./install-packages    # 1. install pacman + AUR packages (uses yay)
 gh auth login         # 2. required once for private Imoto Labs repositories
 ./install             # 3. clone shared handbook and symlink local config
-./host-install        # 4. install systemd units (asks for sudo once)
 ```
 
-The [Dotbot manifest](install.conf.yaml) maps destinations to their repository sources. After changing a link, rerun `./install`. Reload i3 after editing its config, signal a changed i3blocks block with its configured signal, and restart a service after changing the script it runs. For a focused user-unit copy and daemon reload, use `./host-install --user-unit UNIT...`.
+Follow the desktop session setup from Kitty in i3 to enable automatic saves and verify the first snapshot. Install other user services individually as needed. On a laptop, install `acpi` and uncomment the battery block in the i3blocks config. [Desktop session setup](#set-up-desktop-session-recovery) · [i3blocks config](config/i3/i3blocks.conf)
+
+### MAIN and its replacement
+
+Start with the shared install above. When provisioning MAIN or a machine taking over its role, check that its GPU driver matches the installed kernel and identify the source and backup drives before running `./host-install`. Follow the relevant service setup for local accounts, mounts and credentials. [MAIN hardware manifest](config/host/packages-host-repo.txt) · [MAIN service setup](#main-service-setup)
+
+The Dotbot manifest maps destinations to their repository sources. After changing a link, rerun `./install`. Reload i3 after editing its config, signal a changed i3blocks block with its configured signal, and restart a service after changing the script it runs. [Dotbot manifest](install.conf.yaml)
 
 Six official Obsidian skills are vendored unchanged. The [manifest](config/agent-skills/obsidian-vendor.json) records their names, upstream revision and SHA-256 hashes. To refresh, copy those six directories, including references, from `plugins/obsidian/skills/` at a reviewed upstream commit. Copy its `plugins/obsidian/LICENSE` to [OBSIDIAN-LICENSE](config/agent-skills/OBSIDIAN-LICENSE) and update the manifest from that checkout. Keep local behavior in [obsidian-vault](config/agent-skills/obsidian-vault/SKILL.md). Rerun `./install` if skill links change, then reload skills or restart the agent. [Upstream repository](https://github.com/obsidianmd/obsidian-skills)
 
@@ -32,13 +48,20 @@ Project workspaces autosave every five minutes. The full desktop restores at gra
 A failed capture leaves the previous complete desktop available. Project snapshots can be newer. Saved generations live under `$XDG_STATE_HOME/{desktop-session,project-switch}`, defaulting to `~/.local/state/`.
 
 - **Incomplete desktop restore.** Fix the missing app named in the error and run `desktop-session restore` to resume. Automatic project saves pause during recovery. For an interrupted project-only restore use `project-switch restore`.
+- **Missing `i3-resurrect`.** Install it with `yay -S --needed i3-resurrect` before saving the whole desktop. It is included in `./install-packages` on new installs.
 - **Deferred Codex capture.** Send the first prompt or close an unused tab. Active side threads and ambiguous conversation IDs can block saving. Finish active side work before retrying. Temporary side chats have no recoverable conversation history.
 - **Missed project autosave.** Inspect `systemctl --user status desktop-session-save.timer` and `journalctl --user -u desktop-session-save.service -n 30`.
-- **Focused unit reinstall.** After copying the three units below, enable the timer and shutdown listener.
+
+### Set up desktop session recovery
+
+Run these from the repository in Kitty after `./install-packages` and `./install`. The unit install uses your user systemd manager and needs no sudo. Use the same commands to repair a partial installation.
 
 ```sh
 ./host-install --user-unit desktop-session-save.service desktop-session-save.timer desktop-session-shutdown.service
+desktop-session restore
 systemctl --user enable --now desktop-session-save.timer desktop-session-shutdown.service
+desktop-session save
+desktop-session status
 ```
 
 ## Codex server updates and recovery
@@ -53,7 +76,7 @@ For a separately managed daemon upgrade, the command is `codex app-server daemon
 
 ## Hermes state and backups
 
-Keep live Hermes sessions, credentials and databases outside Git. The [backup script](config/bin/backup-hermes-restic) defines the restic repository, included paths and retention. Store the repository password in a password manager. Restore it to `~/.config/restic/hermes-password` on a replacement machine before running `./host-install`. Initialize the repository only when creating a new backup.
+Keep live Hermes sessions, credentials and databases outside Git. Store the restic repository password in a password manager. When moving the backup job to a replacement machine, restore the password to `~/.config/restic/hermes-password` before enabling the backup timer. Initialize the repository only when creating a new backup. [Backup script, paths and retention](config/bin/backup-hermes-restic)
 
 Inspect the scheduled run with `systemctl --user status hermes-restic-backup.timer hermes-restic-backup.service`. For failures, use `journalctl --user -u hermes-restic-backup.service -n 80`. Run `backup-hermes-restic` to take a backup manually.
 
@@ -67,12 +90,11 @@ Hermes sends the daily scan at 19:00 to the configured Discord DM and checks for
 
 The local commands are `dotfiles-autoupdate scan` for a fresh snapshot, `approvals` to process DM replies and `apply` to commit and push the displayed snapshot. If apply reports stale state, scan again and review the replacement. If the commit already exists and the push failed, leave the snapshot in place. The monitor retries that push. A branch, origin or working-tree change during push recovery requires manual review.
 
-Put intentional host-only native packages in [the host baseline](config/host/packages-extra-native-baseline.txt). Approved portable additions go into the package manifests. A missing-package notice is informational.
+Keep packages required by shared scripts in the portable manifests, even if a particular machine does not have them installed. Put intentional host-only native packages that the scanner should ignore in the host baseline. A missing-package notice is informational. [Portable pacman manifest](config/packages-repo.txt) · [Portable AUR manifest](config/packages-aur.txt) · [Host drift baseline](config/host/packages-extra-native-baseline.txt)
 
-## Manual host setup
+## MAIN service setup
 
 - Identify the source and backup drives before enabling their weekly mirror. [Drive sync setup](config/host/DRIVE-SYNC-SETUP.md)
 - Provision the credit-claim account and dedicated browser profile privately. [Credit claim setup](config/host/credit-claim/README.md)
 - Start Jellyfin with `docker compose up -d` in `config/host/jellyfin`. Check the media and state mounts first. [Jellyfin Compose file](config/host/jellyfin/docker-compose.yml)
 - Create the native Calibre library before starting Calibre-Web. Audit newly imported Japanese EPUBs. [Calibre-Web setup and repair](config/host/calibre-web/README.md)
-- On a laptop, install `acpi` and uncomment the battery block in [i3blocks.conf](config/i3/i3blocks.conf).

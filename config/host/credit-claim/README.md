@@ -13,7 +13,9 @@ node refresh-token.mjs --bootstrap-from-active-chrome
 
 The bootstrap records the selected page in the private `page_url` file and seeds the dedicated profile. If the session expires, run `config/host/credit-claim/open-profile.sh` from the repo root, sign in, then close the window before retrying the service.
 
-Use `./host-install` for a fresh install. To deploy changes to individual units, run `./host-install --user-unit` followed by their filenames. Inspect the next claim and pending delivery failures with:
+On MAIN, the full `./host-install` enables the claim and notification timers. To update these units independently, run `./host-install --user-unit` followed by their filenames. Enable the claim timer on the machine designated to run the daily claim. [Machine installation guide](../../../README.md#installation-by-machine)
+
+Inspect the next claim and pending delivery failures with:
 
 ```sh
 systemctl --user list-timers --all 'credit-claim*.timer'

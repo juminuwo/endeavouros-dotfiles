@@ -76,6 +76,10 @@ def reserved_placements(config):
 
 
 class DotfilesContracts(unittest.TestCase):
+    def test_desktop_session_dependency_is_in_portable_package_manifest(self):
+        packages = (ROOT / "config/packages-aur.txt").read_text().splitlines()
+        self.assertIn("i3-resurrect", packages, "Full desktop saves require i3-resurrect")
+
     def test_executable_links(self):
         links = manifest_links()
         for dest, source in links.items():
