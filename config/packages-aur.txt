@@ -5,7 +5,7 @@ calibre-bin
 cursor-bin
 google-chrome
 hunk-bin
-i3-resurrect
+ios-webkit-debug-proxy
 koreader-bin
 leaf-markdown-viewer-bin
 localsend-bin
