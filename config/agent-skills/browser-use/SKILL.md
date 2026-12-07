@@ -9,7 +9,11 @@ Identify the requested site, page and action from the conversation. When the use
 
 ## Locate and inspect
 
-If browser tooling is available, list its connected pages. Match the actual URL and page content before selecting a target. An isolated automation browser may have a different profile even if it shows the same domain. Use a page snapshot to locate links, fields and controls by their accessible names. Reinspect after navigation, dialogs or rerenders invalidate earlier references.
+Resolve the requested browser before choosing a tool. Use a browser tool only if its connection is already known to reach the requested browser and session. A request for Brave goes directly to the Brave desktop window or launcher. Skip Chrome DevTools page discovery unless that connection is already verified to reach the requested Brave instance.
+
+For a simple request to open a URL or local file in Brave, pass the quoted URL or absolute path to `brave` and verify that the destination opened in Brave. If a specific window, profile or workspace was requested, locate that window and open the destination there. If Brave is unavailable, report the blocker.
+
+For a tool connected to the intended session, list its pages and match the URL and page content before selecting a target. Use a page snapshot to locate links, fields and controls by their accessible names. Reinspect after navigation, dialogs or rerenders invalidate earlier references.
 
 On an i3 desktop, locate the requested workspace and its windows with a read-only tree query. This example prints X11 window IDs, classes and titles for workspace 1; substitute the requested number.
 

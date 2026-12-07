@@ -1,4 +1,4 @@
-model = "gpt-6.2-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 approvals_reviewer = "user"
 sandbox_mode = "danger-full-access"
