@@ -355,8 +355,7 @@ cmd_startup() {
 }
 
 cmd_save() {
-    _lock
-    if ! _session save "$@"; then
+    if ! "$HOME/.local/bin/desktop-session" save --projects-only "$@"; then
         _die "workspace save failed; previous snapshot preserved (see command output or user journal)"
     fi
     if [[ "${1:-}" != --auto ]]; then

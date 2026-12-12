@@ -149,6 +149,85 @@ def kitty_windows():
 class CodexSessionPending(RuntimeError):
     """A foreground Codex has not opened its conversation file yet."""
 
+    def __init__(self, message, pid=None, home=None):
+        super().__init__(message)
+        self.pid = pid
+        self.home = home
+
+
+def unused_tab(pid, home):
+    identity = codex_state.process_identity(pid)
+    origins = codex_state.listener_origins(pid)
+    if len(origins) != 1 or not (home / 'app-server-control/app-server-control.sock').exists():
+        return None
+    matches = [(status, session['id']) for origin, status, session in codex_state.daemon_roots(home)
+               if origin in origins]
+    if len(matches) != 1 or matches[0][0] != 'pending':
+        return None
+    for socket, window in kitty_windows().values():
+        for tab in window['tabs']:
+            if len(tab['windows']) != 1:
+                continue
+            pane = tab['windows'][0]
+            processes = pane.get('foreground_processes', [])
+            if len(processes) != 1 or processes[0]['pid'] != pid:
+                continue
+            argv = processes[0].get('cmdline', [])
+            if len(argv) != 1 or Path(argv[0]).name != 'codex':
+                return None
+            # Closing the terminal also closes its shell. Preserve background jobs.
+            parent = pane['pid']
+            if parent != pid:
+                children = Path(f'/proc/{parent}/task/{parent}/children').read_text().split()
+                if children != [str(pid)]:
+                    return None
+            screen = rc(socket, 'get-text', '--match', f"id:{pane['id']}", '--extent', 'screen', '--ansi')
+            lines = screen.rstrip().splitlines()
+            if len(lines) < 4 or 'for shortcuts' not in lines[-1]:
+                return None
+            # Require the dim placeholder, even if a draft has the same text.
+            if not re.search(r'\x1b\[(?:22;)?2mAsk Codex to do anything\x1b', lines[-4]):
+                return None
+            plain = re.sub(r'\x1b\[[0-9:;]*m', '', screen)
+            # A resumed client can retain a separate unused startup thread.
+            displayed = footer_thread_id(plain)
+            if displayed and displayed != matches[0][1]:
+                return None
+            if plain.rstrip().splitlines()[-4].strip() != '› Ask Codex to do anything':
+                return None
+            if codex_state.process_identity(pid) != identity:
+                return None
+            return socket, pane['id'], parent, identity, origins, matches[0][1]
+    return None
+
+
+def capture_closing_unused(capture, *args, **kwargs):
+    """Discard partial capture state and enumerate the remaining windows again."""
+    closed = set()
+    while True:
+        try:
+            return capture(*args, **kwargs)
+        except CodexSessionPending as error:
+            if error.pid is None or error.pid in closed:
+                raise
+            target = unused_tab(error.pid, error.home)
+            if not target or unused_tab(error.pid, error.home) != target:
+                raise
+            socket, wid, parent = target[:3]
+            rc(socket, 'close-window', '--match', f'id:{wid} and pid:{parent}')
+            closed.add(error.pid)
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                if not Path(f'/proc/{error.pid}').exists() and not any(
+                        sock == socket and pane['id'] == wid
+                        for sock, window in kitty_windows().values()
+                        for tab in window['tabs'] for pane in tab['windows']):
+                    break
+                time.sleep(.1)
+            else:
+                raise RuntimeError(f'Unused Codex pane {wid} did not close in time') from error
+
+
 
 def restored_startup_session(pid, home):
     """Resolve a saved restore target paused at Codex's startup feature dialog.
@@ -229,7 +308,7 @@ def codex_session(pid, allow_startup=True):
         if session is None and allow_startup:
             session = restored_startup_session(pid, home)
         if session is None:
-            raise CodexSessionPending(f"Codex PID {pid} has no saved conversation yet; send its first prompt or close the unused tab")
+            raise CodexSessionPending(f"Codex PID {pid} has no saved conversation yet; send its first prompt or close the unused tab", pid, home)
         roots[session['id']] = session
     if len(roots) != 1:
         raise RuntimeError(f"Cannot identify one main Codex conversation for PID {pid}; retry after it finishes starting")
@@ -248,7 +327,12 @@ def pane_info(window):
         raise RuntimeError("Multiple foreground Codex processes in one pane")
     info = {"cwd": window.get("cwd") or str(Path.home())}
     if codex:
-        info["codex"] = codex_session(codex[0]["pid"])
+        try:
+            info["codex"] = codex_session(codex[0]["pid"])
+        except CodexSessionPending:
+            raise
+        except RuntimeError as error:
+            raise RuntimeError(f"Kitty pane {window.get('id')} ({window.get('title', '')}): {error}") from error
         info["cwd"] = info["codex"]["cwd"]
     elif any("--session" in p.get("cmdline", []) and
              any(Path(a).name == "project-session" for a in p.get("cmdline", [])) for p in processes):
@@ -302,8 +386,30 @@ def check_codex_restart(desktop):
         raise RuntimeError('Codex restart is incomplete; retry the confirmed restart action. Previous snapshot retained')
 
 
+def footer_thread_id(screen):
+    lines = screen.rstrip().splitlines()
+    if len(lines) < 2 or '? for shortcuts' not in lines[-1]:
+        return None
+    match = re.fullmatch(r'\s*([0-9a-f-]{36}) · .+', lines[-2])
+    if match:
+        try:
+            return str(uuid.UUID(match[1]))
+        except ValueError:
+            pass
+    return None
+
+
+def duplicate_thread_id(pid):
+    for socket, window in kitty_windows().values():
+        for tab in window['tabs']:
+            for pane in tab['windows']:
+                if any(p['pid'] == pid for p in pane.get('foreground_processes', [])):
+                    return footer_thread_id(rc(socket, 'get-text', '--match', f"id:{pane['id']}", '--extent', 'screen'))
+    return None
+
+
 def save(auto=False, expected_windows=None):
-    codex_state.begin_capture()
+    codex_state.begin_capture(duplicate_reader=duplicate_thread_id)
     try:
         desktop = desktop_id()
     except (RuntimeError, subprocess.SubprocessError):
@@ -508,7 +614,7 @@ def main():
     fd = int(os.environ["PROJECT_SWITCH_LOCK_FD"]) if "PROJECT_SWITCH_LOCK_FD" in os.environ else os.open(LOCK, os.O_CREAT | os.O_RDWR, 0o600)
     fcntl.flock(fd, fcntl.LOCK_EX)
     if args.command == "save":
-        save(args.auto)
+        capture_closing_unused(save, args.auto)
     elif args.command == "restore":
         restore()
     elif args.command == "ready":

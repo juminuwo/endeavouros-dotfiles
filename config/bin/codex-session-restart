@@ -122,12 +122,12 @@ def capture():
         if len(roots) != 1 or len(foreground(w)) != 1:
             raise RuntimeError(f'Pane {wid} has other foreground work; finish it before restarting')
         p = roots[0]
+        session = ps.codex_session(p['pid'])
         # Shell-backed panes survive SIGTERM; directly launched Codex does not.
         base = w.get('cmdline') or ['']
         helper = is_pane_wrapper(base)
         if (Path(base[0]).name not in SHELLS and not helper) or w['pid'] == p['pid']:
             raise RuntimeError(f'Pane {wid} is not shell-backed; restart it manually')
-        session = ps.codex_session(p['pid'])
         if Path(session.get('home', Path.home() / '.codex')).resolve() != (Path.home() / '.codex').resolve():
             raise RuntimeError('A session uses a different CODEX_HOME; restart it separately')
         result.append({'socket': sock, 'window': wid, 'shell_pid': w['pid'],
@@ -264,7 +264,7 @@ def run():
                 fcntl.flock(desktop_lock, fcntl.LOCK_EX)
                 journal = ps.read_json(JOURNAL, {})
                 if journal.get('desktop') != ps.desktop_id() or journal.get('phase') == 'complete' or not journal:
-                    entries = capture()
+                    entries = ps.capture_closing_unused(capture)
                     ds.save()
                     with open(ps.LOCK, 'a') as project_lock:
                         fcntl.flock(project_lock, fcntl.LOCK_EX)

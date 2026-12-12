@@ -5,6 +5,7 @@ import io
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 from pathlib import Path
@@ -34,6 +35,8 @@ class DesktopTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.state = Path(self.temp.name) / 'state'
         self.state.mkdir()
+        self.codex = self.state / 'codex'
+        self.enterContext(patch.dict(os.environ, CODEX_HOME=str(self.codex)))
         for name, value in [('STATE', self.state)]:
             p = patch.object(ds, name, value); p.start(); self.addCleanup(p.stop)
         for name, value in [('desktop_id', 'desktop-1'), ('tree', desktop())]:
@@ -166,10 +169,12 @@ class DesktopTests(unittest.TestCase):
         self.assertFalse(ds.ps.read_json(self.state / 'last-save.json')['ok'])
         self.notify.assert_called_once()
 
-    def test_project_autosave_skips_incomplete_restore_and_shutdown(self):
-        with patch.object(ds.ps, 'save') as projects:
+    def test_project_autosave_uses_project_restore_guard_and_skips_shutdown(self):
+        with patch.object(ds.ps, 'save', return_value=None) as projects:
             ds.ps.atomic_json(self.state / 'restore.json', {'desktop': 'desktop-1', 'complete': False})
             ds.save(auto=True, projects_only=True)
+            projects.assert_called_once_with(auto=True)
+            projects.reset_mock()
             ds.ps.atomic_json(self.state / 'restore.json', {'desktop': 'desktop-1', 'complete': True})
             ds.ps.atomic_json(self.state / 'shutdown.json', {'desktop': 'desktop-1'})
             ds.save(auto=True, projects_only=True)
@@ -198,11 +203,72 @@ class DesktopTests(unittest.TestCase):
         self.assertFalse((self.state / 'shutdown.json').exists())
 
     def test_repeated_startup_does_not_relaunch_or_append_layout(self):
-        with patch.object(ds, 'command'), patch.object(ds, 'start_app') as spawn, \
+        with patch.object(ds, 'sync_codex_daemon') as sync, patch.object(ds, 'command'), patch.object(ds, 'start_app') as spawn, \
              patch.object(ds.ps, 'i3') as i3, contextlib.redirect_stdout(io.StringIO()):
             ds.restore()
+        sync.assert_not_called()
         spawn.assert_not_called()
         i3.assert_not_called()
+
+    def managed_codex(self):
+        binary = self.codex / 'packages/app-server-daemon/current/bin/codex'
+        binary.parent.mkdir(parents=True)
+        binary.touch()
+        return str(binary)
+
+    def test_login_updates_and_verifies_before_project_startup(self):
+        (self.state / 'restore.json').unlink()
+        binary = self.managed_codex()
+        with patch.object(ds, 'command', side_effect=['new', 'old', '', 'new', '']) as command:
+            ds.restore()
+        self.assertEqual([call.args for call in command.call_args_list], [
+            ('codex', '--version'), (binary, '--version'),
+            ('codex', 'app-server', 'daemon', 'update', '--from-cli', '--yes'),
+            (binary, '--version'), (str(Path.home() / '.local/bin/project-switch'), 'startup')])
+
+    def test_login_skips_current_or_active_daemon(self):
+        self.managed_codex()
+        with patch.object(ds, 'command', side_effect=['new', 'new']):
+            ds.sync_codex_daemon()
+        control = self.codex / 'app-server-control'
+        control.mkdir()
+        sock = control / 'app-server-control.sock'
+        with socket.socket(socket.AF_UNIX) as listener:
+            listener.bind(str(sock))
+            listener.listen()
+            with patch.object(ds, 'command', side_effect=['new', 'old']):
+                ds.sync_codex_daemon()
+        pid_file = self.codex / 'app-server-daemon/daemon.pid'
+        identity = {'bootId': Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
+                    'startTicks': int(Path('/proc/self/stat').read_text().rsplit(')', 1)[1].split()[19])}
+        ds.ps.atomic_json(pid_file, {'pid': os.getpid(), 'processIdentity': identity})
+        with patch.object(ds, 'command', side_effect=['new', 'old']):
+            ds.sync_codex_daemon()
+        # A dead listener and a reused PID should allow the offline upgrade.
+        identity['startTicks'] -= 1
+        ds.ps.atomic_json(pid_file, {'pid': os.getpid(), 'processIdentity': identity})
+        with patch.object(ds, 'command', side_effect=['new', 'old', '', 'new']) as command:
+            ds.sync_codex_daemon()
+        command.assert_any_call('codex', 'app-server', 'daemon', 'update', '--from-cli', '--yes')
+
+    def test_update_failure_allows_snapshot_restore_and_skips_retry(self):
+        self.capture()
+        self.notify.reset_mock()
+        (self.state / 'restore.json').unlink()
+        with patch.object(ds, 'sync_codex_daemon', side_effect=subprocess.TimeoutExpired('codex', 30)) as sync, \
+             patch.object(ds.ps, 'tree', side_effect=RuntimeError('interrupted')), contextlib.redirect_stderr(io.StringIO()):
+            for _ in range(2):
+                with self.assertRaisesRegex(RuntimeError, 'interrupted'):
+                    ds.restore()
+        sync.assert_called_once()
+        self.notify.assert_called_once()
+        self.assertEqual(self.notify.call_args.args[0], 'Codex update failed')
+
+    def test_update_checks_installed_version_after_successful_command(self):
+        self.managed_codex()
+        with patch.object(ds, 'command', side_effect=['new', 'old', '', 'old']):
+            with self.assertRaisesRegex(RuntimeError, 'still differs'):
+                ds.sync_codex_daemon()
 
     def test_fresh_install_initializes_without_old_legacy_profiles(self):
         (self.state / 'restore.json').unlink()
@@ -242,13 +308,39 @@ class DesktopTests(unittest.TestCase):
         self.assertTrue(all(c['window_role'] == '^browser-window$' for c in upgraded[0]['swallows']))
         self.assertEqual(ds.compatible_layout(layout, []), layout)
 
+    def test_calibre_private_executable_uses_public_launcher_with_saved_arguments(self):
+        props = {'instance': 'calibre-ebook-edit', 'class': 'calibre'}
+        args = ['/opt/calibre/bin/ebook-edit', '--detach', '/tmp/A B.epub']
+        with patch.object(ds.shutil, 'which', return_value='/usr/bin/ebook-edit'):
+            self.assertEqual(ds.app_command(args, props), ['ebook-edit', *args[1:]])
+            with patch.object(ds.subprocess, 'Popen') as spawn:
+                ds.start_app({'properties': props, 'command': args, 'cwd': '/tmp'}, Path('/tmp/record'))
+            self.assertEqual(spawn.call_args.args[0][-3:], ['ebook-edit', *args[1:]])
+
+    def test_retry_rebuilds_only_missing_pending_placeholder(self):
+        self.capture()
+        _, manifest = ds.pointer()
+        finished, pending = [ws['apps'][0] for ws in manifest['workspaces']]
+        ds.ps.atomic_json(self.state / 'restore.json', {'desktop': 'desktop-1', 'complete': False,
+            'generation': manifest['generation'], 'layouts': [0, 1], 'done': [finished['token']]})
+        tree = desktop()
+        tree['nodes'][-1]['id'] = 88
+        with patch.object(ds.ps, 'tree', return_value=tree), patch.object(ds, 'command'), \
+             patch.object(ds, 'adopt_existing', return_value=True), patch.object(ds.ps, 'i3') as i3:
+            ds.restore()
+        path = self.state / 'launches' / manifest['generation'] / '1.pending.layout.json'
+        self.assertEqual([n['marks'] for n in ds.ps.read_json(path)], [[pending['token']]])
+        self.assertEqual(i3.call_args.args[0], '[con_id=88] append_layout ' + json.dumps(str(path)))
+
     def test_retry_skips_completed_apps_and_existing_layouts(self):
         self.capture()
         folder, manifest = ds.pointer()
         apps = [a for ws in manifest['workspaces'] for a in ws['apps']]
         ds.ps.atomic_json(self.state / 'restore.json', {'desktop': 'desktop-1', 'complete': False,
             'generation': manifest['generation'], 'layouts': [0, 1], 'done': [apps[0]['token']]})
-        with patch.object(ds, 'command'), patch.object(ds, 'adopt_existing', return_value=True) as adopt, \
+        tree = desktop()
+        tree['nodes'][-1]['nodes'][0]['marks'] = [apps[1]['token']]
+        with patch.object(ds.ps, 'tree', return_value=tree), patch.object(ds, 'command'), patch.object(ds, 'adopt_existing', return_value=True) as adopt, \
              patch.object(ds.ps, 'i3') as i3, patch.object(ds, 'start_app') as launch, contextlib.redirect_stdout(io.StringIO()):
             ds.restore()
         adopt.assert_called_once_with(apps[1])

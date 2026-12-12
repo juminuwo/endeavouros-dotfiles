@@ -116,6 +116,49 @@ focus_tab 0
         self.assertEqual(pointer, (self.state / "current.json").read_bytes())
         self.assertEqual(list((self.state / "snapshots").iterdir()), [folder])
 
+    def test_close_only_confirmed_empty_tab_then_capture_again(self):
+        home = self.state
+        control = home / 'app-server-control/app-server-control.sock'
+        control.parent.mkdir()
+        control.touch()
+        window = kitty()
+        pane = window['tabs'][0]['windows'][0]
+        pane.update(pid=99, foreground_processes=[{'pid': 99, 'cmdline': ['codex']}])
+        origin = 'http://127.0.0.1:1234'
+        roots = [(origin, 'pending', {'id': 'unused'})]
+        screen = '› \x1b[22;2mAsk Codex to do anything\x1b[22m\n\n  GPT-6.3-Astra medium\n  ? for shortcuts'
+        self.enterContext(patch.object(ps.codex_state, 'process_identity', return_value='start'))
+        self.enterContext(patch.object(ps.codex_state, 'listener_origins', return_value={origin}))
+        daemon = self.enterContext(patch.object(ps.codex_state, 'daemon_roots', return_value=roots))
+        windows = self.enterContext(patch.object(ps, 'kitty_windows', return_value={10: ('socket', window)}))
+        rc = self.enterContext(patch.object(ps, 'rc', return_value=screen))
+        self.assertIsNotNone(ps.unused_tab(99, home))
+        rc.return_value = screen.replace('GPT-6.3', '01a267ca-3a31-7cc1-9e29-aecb8fc95b24 · GPT-6.3')
+        self.assertIsNone(ps.unused_tab(99, home))
+        for draft in ('a draft', 'Ask Codex to do anything'):
+            rc.return_value = f'› {draft}\n\n  GPT-6.3-Astra medium\n  ? for shortcuts'
+            self.assertIsNone(ps.unused_tab(99, home))
+        rc.return_value = screen
+        pane['foreground_processes'][0]['cmdline'] = ['codex', 'resume', 'saved']
+        self.assertIsNone(ps.unused_tab(99, home))
+        pane['foreground_processes'][0]['cmdline'] = ['codex']
+        window['tabs'][0]['windows'].append({'id': 2})
+        self.assertIsNone(ps.unused_tab(99, home))
+        window['tabs'][0]['windows'].pop()
+        pending = ps.CodexSessionPending('pending', 99, home)
+        with patch.object(ps, 'save', side_effect=[pending, 'saved']) as capture:
+            daemon.side_effect = [roots, roots + [(origin, 'connected', {'id': 'saved'})]]
+            with self.assertRaises(ps.CodexSessionPending):
+                ps.capture_closing_unused(capture)
+            self.assertFalse(any(call.args[1] == 'close-window' for call in rc.call_args_list))
+        daemon.side_effect = None
+        windows.side_effect = [windows.return_value, windows.return_value, {}]
+        with patch.object(ps, 'save', side_effect=[pending, 'saved']) as capture, \
+             patch.object(Path, 'exists', side_effect=[True, True, False]):
+            self.assertEqual(ps.capture_closing_unused(capture), 'saved')
+            self.assertEqual(capture.call_count, 2)
+        rc.assert_called_with('socket', 'close-window', '--match', 'id:1 and pid:99')
+
     def test_pending_conversation_preserves_snapshot_during_either_capture_pass(self):
         folder, _ = self.snapshot()
         pointer = (self.state / "current.json").read_bytes()

@@ -47,9 +47,10 @@ Project workspaces autosave every five minutes. The full desktop restores at gra
 
 A failed capture leaves the previous complete desktop available. Project snapshots can be newer. Saved generations live under `$XDG_STATE_HOME/{desktop-session,project-switch}`, defaulting to `~/.local/state/`.
 
-- **Incomplete desktop restore.** Fix the missing app named in the error and run `desktop-session restore` to resume. Automatic project saves pause during recovery. For an interrupted project-only restore use `project-switch restore`.
+- **Incomplete desktop restore.** Fix the missing app named in the error and run `desktop-session restore` to resume. Automatic project saves resume once project restore completes. For an interrupted project-only restore use `project-switch restore`.
 - **Missing `i3-resurrect`.** Install it with `yay -S --needed i3-resurrect` before saving the whole desktop. It is included in `./install-packages` on new installs.
-- **Deferred Codex capture.** Send the first prompt or close an unused tab. Active side threads and ambiguous conversation IDs can block saving. Finish active side work before retrying. Temporary side chats have no recoverable conversation history.
+- **Unused Codex tabs.** Manual saves, autosaves and confirmed restarts close single-pane tabs when the daemon confirms an unused conversation and the prompt is empty. Drafts, split tabs and unverified sessions can still defer capture. Active side threads and ambiguous conversation IDs can block saving. Finish active side work before retrying. Temporary side chats have no recoverable conversation history.
+- **Automatic save repair.** A failed manual or scheduled save queues a scoped Codex worker. A desktop notification announces each repair when it starts. It can retry capture or save projects independently during an incomplete desktop restore. It verifies a new snapshot and limits repeated attempts for the same failure to once per 30 minutes. Check `desktop-session status` or `journalctl --user -u desktop-session-repair.service`. New Codex clients display their thread ID in the footer so verified duplicate project tabs can be saved while both stay open.
 - **Missed project autosave.** Inspect `systemctl --user status desktop-session-save.timer` and `journalctl --user -u desktop-session-save.service -n 30`.
 
 ### Set up desktop session recovery
@@ -57,16 +58,18 @@ A failed capture leaves the previous complete desktop available. Project snapsho
 Run these from the repository in Kitty after `./install-packages` and `./install`. The unit install uses your user systemd manager and needs no sudo. Use the same commands to repair a partial installation.
 
 ```sh
-./host-install --user-unit desktop-session-save.service desktop-session-save.timer desktop-session-shutdown.service
+./host-install --user-unit desktop-session-save.service desktop-session-save.timer desktop-session-shutdown.service desktop-session-repair.service desktop-session-repair.path
 desktop-session restore
-systemctl --user enable --now desktop-session-save.timer desktop-session-shutdown.service
+systemctl --user enable --now desktop-session-save.timer desktop-session-shutdown.service desktop-session-repair.path
 desktop-session save
 desktop-session status
 ```
 
 ## Codex server updates and recovery
 
-A version-mismatch notification calls for a planned restart. Compare the CLI and daemon with `codex app-server daemon version`. Session discovery against a shared daemon requires version 0.160.0 or newer.
+At login, desktop restore updates an existing offline Codex daemon to match the installed CLI before reopening applications and conversations. A failed update warns and lets restore continue. An active daemon, an i3 reload or a retry of the same restore skips the update.
+
+For a version mismatch during an active session, wait until the next fresh login or use the planned restart below. Compare the CLI and running daemon with `codex app-server daemon version`. Session discovery against a shared daemon requires version 0.160.0 or newer.
 
 1. Save unsent input, then run `codex-session-restart preflight` to check whether the current sessions support restart.
 2. When active Codex work can be interrupted, choose **restart Codex server and sessions** in the project switcher and confirm. It saves the desktop and resumes the captured conversations in their Kitty panes.

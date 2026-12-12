@@ -8,5 +8,6 @@ CPUWeight=10
 CPUQuota=25%
 IOSchedulingClass=idle
 ExecStart=%h/.local/bin/desktop-session save --auto --projects-only
+ExecStopPost=%h/.local/bin/desktop-session repair-interrupted
 TimeoutStartSec=90
 UMask=0077

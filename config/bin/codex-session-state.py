@@ -264,11 +264,14 @@ def persisted(thread):
 
 _cache = None
 _observed = {}
+_duplicate_reader = None
+_duplicates = {}
 
 
-def begin_capture():
-    global _cache, _observed
+def begin_capture(duplicate_reader=None):
+    global _cache, _observed, _duplicate_reader, _duplicates
     _cache, _observed = {}, {}
+    _duplicate_reader, _duplicates = duplicate_reader, {}
 
 
 def resolve(pid, home):
@@ -286,6 +289,15 @@ def resolve(pid, home):
         roots = _cache[home]
     candidates = [(status, session) for origin, status, session in roots if origin in origins]
     matches = conversation_candidates(roots, origins)
+    if not candidates and _duplicate_reader:
+        sid = _duplicate_reader(pid)
+        peers = [session for _, status, session in roots if status == 'connected' and session['id'] == sid]
+        if len(peers) == 1:
+            record = (home, identity, origins, peers[0])
+            if pid in _duplicates and _duplicates[pid] != record:
+                raise RuntimeError('Duplicate Codex conversation changed during capture; retry')
+            _duplicates[pid] = record
+            return dict(peers[0])
     if not matches and candidates:
         if process_identity(pid) != identity or listener_origins(pid) != origins:
             raise RuntimeError('Codex process changed during capture; retry')
@@ -306,12 +318,20 @@ def resolve(pid, home):
 
 def verify_capture():
     """Re-query before publication, not just the cached per-pane discovery."""
-    global _cache, _observed
-    observed = _observed
-    _cache, _observed = None, {}
+    global _cache, _observed, _duplicates, _duplicate_reader
+    observed, duplicates, reader = _observed, _duplicates, _duplicate_reader
+    _cache, _observed, _duplicates, _duplicate_reader = None, {}, {}, None
     fresh = {home: daemon_roots(home) for home in {r[0] for r in observed.values()}}
     for pid, (home, identity, origins, session) in observed.items():
         matches = conversation_candidates(fresh[home], origins)
         if (process_identity(pid) != identity or listener_origins(pid) != origins or
                 matches != [('connected', session)]):
             raise RuntimeError('Codex conversation changed during capture; retry')
+
+    for pid, (home, identity, origins, session) in duplicates.items():
+        # The other pane must independently pass the normal final daemon check above.
+        if (pid in observed or not any(r[0] == home and r[3] == session for r in observed.values())
+                or process_identity(pid) != identity or listener_origins(pid) != origins
+                or any(origin in origins for origin, _, _ in fresh[home])
+                or reader(pid) != session['id']):
+            raise RuntimeError('Cannot verify duplicate Codex conversation at publication; keeping previous snapshot')

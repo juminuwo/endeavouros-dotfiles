@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -97,10 +98,18 @@ def app_command(command_line, properties):
         return [launcher]
     if not isinstance(command_line, list) or not command_line:
         raise RuntimeError('Application has no reproducible argv command')
+    if (properties.get('instance') == 'calibre-ebook-edit' and Path(command_line[0]).name == 'ebook-edit'
+            and shutil.which('ebook-edit')):
+        # Calibre's public launcher supplies the library path for its private executable.
+        return ['ebook-edit', *command_line[1:]]
     return command_line
 
 
 def save(auto=False, shutdown=False, projects_only=False):
+    return ps.capture_closing_unused(capture_desktop, auto, shutdown, projects_only)
+
+
+def capture_desktop(auto, shutdown, projects_only):
     desktop = ps.desktop_id()
     ps.check_codex_restart(desktop)
     ready = ps.read_json(STATE / 'restore.json', {})
@@ -109,7 +118,8 @@ def save(auto=False, shutdown=False, projects_only=False):
         if auto:
             return
         raise RuntimeError('Shutdown preparation is active; snapshot is frozen')
-    if ready.get('desktop') != desktop or not ready.get('complete'):
+    # Project captures check their own restore journal under the project lock.
+    if not projects_only and (ready.get('desktop') != desktop or not ready.get('complete')):
         if auto:
             return
         raise RuntimeError('Desktop restore is incomplete; run desktop-session restore or check desktop-session status')
@@ -298,11 +308,49 @@ def start_app(app, record_path):
     # The small launcher writes its PID/start identity before exec, so a retry
     # after parent interruption can see whether the application is still alive.
     argv = list(app['command'])
+    if app['properties'].get('instance') == 'calibre-ebook-edit':
+        argv = app_command(argv, app['properties'])
     if argv[0] in {'brave', 'google-chrome-stable'} and any(matching(n.get('window_properties', {}), app) for _, n in real_windows(ps.tree())):
         argv.append('--new-window')
     subprocess.Popen([SCRIPT, 'launch', '--record', str(record_path), '--cwd', app['cwd'], '--', *argv],
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                      start_new_session=True, close_fds=True)
+
+
+def sync_codex_daemon():
+    home = Path(os.environ.get('CODEX_HOME') or Path.home() / '.codex')
+    managed = home / 'packages/app-server-daemon/current/bin/codex'
+    if not managed.is_file():
+        return
+    # The daemon version RPC needs a live server. Compare the installed
+    # binaries while the daemon is offline, before the first Codex resume.
+    cli = command('codex', '--version').strip()
+    if command(str(managed), '--version').strip() == cli:
+        return
+    control = home / 'app-server-control'
+    control.mkdir(mode=0o700, exist_ok=True)
+    with (control / 'app-server-startup.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        with socket.socket(socket.AF_UNIX) as probe:
+            probe.settimeout(1)
+            try:
+                probe.connect(str(control / 'app-server-control.sock'))
+            except (FileNotFoundError, ConnectionRefusedError):
+                pass
+            else:
+                return
+        # A daemon can already be starting before it publishes the socket.
+        record = ps.read_json(home / 'app-server-daemon/daemon.pid', {})
+        if record:
+            identity = record['processIdentity']
+            if alive({'pid': record['pid'], 'boot': identity['bootId'], 'start': str(identity['startTicks'])}):
+                return
+        command('codex', 'app-server', 'daemon', 'update', '--from-cli', '--yes')
+        if command(str(managed), '--version').strip() != cli:
+            raise RuntimeError(f'Codex daemon still differs from {cli}')
 
 
 def restore():
@@ -314,6 +362,11 @@ def restore():
         return
     folder, manifest = pointer()
     if journal.get('desktop') != desktop:
+        try:
+            sync_codex_daemon()
+        except (OSError, RuntimeError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as error:
+            print(f'Codex daemon update failed: {error}', file=sys.stderr)
+            notify('Codex update failed', 'Continuing desktop restore. Use the project switcher to restart Codex.', error=True)
         # Initial installation on a live desktop must never overlay old state.
         if manifest is None:
             command(str(Path.home() / '.local/bin/project-switch'), 'startup')
@@ -344,6 +397,25 @@ def restore():
             ps.i3(target + 'append_layout ' + json.dumps(str(layout_path)))
         journal['layouts'].append(index)
         ps.atomic_json(STATE / 'restore.json', journal)
+    # A workspace can disappear between restore attempts. Recreate only the
+    # pending slots so apps that were restored and later closed stay closed.
+    for index, ws in enumerate(manifest['workspaces']):
+        pending = [app for app in ws['apps'] if app['token'] not in journal['done']]
+        if not pending:
+            continue
+        marks = {mark for n in nodes(ps.tree()) for mark in n.get('marks', [])}
+        absent = {app['token'] for app in pending if app['token'] not in marks}
+        if not absent:
+            continue
+        layout = compatible_layout(ps.read_json(folder / f'{index}.layout.json'), pending)
+        leaves = [leaf for leaf in nodes({'nodes': layout}) if absent.intersection(leaf.get('marks', []))]
+        if {mark for leaf in leaves for mark in leaf.get('marks', []) if mark in absent} != absent:
+            raise RuntimeError(f"Missing saved window criteria for workspace {ws['name']}")
+        path = launch_dir / f'{index}.pending.layout.json'
+        ps.atomic_json(path, leaves)
+        ps.i3('workspace --no-auto-back-and-forth ' + json.dumps(ws['name']))
+        workspace = next(n for n in nodes(ps.tree()) if n.get('type') == 'workspace' and n['name'] == ws['name'])
+        ps.i3(f"[con_id={workspace['id']}] append_layout " + json.dumps(str(path)))
     missing = []
     for index, ws in enumerate(manifest['workspaces']):
         for app_index, app in enumerate(ws['apps']):
@@ -370,7 +442,7 @@ def restore():
     if original_focus and any(n['id'] == original_focus for _, n in real_windows(ps.tree())):
         ps.i3(f'[con_id={original_focus}] focus')
     if missing:
-        raise RuntimeError('Restore incomplete: ' + ', '.join(missing) + '. Retry with desktop-session restore; autosave is paused.')
+        raise RuntimeError('Restore incomplete: ' + ', '.join(missing) + '. Retry with desktop-session restore.')
     journal['complete'] = True
     ps.atomic_json(STATE / 'restore.json', journal)
     print('Desktop restore verified: ' + summary(manifest), flush=True)
@@ -383,19 +455,42 @@ def status():
     journal = ps.read_json(STATE / 'restore.json', {})
     last = ps.read_json(STATE / 'last-save.json', {})
     if journal and not journal.get('complete'):
-        text += '\nRestore incomplete; automatic project saves are paused. Run desktop-session restore.'
+        text += '\nFull desktop restore incomplete. Run desktop-session restore.'
     if last.get('deferred'):
         text += '\nProject autosave deferred; previous snapshot retained: ' + last['message']
     elif last and not last.get('ok'):
         text += '\nLast save FAILED: ' + last['message']
     elif last.get('scope') == 'projects':
         text += '\nLast project save: ' + last['message']
+    repair = ps.read_json(STATE / 'last-repair.json', {})
+    if repair and (not last.get('ok') or repair['time'] >= last.get('time', 0)):
+        text += '\nLast repair: ' + repair['message']
     print(text + '\nSnapshots: ' + str(STATE / 'snapshots'))
     return text
 
 
+def repair_context(scope):
+    snapshot_state = ps.STATE if scope == 'projects' else STATE
+    return {'desktop': ps.desktop_id(), 'generation': ps.read_json(snapshot_state / 'current.json', {}).get('generation')}
+
+
+def request_repair(scope, error):
+    failure = {'ok': False, 'repair_scope': scope, 'message': str(error), 'time': time.time()}
+    ps.atomic_json(STATE / 'last-save.json', failure)
+    try:
+        failure.update(repair_context(scope))
+    except (OSError, RuntimeError, subprocess.SubprocessError):
+        return
+    ps.atomic_json(STATE / f'repair-{scope}.json', failure)
+
+
 def power(action):
-    save()
+    try:
+        save()
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        if not isinstance(error, ps.CodexSessionPending):
+            request_repair('desktop', error)
+        raise
     ps.atomic_json(STATE / 'shutdown.json', {'desktop': ps.desktop_id(), 'time': time.time()})
     try:
         if action == 'logout':
@@ -452,7 +547,7 @@ def main():
         str(Path.home() / '.local/bin'), str(Path.home() / 'bin'),
         *os.environ.get('PATH', os.defpath).split(os.pathsep)]))
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['save', 'startup', 'restore', 'status', 'power', 'watch-shutdown', 'launch'])
+    parser.add_argument('action', choices=['save', 'startup', 'restore', 'status', 'power', 'watch-shutdown', 'launch', 'repair', 'repair-interrupted'])
     parser.add_argument('power_action', nargs='?', choices=['reboot', 'shutdown', 'logout'])
     parser.add_argument('--auto', action='store_true')
     parser.add_argument('--projects-only', action='store_true', help='Save project windows only; retain the last full-desktop snapshot')
@@ -479,14 +574,33 @@ def main():
         os.execvp(argv[0], argv)
     if extra:
         parser.error('Unexpected arguments: ' + ' '.join(extra))
+    if args.action == 'repair':
+        repair_spec = importlib.util.spec_from_file_location('session_save_repair', Path(__file__).resolve().with_name('session_save_repair.py'))
+        repair = importlib.util.module_from_spec(repair_spec)
+        repair_spec.loader.exec_module(repair)
+        repair.run(sys.modules[__name__])
+        return
     if args.action == 'watch-shutdown':
         watch_shutdown()
         return
     with (STATE / 'session.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         try:
+            if args.action == 'repair-interrupted':
+                marker = ps.read_json(STATE / 'saving-service.json', {})
+                if (os.getenv('SERVICE_RESULT') in {'timeout', 'signal', 'oom-kill', 'core-dump'}
+                        and os.getenv('INVOCATION_ID') == marker.get('invocation') and marker
+                        and marker['context'] == repair_context('projects')
+                        and ps.read_json(STATE / 'last-save.json', {}) == marker['previous']):
+                    request_repair('projects', RuntimeError('Autosave service timed out or was terminated'))
+                return
             if args.action == 'save':
                 try:
+                    if args.auto and args.projects_only and os.getenv('INVOCATION_ID'):
+                        ps.atomic_json(STATE / 'saving-service.json', {
+                            'invocation': os.environ['INVOCATION_ID'], 'context': repair_context('projects'),
+                            'previous': ps.read_json(STATE / 'last-save.json', {})})
+
                     save(args.auto, args.shutdown, projects_only=args.projects_only)
                 except ps.CodexSessionPending as error:
                     if not (args.auto and args.projects_only and not args.shutdown):
@@ -523,7 +637,9 @@ def main():
         except BaseException as error:
             if isinstance(error, (KeyboardInterrupt, SystemExit)):
                 raise
-            if args.action in {'save', 'power'}:
+            if args.action == 'save' and not args.shutdown and not isinstance(error, ps.CodexSessionPending):
+                request_repair('projects' if args.projects_only else 'desktop', error)
+            elif args.action in {'save', 'power'}:
                 ps.atomic_json(STATE / 'last-save.json', {'ok': False, 'message': str(error), 'time': time.time()})
             notify('Desktop session ' + ('save failed' if args.action in {'save', 'power'} else 'needs attention'), str(error), error=True)
             raise

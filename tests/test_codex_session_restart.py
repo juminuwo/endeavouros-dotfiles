@@ -67,6 +67,21 @@ class RestartTests(unittest.TestCase):
             r.check_update()
             self.assertEqual(notify.call_count, 2)
 
+    def test_confirmed_restart_continues_after_unused_tab_closes(self):
+        pending = r.ps.CodexSessionPending('pending', 99, self.tmp.name)
+        self.enterContext(patch.object(r.ps, 'desktop_id', return_value='desktop'))
+        self.enterContext(patch.object(r, 'capture', side_effect=[pending, [entry()], [entry()]]))
+        self.enterContext(patch.object(r.ps, 'unused_tab', return_value=('socket', 7, 10)))
+        self.enterContext(patch.object(r.ps, 'kitty_windows', return_value={}))
+        self.enterContext(patch.object(r.ds, 'notify'))
+        self.enterContext(patch.object(r.ds, 'save'))
+        self.enterContext(patch.object(r.ps, 'rc'))
+        execute = self.enterContext(patch.object(r, 'execute'))
+        with patch.object(Path, 'exists', autospec=True, side_effect=lambda path: False):
+            r.run()
+        execute.assert_called_once()
+        self.assertEqual(execute.call_args.args[0]['entries'], [entry()])
+
     def test_failed_initial_save_never_stops_clients(self):
         with patch.object(r.ps, 'desktop_id', return_value='desktop'), patch.object(r, 'capture', return_value=[entry()]), patch.object(r.ds, 'save', side_effect=RuntimeError('capture failed')), patch.object(r, 'execute') as execute, patch.object(r.ds, 'notify'):
             r.run()

@@ -1,0 +1,9 @@
+[Unit]
+Description=Repair failed project and desktop session saves
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/desktop-session repair
+TimeoutStartSec=5min
+Nice=10
+UMask=0077

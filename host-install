@@ -28,7 +28,7 @@ if (($#)); then
   fi
   shift
   for unit in "$@"; do
-    if [[ "$unit" == */* || ! "$unit" =~ \.(service|timer|target)$ || ! -f "$USER_SRC/$unit" ]]; then
+    if [[ "$unit" == */* || ! "$unit" =~ \.(service|timer|target|path)$ || ! -f "$USER_SRC/$unit" ]]; then
       printf 'Unknown repository user unit: %s\n' "$unit" >&2
       exit 2
     fi
@@ -109,7 +109,7 @@ mkdir -p "$USER_DST"
 
 while IFS= read -r -d '' unit_file; do
   install -m 644 "$unit_file" "$USER_DST/$(basename "$unit_file")"
-done < <(find "$USER_SRC" -maxdepth 1 -type f \( -name '*.service' -o -name '*.timer' -o -name '*.target' \) -print0 | sort -z)
+done < <(find "$USER_SRC" -maxdepth 1 -type f \( -name '*.service' -o -name '*.timer' -o -name '*.target' -o -name '*.path' \) -print0 | sort -z)
 
 # Hermes self-refreshes the main profile gateway unit whenever the process
 # starts. The drop-in carries the repo-owned work.target relationship across
@@ -149,6 +149,7 @@ say "Enabling user timers"
 enable_user_units \
   credit-claim.timer \
   credit-claim-notify.timer \
+  desktop-session-repair.path \
   desktop-session-save.timer \
   codex-version-check.timer \
   imoto-wiki-publish.timer

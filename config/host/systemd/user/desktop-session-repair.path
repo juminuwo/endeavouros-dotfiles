@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for failed session saves that need repair
+
+[Path]
+PathExists=%S/desktop-session/repair-projects.json
+PathExists=%S/desktop-session/repair-desktop.json
+
+[Install]
+WantedBy=default.target
