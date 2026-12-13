@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shlex
 import shutil
 import signal
@@ -129,6 +130,16 @@ def read_json(path, default=None):
 
 def rc(socket, *args):
     return run("kitten", "@", "--to", "unix:" + str(socket), *args)
+
+
+is_tab_picker = runpy.run_path(Path(__file__).resolve().with_name('kitty-tab-picker.py'))['is_tab_picker']
+
+
+def snapshot_tabs(window):
+    # Kitty lists the picker in ls but omits it from save_as_session. Keep
+    # both sides of the capture consistent even when the picker opens/closes.
+    return [dict(tab, windows=[w for w in tab['windows'] if not is_tab_picker(w.get('cmdline'))])
+            for tab in window['tabs']]
 
 
 def kitty_windows():
@@ -337,8 +348,6 @@ def pane_info(window):
     elif any("--session" in p.get("cmdline", []) and
              any(Path(a).name == "project-session" for a in p.get("cmdline", [])) for p in processes):
         raise RuntimeError("A restored Codex pane is still starting; keeping previous snapshot")
-    elif any(any(Path(arg).name == "agents-dashboard" for arg in p.get("cmdline", [])) for p in processes):
-        info["dashboard"] = True
     return info
 
 
@@ -364,8 +373,6 @@ def safe_session(native, panes):
                 launch += ["--session", pane["codex"]["id"]]
                 if pane["codex"].get("home"):
                     launch += ["--codex-home", pane["codex"]["home"]]
-            elif pane.get("dashboard"):
-                launch += ["--dashboard"]
             output.append(shlex.join(launch))
         elif key in {"new_tab", "layout", "enabled_layouts", "set_layout_state", "focus", "focus_tab"}:
             output.append(line)
@@ -437,7 +444,8 @@ def save(auto=False, expected_windows=None):
             if node["window"] not in available:
                 raise RuntimeError(f"Cannot reach Kitty on {workspace}; keeping previous snapshot")
             socket, oswindow = available[node["window"]]
-            panes = {w["id"]: pane_info(w) for t in oswindow["tabs"] for w in t["windows"]}
+            tabs = snapshot_tabs(oswindow)
+            panes = {w["id"]: pane_info(w) for t in tabs for w in t["windows"]}
             filename = f"{index}.kitty-session"
             raw = folder / "native.tmp"
             match = " or ".join(f"id:{wid}" for wid in panes)
@@ -447,10 +455,11 @@ def save(auto=False, expected_windows=None):
             # Check tab/pane identity after native capture, including tab moves.
             after = json.loads(rc(socket, "ls"))
             current = next(w for w in after if w["id"] == oswindow["id"])
-            tab_ids = lambda w: [(t["id"], [p["id"] for p in t["windows"]]) for t in w["tabs"]]
-            if tab_ids(current) != tab_ids(oswindow):
+            current_tabs = snapshot_tabs(current)
+            tab_ids = lambda items: [(t["id"], [p["id"] for p in t["windows"]]) for t in items]
+            if tab_ids(current_tabs) != tab_ids(tabs):
                 raise RuntimeError("Kitty tabs changed during capture; retry")
-            current_panes = {w["id"]: pane_info(w) for t in current["tabs"] for w in t["windows"]}
+            current_panes = {w["id"]: pane_info(w) for t in current_tabs for w in t["windows"]}
             if current_panes != panes:
                 raise RuntimeError("A pane changed directory or conversation during capture; retry")
             with (folder / filename).open("w") as stream:
@@ -587,8 +596,6 @@ def pane(args):
             # Launch a conversation, never a stored user prompt. Returning from
             # Codex leaves an interactive shell instead of closing the saved tab.
             subprocess.run(["codex", "resume", args.session, "--cd", str(cwd)], check=False)
-        elif args.dashboard:
-            subprocess.run([str(Path.home() / ".local/bin/agents-dashboard")], check=False)
     except OSError as error:
         print(f"Could not reopen saved program: {error}", flush=True)
     shell = os.environ.get("SHELL", "/usr/bin/zsh")
@@ -602,7 +609,8 @@ def main():
     parser.add_argument("--cwd")
     parser.add_argument("--session")
     parser.add_argument("--codex-home")
-    parser.add_argument("--dashboard", action="store_true")
+    # Older Kitty snapshots can reopen retired dashboard panes as shells.
+    parser.add_argument("--dashboard", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.command == "pane":
         pane(args)

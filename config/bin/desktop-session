@@ -180,14 +180,14 @@ def capture_desktop(auto, shutdown, projects_only):
                         if node['window'] not in available:
                             raise RuntimeError('Non-project Kitty cannot be reached')
                         socket, oswindow = available[node['window']]
-                        panes = {w['id']: ps.pane_info(w) for tab in oswindow['tabs'] for w in tab['windows']}
+                        panes = {w['id']: ps.pane_info(w) for tab in ps.snapshot_tabs(oswindow) for w in tab['windows']}
                         native = folder / 'native.tmp'
                         import shlex
                         ps.rc(socket, 'action', 'save_as_session ' + shlex.join(['--save-only', '--match', ' or '.join(f'id:{wid}' for wid in panes), str(native)]))
                         session = ps.safe_session(native.read_text(), panes)
                         native.unlink()
                         after = next(w for w in json.loads(ps.rc(socket, 'ls')) if w['id'] == oswindow['id'])
-                        after_panes = {w['id']: ps.pane_info(w) for tab in after['tabs'] for w in tab['windows']}
+                        after_panes = {w['id']: ps.pane_info(w) for tab in ps.snapshot_tabs(after) for w in tab['windows']}
                         if after_panes != panes or [t['id'] for t in after['tabs']] != [t['id'] for t in oswindow['tabs']]:
                             raise RuntimeError('Non-project Kitty tabs changed during capture; retry')
                         session_path = folder / f'{index}-{app_index}.kitty-session'

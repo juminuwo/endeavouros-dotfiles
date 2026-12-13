@@ -88,17 +88,6 @@
           }
         ]
       }
-    ],
-    "SessionStart": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/howis/.local/bin/agents-dashboard-spawn"
-          }
-        ]
-      }
     ]
   },
   "enabledPlugins": {

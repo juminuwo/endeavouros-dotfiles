@@ -72,6 +72,52 @@ class SessionTests(unittest.TestCase):
              patch.object(ps, "rc", side_effect=rc or default_rc), contextlib.redirect_stdout(io.StringIO()):
             ps.save()
 
+    def test_save_codex_under_picker_even_if_picker_closes_during_capture(self):
+        import shlex
+        session = {'id': 'saved-conversation', 'cwd': '/repo'}
+        window = kitty()
+        windows = window['tabs'][0]['windows']
+        windows[0]['foreground_processes'] = [{'pid': 42, 'cmdline': ['codex']}]
+        picker = {'id': 2, 'cmdline': ['/usr/bin/kitten', 'hints', '--ascending',
+                  '--customize-processing=::import::kitty.choose_entry',
+                  '--window-title', 'Choose a tab to switch to']}
+        windows.append(picker)
+
+        def rc(socket, *args):
+            if args[0] == 'ls':
+                return json.dumps([window])
+            command = shlex.split(args[1])
+            self.assertEqual(command[command.index('--match') + 1], 'id:1')
+            Path(command[-1]).write_text("""new_tab project
+launch 'kitty-unserialize-data={"id": 1}' codex
+focus
+""")
+            windows.pop()
+            return ''
+
+        with patch.object(ps, 'tree', return_value=node()), \
+             patch.object(ps, 'kitty_windows', return_value={10: ('socket', window)}), \
+             patch.object(ps, 'codex_session', return_value=session), patch.object(ps, 'rc', side_effect=rc):
+            ps.save()
+        folder, manifest = ps.snapshot()
+        panes = manifest['windows'][0]['panes']
+        self.assertEqual([p['codex'] for p in panes], [session])
+        self.assertIn('--session saved-conversation', (folder / '0.kitty-session').read_text())
+
+    def test_picker_focus_loss_only_closes_the_picker(self):
+        from unittest.mock import Mock
+        import runpy
+        watcher = runpy.run_path(SCRIPT.with_name('kitty-tab-picker.py'))['on_focus_change']
+        boss = Mock()
+        window = SimpleNamespace(child=SimpleNamespace(argv=[
+            '/usr/bin/kitten', 'hints', '--ascending', '--customize-processing=::import::kitty.choose_entry',
+            '--window-title', 'Choose a tab to switch to']))
+        watcher(boss, window, {'focused': True})
+        watcher(boss, SimpleNamespace(child=SimpleNamespace(argv=['codex'])), {'focused': False})
+        boss.mark_window_for_close.assert_not_called()
+        watcher(boss, window, {'focused': False})
+        boss.mark_window_for_close.assert_called_once_with(window)
+
     def test_native_launch_is_replaced_and_layout_preserved(self):
         sid = "01a07398-8416-7e63-9d79-403f86450217"
         native = '''os_window_class old-class
@@ -283,7 +329,7 @@ focus_tab 0
 
     def test_restored_codex_uses_configured_defaults_despite_display_manager_environment(self):
         args = SimpleNamespace(cwd=self.tmp.name, codex_home=None,
-                               session='saved-conversation', dashboard=False)
+                               session='saved-conversation')
         observed = {}
         def launch(argv, **kwargs):
             observed.update(argv=argv, editor=os.environ.get('EDITOR'), visual=os.environ.get('VISUAL'), browser=os.environ.get('BROWSER'))

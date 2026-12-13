@@ -24,6 +24,8 @@
     ~/.xprofile: config/xprofile
     ~/.Xmodmap: config/Xmodmap
     ~/.config/kitty/kitty.conf: config/kitty.conf
+    ~/.config/kitty/tab_bar.py: config/kitty-tab-bar.py
+    ~/.config/kitty/tab_picker.py: config/bin/kitty-tab-picker.py
     ~/.config/kitty/open-actions.conf: config/open-actions.conf
     ~/.config/leaf/config.toml: config/leaf/config.toml
     ~/.config/yazi: config/yazi
@@ -93,9 +95,7 @@
     ~/.local/bin/restore_i3_session.sh: config/bin/restore_i3_session.sh
     ~/.local/bin/save_i3_session.sh: config/bin/save_i3_session.sh
     ~/.local/bin/soundwire-tray: config/bin/soundwire-tray
-    ~/.local/bin/agents-dashboard: config/bin/agents-dashboard
     ~/.local/bin/career: config/bin/career
-    ~/.local/bin/agents-dashboard-spawn: config/bin/agents-dashboard-spawn
     ~/.local/bin/backup-hermes-restic: config/bin/backup-hermes-restic
     ~/.local/bin/hermes-notify-hook: config/bin/hermes-notify-hook
     ~/.local/bin/dotfiles-autoupdate: config/bin/dotfiles-autoupdate

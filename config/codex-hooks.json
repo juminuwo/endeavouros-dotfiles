@@ -1,15 +1,5 @@
 {
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/howis/.local/bin/agents-dashboard-spawn"
-          }
-        ]
-      }
-    ],
     "Stop": [
       {
         "hooks": [
