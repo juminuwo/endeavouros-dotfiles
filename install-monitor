@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+target="$HOME/.local/bin/monitor-control"
+source_file="$PWD/config/monitor-control.py"
+if [[ -e "$target" || -L "$target" ]] && ! [[ "$target" -ef "$source_file" ]]; then
+    echo "Existing $target belongs to another installation." >&2
+    exit 1
+fi
+
+echo "Enable DDC/CI in the monitor menu first."
+read -r -p "Confirm this monitor supports DDC/CI and install missing ddcui, ddcutil and Tk packages? [y/N] " answer || exit 0
+[[ "$answer" =~ ^[Yy]([Ee][Ss])?$ ]] || exit 0
+if ! pacman -Q ddcui ddcutil tk >/dev/null 2>&1; then
+    yay -S --needed ddcui ddcutil tk
+fi
+if ! compgen -G '/dev/i2c-*' >/dev/null; then
+    sudo modprobe i2c-dev
+fi
+
+"$source_file" --setup
+mkdir -p "$(dirname "$target")"
+if [[ ! -e "$target" ]]; then
+    ln -s "$source_file" "$target"
+fi
+echo "Run i3-msg restart to load the monitor button next to volume."

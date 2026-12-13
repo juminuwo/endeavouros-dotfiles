@@ -26,6 +26,19 @@ gh auth login         # 2. required once for private Imoto Labs repositories
 
 Follow the desktop session setup from Kitty in i3 to enable automatic saves and verify the first snapshot. Install other user services individually as needed. On a laptop, install `acpi` and uncomment the battery block in the i3blocks config. [Desktop session setup](#set-up-desktop-session-recovery) · [i3blocks config](config/i3/i3blocks.conf)
 
+### Optional monitor controls
+
+For an external display that supports DDC/CI, enable DDC/CI in its on-screen menu. After the shared install, run these commands from the repository in Kitty.
+
+```bash
+./install-monitor
+i3-msg restart
+```
+
+The shared install skips the monitor packages. The optional installer asks before installing missing packages with yay. Choose the display by number. Setup checks for a serial number and reads both brightness and contrast before enabling the sun button beside volume. If either read fails, check the monitor in `ddcui` and rerun setup.
+
+Left-click or right-click the sun to open the sliders directly beneath the bar. Drag to preview a value and release to apply it. The panel closes after 10 seconds of inactivity. Dragging and save confirmations pause the timer. **Save as default** asks you to confirm both values before replacing the saved pair. **Restore default** reapplies the saved pair. Click outside the panel, click **Close** or press Esc to dismiss it. The initial default is the pair read during setup. Rerunning setup for the same display keeps the saved pair. Selecting a different display replaces it. Settings live in `$XDG_STATE_HOME/monitor-control.json`, normally `~/.local/state/monitor-control.json`.
+
 ### MAIN and its replacement
 
 Start with the shared install above. When provisioning MAIN or a machine taking over its role, check that its GPU driver matches the installed kernel and identify the source and backup drives before running `./host-install`. Follow the relevant service setup for local accounts, mounts and credentials. [MAIN hardware manifest](config/host/packages-host-repo.txt) · [MAIN service setup](#main-service-setup)
