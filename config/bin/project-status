@@ -1,18 +1,12 @@
 #!/usr/bin/env bash
-# project-status — i3blocks block for the current project.
-#
-# Output: " <project>" (Nerd Font folder glyph) or "—" when no project.
-# Click handlers are intentionally disabled — switching is keybind-only
-# (see Mod+y in i3 config) to avoid signal-races with i3blocks refresh
-# that left the displayed name stuck behind on the previous project.
-
+# Show the project shortcut even before a project has been selected.
 set -euo pipefail
 
-PROJECT_SWITCH="$HOME/.local/bin/project-switch"
+current=$("$HOME/.local/bin/project-switch" current 2>/dev/null || true)
+printf "<span foreground='#c4a7e7'>Alt+Y (%s)</span>\n" "${current:-—}"
 
-current=$("$PROJECT_SWITCH" current 2>/dev/null || true)
-if [[ -n "$current" ]]; then
-    printf "<span foreground='#c4a7e7'> %s</span>\n" "$current"
-else
-    printf '—\n'
-fi
+# Let i3 launch the menu independently so the block is free to receive
+# the project-change signal when the selection is made.
+case "${BLOCK_BUTTON:-}" in
+    1|3) i3-msg -q 'exec --no-startup-id ~/.local/bin/project-switch switch' ;;
+esac

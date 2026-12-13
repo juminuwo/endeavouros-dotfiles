@@ -104,6 +104,22 @@ focus
         self.assertEqual([p['codex'] for p in panes], [session])
         self.assertIn('--session saved-conversation', (folder / '0.kitty-session').read_text())
 
+    def test_bar_toggles_picker_on_second_tab_when_both_panes_report_focus(self):
+        import runpy
+        action = runpy.run_path(SCRIPT.with_name('kitty-tab-picker.py'))['picker_action']
+        first = {'id': 1, 'is_active': True, 'is_focused': True}
+        second = dict(first, id=2)
+        tabs = [{'is_active': False, 'windows': [first]},
+                {'is_active': True, 'windows': [second]}]
+        windows = [{'platform_window_id': 10, 'is_focused': True, 'tabs': tabs}]
+        self.assertIsNone(action(windows, 11))
+        self.assertEqual(action(windows, 10), ('action', '--match', 'id:2', 'select_tab'))
+        second.update(is_active=False, is_focused=False)
+        tabs[1]['windows'].append(dict(first, id=3, cmdline=[
+            '/usr/bin/kitten', 'hints', '--ascending', '--customize-processing=::import::kitty.choose_entry',
+            '--window-title', 'Choose a tab to switch to']))
+        self.assertEqual(action(windows, 10), ('close-window', '--match', 'id:3'))
+
     def test_picker_focus_loss_only_closes_the_picker(self):
         from unittest.mock import Mock
         import runpy
