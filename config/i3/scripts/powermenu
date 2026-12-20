@@ -37,26 +37,45 @@ find_lock_script() {
 
 # Every destructive session action saves the whole desktop first.
 save="💾 Save session now"
-status="ℹ Session save status"
 cancel=" Cancel"
 lock=" Lock"
 logout=" Logout"
 reboot=" Reboot"
 shutdown=" Shutdown"
 
-options="$cancel\n$save\n$status\n$logout\n$reboot\n$shutdown"
+options="$cancel\n$save\n$logout\n$reboot\n$shutdown"
 if lockcmd="$(find_lock_script)"; then
-  options="$cancel\n$lock\n$save\n$status\n$logout\n$reboot\n$shutdown"
+  options="$cancel\n$lock\n$save\n$logout\n$reboot\n$shutdown"
 fi
 
-chosen="$(printf '%b\n' "$options" | rofi -dmenu -i -p "Power Menu" -theme "$ROFI_THEME")"
+menu() {
+  # Rofi's default X11 popup stays above i3 windows and grabs input.
+  rofi -dmenu -no-custom -no-fixed-num-lines -i -theme "$ROFI_THEME" \
+    -hover-select -kb-cancel "Escape,Control+g,Control+bracketleft" \
+    -me-select-entry "" -me-accept-entry "MousePrimary,MouseSecondary" \
+    -theme-str 'window { width: 200px; background-color: #2d303b; }
+                element { padding: 7px 10px; }
+                element selected.normal { background-color: #ff9305; text-color: #181a20; }' "$@"
+}
+
+chosen="$(printf '%b\n' "$options" | menu -p "Power Menu")" || exit 0
 session="$HOME/.local/bin/desktop-session"
 case "$chosen" in
-  "$lock") "$lockcmd" ;;
-  "$save") "$I3_SAVE_SCRIPT" ;;
-  "$status") "$session" status --notify ;;
-  "$logout") "$session" power logout ;;
-  "$reboot") "$session" power reboot ;;
-  "$shutdown") "$session" power shutdown ;;
-  "$cancel" | "") exit 0 ;;
+  "$lock") action="lock the screen"; command=("$lockcmd") ;;
+  "$save") action="save the session"; command=("$I3_SAVE_SCRIPT") ;;
+  "$logout") action="log out"; command=("$session" power logout) ;;
+  "$reboot") action="reboot"; command=("$session" power reboot) ;;
+  "$shutdown") action="shut down"; command=("$session" power shutdown) ;;
+  *) exit 0 ;;
 esac
+
+# The opening click can release outside the newly centred confirmation.
+answer="$(printf '%s\n' "Cancel" "Yes, $action" | menu -no-click-to-exit -selected-row 0 \
+  -mesg "Are you sure you want to $action?" \
+  -theme-str 'window { location: center; anchor: center; width: 380px; padding: 18px; }
+              mainbox { children: [ message, listview ]; spacing: 12px; }
+              message { border: 0; }
+              listview { lines: 2; }')" || exit 0
+[[ "$answer" == "Yes, $action" ]] || exit 0
+
+"${command[@]}"
