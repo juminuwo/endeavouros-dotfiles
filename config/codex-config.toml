@@ -67,18 +67,25 @@ trust_level = "trusted"
 [projects."/mnt/Main/AV"]
 trust_level = "trusted"
 
+[projects."/mnt/Main/Project Storage/gaelic-football-vision"]
+trust_level = "trusted"
+
 [tui]
 session_picker_view = "comfortable"
-status_line = ["model-with-reasoning", "current-dir", "project-name", "git-branch", "context-remaining", "weekly-limit", "task-progress"]
+status_line = ["model-with-reasoning", "current-dir", "git-branch", "context-remaining", "weekly-limit", "five-hour-limit"]
 status_line_use_colors = true
 screen_reader_detection_done = true
 sidebar_width_percent = 34
+recap_2026_seen = true
 
 [tui.model_availability_nux]
 "gpt-5.5" = 4
 "gpt-5.6-sol" = 4
 gpt-6-astra = 4
 "gpt-6.1-sol" = 4
+
+[tui.default_hosts."/home/howis/git"]
+"chatgpt:user-5zhPCbb94rdiAK9fXHhENKyh" = "local"
 
 [hooks.state]
 
