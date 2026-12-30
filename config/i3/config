@@ -506,7 +506,6 @@ exec --no-startup-id /usr/bin/dunst
 exec --no-startup-id fcitx5 -d
 exec --no-startup-id picom
 exec --no-startup-id xmousepasteblock
-exec --no-startup-id soundwire-tray
 
 
 ## system tray

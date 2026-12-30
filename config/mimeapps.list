@@ -21,6 +21,7 @@ application/epub+zip=rocks.koreader.KOReader.desktop
 application/vnd.comicbook+zip=rocks.koreader.KOReader.desktop
 application/x-cbz=rocks.koreader.KOReader.desktop
 application/x-trash=nvim.desktop
+x-scheme-handler/codex=chatgpt.desktop
 
 [Added Associations]
 x-scheme-handler/http=brave-browser.desktop;

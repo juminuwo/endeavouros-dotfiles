@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Assign CLI threads to an existing local Codex desktop project."""
+import argparse
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess as sp
+import tempfile
+import time
+import uuid
+
+home = Path.home() / '.codex'
+state = home / '.codex-global-state.sqlite'
+lock = Path.home() / '.config/Codex/SingletonLock'
+
+
+def check(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+
+def desktop_running():
+    if lock.is_symlink():
+        host, _, pid = os.readlink(lock).rpartition('-')
+        if host != os.uname().nodename or not pid.isdigit() or Path('/proc',pid).exists():
+            return True
+    return sp.run(['fuser', str(state)], capture_output=True).returncode == 0
+
+
+def quit_desktop():
+    pid = int(os.readlink(lock).rsplit('-', 1)[1])
+    check(Path(f'/proc/{pid}/exe').resolve() == Path('/usr/lib/chatgpt/ChatGPT'),
+          'Unrecognised desktop process. Quit the app manually.')
+    def x(*args):
+        return sp.check_output(['xdotool', *args], text=True).strip()
+    windows = x('search', '--onlyvisible', '--all', '--pid', str(pid), '--class', '^Chatgpt$').splitlines()
+    check(len(windows) == 1, 'Quit the desktop app manually first.')
+    win = windows[0]
+    x('windowactivate', '--sync', win)
+    check(x('getactivewindow') == win and x('getwindowpid', win) == str(pid), 'Unexpected active window.')
+    x('key', '--window', win, '--clearmodifiers', 'ctrl+q')
+    for _ in range(100):
+        if not desktop_running():
+            return
+        time.sleep(.15)
+    raise SystemExit('Desktop still open. No settings changed. Quit normally and retry.')
+
+
+def get(db, key, default):
+    row = db.execute("SELECT value FROM settings WHERE scope='global' AND key=?", (key,)).fetchone()
+    return json.loads(row[0]) if row else default
+
+
+def put(db, key, value):
+    db.execute("INSERT OR REPLACE INTO settings(scope,key,value) VALUES('global',?,?)",
+               (key, json.dumps(value)))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['add', 'check'])
+    parser.add_argument('project')
+    parser.add_argument('threads', nargs='*', help='Thread UUIDs. Defaults to the current Codex CLI chat.')
+    parser.add_argument('--restart-desktop', action='store_true', help='Allow a normal desktop quit and relaunch if needed.')
+    args = parser.parse_args()
+    check(state.is_file() and Path(os.getenv('CODEX_HOME', home)).resolve() == home.resolve(),
+          'Requires the default local Codex desktop profile.')
+    ids = list(dict.fromkeys(args.threads or [os.getenv('CODEX_THREAD_ID')]))
+    check(all(ids), 'Supply a thread ID or run from inside a Codex conversation.')
+    ids = [str(uuid.UUID(i)) for i in ids]
+    os.umask(0o077)
+    app = sp.Popen(['codex','app-server'], stdin=sp.PIPE, stdout=sp.PIPE, stderr=sp.DEVNULL, text=True)
+    def rpc(method, **params):
+        rpc.seq += 1
+        print(json.dumps(dict(id=rpc.seq, method=method, params=params)), file=app.stdin, flush=True)
+        for line in app.stdout:
+            response = json.loads(line)
+            if response.get('id') == rpc.seq:
+                if 'error' in response:
+                    raise RuntimeError(response['error'])
+                return response['result']
+        raise RuntimeError('Codex server disconnected')
+    rpc.seq = 0
+    restart = False
+    try:
+        rpc('initialize',clientInfo=dict(name='codex_project',version='1'),capabilities=dict(experimentalApi=True))
+        print('{"method":"initialized"}',file=app.stdin,flush=True)
+        with sqlite3.connect(state.as_uri()+'?mode=ro', uri=True) as db:
+            matches = [v for v in get(db,'local-projects',{}).values()
+                       if v['name'].casefold()==args.project.casefold() and not v.get('chatGptBacking')]
+            check(len(matches)==1,'Expected one existing local project with that name.')
+            local = matches[0]['id']
+            project = local
+            for key, value in db.execute("SELECT key,value FROM settings WHERE scope='global' AND key LIKE '%app-server-project-id-by-legacy-project-id-by-host%'"):
+                mapped = json.loads(value).get('local:'+str(home),{}).get(local)
+                if mapped:
+                    project = mapped
+        db.close()
+        info = rpc('project/read',projectId=project)['project']
+        check(info['name']==matches[0]['name'] and not info['metadata'].get('codex.chatGptBacking'),
+              'Project identity mismatch. No changes made.')
+        assignment = dict(projectKind='local',projectId=local)
+        def backend(i):
+            return rpc('thread/read',threadId=i)['thread']['projectId']
+        def validate(db):
+            links = get(db,'thread-project-assignments',{})
+            loose = get(db,'projectless-thread-ids',[])
+            check(local in get(db,'local-projects',{}), 'Project disappeared.')
+            check(all(links.get(i) in (None,assignment) for i in ids), 'A chat already belongs to another desktop project.')
+            return links,loose
+        before = {i:backend(i) for i in ids}
+        check(all(x in (None,project) for x in before.values()), 'A chat already belongs to another backend project.')
+        with sqlite3.connect(state.as_uri()+'?mode=ro',uri=True) as db:
+            links,loose = validate(db)
+        db.close()
+        needs_ui = any(links.get(i)!=assignment or i in loose for i in ids)
+        if args.action=='check':
+            check(not needs_ui and all(before.values()),'Membership incomplete.')
+        elif needs_ui and desktop_running():
+            check(args.restart_desktop,'Quit ChatGPT first or use --restart-desktop to relaunch it.')
+            quit_desktop()
+            restart = True
+        if needs_ui:
+            check(not desktop_running(),'Desktop still running.')
+            directory = home/'backups'
+            directory.mkdir(exist_ok=True)
+            with sqlite3.connect(state) as db:
+                with tempfile.NamedTemporaryFile(prefix='project-',suffix='.sqlite',dir=directory,delete=False) as backup:
+                    with sqlite3.connect(backup.name) as target:
+                        db.backup(target)
+                    print('Desktop backup:',backup.name)
+                db.execute('BEGIN IMMEDIATE')
+                links,loose = validate(db)
+                links.update({i:assignment for i in ids})
+                put(db,'thread-project-assignments',links)
+                if set(ids).intersection(loose):
+                    put(db,'projectless-thread-ids',[i for i in loose if i not in ids])
+                check(db.execute('PRAGMA quick_check').fetchone()==('ok',),'Settings check failed.')
+            db.close()
+        for i in ids:
+            if before[i] is None:
+                rpc('thread/metadata/update',threadId=i,projectId=project)
+            check(backend(i)==project,'Backend check failed for '+i)
+        with sqlite3.connect(state.as_uri()+'?mode=ro',uri=True) as db:
+            links,loose = validate(db)
+            check(all(links[i]==assignment and i not in loose for i in ids),'Desktop check failed.')
+        print('Verified',info['name'],*ids)
+    finally:
+        app.stdin.close()
+        if restart:
+            sp.Popen(['/usr/bin/chatgpt'],stdin=sp.DEVNULL,stdout=sp.DEVNULL,stderr=sp.DEVNULL,start_new_session=True)
+        try:
+            app.wait(timeout=3)
+        except sp.TimeoutExpired:
+            app.terminate()
+
+
+if __name__=='__main__':
+    main()

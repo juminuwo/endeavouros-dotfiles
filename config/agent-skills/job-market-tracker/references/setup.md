@@ -1,5 +1,7 @@
 # Source setup
 
+Run vacancy scans on demand. Keep the `job-market-daily-scan` job paused in Hermes, including after restoring Hermes state from backup. Check its status with `hermes cron list`.
+
 The Greenhouse, Lever and Ashby sources use public job-board endpoints and need no credentials.
 
 Create `/home/howis/.config/job-market-tracker/credentials.json` with mode `0600` to enable Adzuna and Reed:

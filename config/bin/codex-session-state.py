@@ -201,22 +201,23 @@ def daemon_roots(home):
                     status = server.get('runtimeStatus') if saved else 'unrestorable'
                     if unused and server.get('runtimeStatus') == 'connected':
                         status = 'pending'
-                    elif idle_ephemeral(thread) and server.get('runtimeStatus') == 'connected':
-                        status = 'idle-ephemeral'
+                    elif idle_side_chat(thread, saved) and server.get('runtimeStatus') == 'connected':
+                        status = 'idle-side-chat'
                     roots.append((server['httpOrigin'], status, session))
         return roots
     finally:
         rpc.close()
 
 
-def idle_ephemeral(thread):
-    """Temporary /side chats are not resume targets, even after they finish.
-
-    This is not proof of empty history. Only omit this candidate when a unique
-    persisted parent shares its terminal endpoint; never omit an active side.
-    """
+def idle_side_chat(thread, saved):
+    """Only omit idle side chats alongside a unique saved main on the same endpoint."""
+    if thread.get('status', {}).get('type') != 'idle':
+        return False
+    # Newer Codex saves named side chats, sometimes attached to another pane.
+    if saved:
+        return thread.get('threadSource') == 'tui_side_chat' and bool(thread.get('attachedToThreadId'))
+    # Older temporary chats lack explicit attachment metadata.
     return (thread.get('ephemeral') is True and
-            thread.get('status', {}).get('type') == 'idle' and
             'name' in thread and thread['name'] in (None, '') and
             thread.get('preview') == '' and
             'path' in thread and thread['path'] is None)
@@ -228,7 +229,7 @@ def conversation_candidates(roots, origins):
     saved = [candidate for candidate in candidates if candidate[1] == 'connected']
     if len(saved) == 1:
         candidates = [candidate for candidate in candidates
-                      if not (candidate[1] == 'idle-ephemeral' and candidate[0] == saved[0][0])]
+                      if not (candidate[1] == 'idle-side-chat' and candidate[0] == saved[0][0])]
     return [(status, session) for _, status, session in candidates]
 
 

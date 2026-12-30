@@ -80,6 +80,15 @@ class DotfilesContracts(unittest.TestCase):
         packages = (ROOT / "config/packages-aur.txt").read_text().splitlines()
         self.assertIn("i3-resurrect", packages, "Full desktop saves require i3-resurrect")
 
+    def test_grok_build_local_setup(self):
+        packages = (ROOT / "config/packages-aur.txt").read_text().splitlines()
+        self.assertIn("spacex-grok-build", packages)
+        self.assertNotIn("cursor-bin", packages)
+        links = manifest_links()
+        self.assertEqual(links["~/.claude/agents/kanban-planner.md"],
+                         ROOT / "config/agent-agents/kanban-planner.md")
+        self.assertFalse(any(dest.startswith("~/.cursor/skills-cursor/") for dest in links))
+
     def test_executable_links(self):
         links = manifest_links()
         for dest, source in links.items():

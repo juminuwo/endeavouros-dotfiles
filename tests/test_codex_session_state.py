@@ -214,9 +214,23 @@ class DiscoveryTests(unittest.TestCase):
                         {'id': SID, 'cwd': '/same/repo', 'source': 'vscode'}}
             def close(self): pass
         with patch.object(cs, 'Rpc', FakeRpc), \
-             patch.object(cs, 'persisted', side_effect=lambda t: t['id'] == SID):
+             patch.object(cs, 'persisted', side_effect=lambda t: t['id'] == SID or t.get('path') == '/saved'):
             self.assertEqual(cs.resolve(1234, self.home), self.session)
             cs.verify_capture()
+
+            # A persisted side chat can be attached to a thread in another pane.
+            attached = dict(side, ephemeral=False, threadSource='tui_side_chat',
+                            attachedToThreadId='01a28a99-59f7-7e81-8e22-cc502bd6d48b',
+                            name='Side task', preview='message', path='/saved')
+            for change in ({'status': {'type': 'active'}}, {'threadSource': 'user'},
+                           {'attachedToThreadId': None}, {'path': None}):
+                with self.subTest(attached_change=change):
+                    metadata.update(attached)
+                    cs.begin_capture()
+                    self.assertEqual(cs.resolve(1234, self.home), self.session)
+                    metadata.update(change)
+                    with self.assertRaisesRegex(RuntimeError, 'changed'):
+                        cs.verify_capture()
             changes = [{'status': {'type': 'active'}}, {'name': 'named task'},
                        {'preview': 'user message'}, {'path': '/rollout.jsonl'}]
             for change in changes + [{'missing': key} for key in ('name', 'preview', 'path', 'ephemeral', 'status')]:
@@ -239,7 +253,7 @@ class DiscoveryTests(unittest.TestCase):
                 cs.verify_capture()
 
     def test_idle_side_requires_one_saved_conversation_on_same_endpoint(self):
-        side = (self.roots[0][0], 'idle-ephemeral', {'id': OTHER, 'cwd': '/same/repo'})
+        side = (self.roots[0][0], 'idle-side-chat', {'id': OTHER, 'cwd': '/same/repo'})
         for roots in ([side], [side, (side[0], 'pending', self.session)],
                       [side, self.roots[0], (side[0], 'connected', side[2])],
                       [self.roots[0], (self.roots[1][0], side[1], side[2])]):
@@ -251,7 +265,7 @@ class DiscoveryTests(unittest.TestCase):
                         cs.resolve(1234, self.home)
 
     def test_side_becoming_persisted_rejects_publication(self):
-        side = (self.roots[0][0], 'idle-ephemeral', {'id': OTHER, 'cwd': '/same/repo'})
+        side = (self.roots[0][0], 'idle-side-chat', {'id': OTHER, 'cwd': '/same/repo'})
         with patch.object(cs, 'daemon_roots', return_value=[self.roots[0], side]):
             cs.resolve(1234, self.home)
         with patch.object(cs, 'daemon_roots', return_value=[self.roots[0], (side[0], 'connected', side[2])]):

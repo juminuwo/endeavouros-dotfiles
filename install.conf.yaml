@@ -11,6 +11,7 @@
 
 - link:
     ~/.config/nvim: config/nvim
+    ~/.config/pipewire/client.conf.d/60-soundwire.conf: config/pipewire/client.conf.d/60-soundwire.conf
     ~/.config/environment.d/zz-default-apps.conf: config/environment.d/zz-default-apps.conf
     ~/.config/mimeapps.list:
       path: config/mimeapps.list
@@ -35,8 +36,8 @@
     ~/.codex/AGENTS.md:
       path: config/AGENTS.md
       relink: true
-    # Skills: Codex and legacy Claude Code get per-skill symlinks; Hermes reads the
-    # same canonical source dir via skills.external_dirs configured below.
+    # Codex and local Grok Build share ~/.agents/skills. Claude uses ~/.claude/skills.
+    # Hermes reads the canonical source via skills.external_dirs below.
     ~/.claude/skills/research-first: config/agent-skills/research-first
     ~/.claude/skills/tech-wiki: config/agent-skills/tech-wiki
     ~/.claude/skills/update-projects: config/agent-skills/update-projects
@@ -73,7 +74,7 @@
     ~/.agents/skills/job-market-tracker: config/agent-skills/job-market-tracker
     ~/.agents/skills/career-search: config/agent-skills/career-search
     ~/.agents/skills/home-assistant: config/agent-skills/home-assistant
-    # Agents — legacy Claude reads markdown (.claude/agents/*.md), Codex reads TOML
+    # Grok Build desktop and Claude read ~/.claude/agents/*.md. Codex reads TOML
     # (.codex/agents/*.toml). Formats differ, so we maintain both. The Codex
     # version is generated from the markdown source and must be regenerated
     # when that source changes.
@@ -105,6 +106,7 @@
     ~/.local/bin/project-session: config/bin/project-session
     ~/.local/bin/desktop-session: config/bin/desktop-session
     ~/.local/bin/codex-session-restart: config/bin/codex-session-restart
+    ~/.local/bin/codex-project: config/bin/codex-project
     ~/.local/bin/project-status: config/bin/project-status
     ~/.local/bin/services-workflow: config/bin/services-workflow
     ~/.local/bin/repair-japanese-epubs: config/bin/repair-japanese-epubs

@@ -45,6 +45,14 @@ Start with the shared install above. When provisioning MAIN or a machine taking 
 
 The Dotbot manifest maps destinations to their repository sources. After changing a link, rerun `./install`. Reload i3 after editing its config, signal a changed i3blocks block with its configured signal, and restart a service after changing the script it runs. [Dotbot manifest](install.conf.yaml)
 
+### Grok Build on Linux
+
+The AUR manifest installs `spacex-grok-build`, which provides `cursor` and conflicts with `cursor-bin`. Start the desktop app with `grok-build`. Choose a local agent and open `~/git` for the shared `AGENTS.md` instructions. For interview practice, type `/career-search` in a new local chat and select the skill before starting voice chat.
+
+Dotbot links the shared [skills](config/agent-skills) into `~/.agents/skills/` for Grok Build and Codex. The desktop app also reads the planner from `~/.claude/agents/kanban-planner.md`. Keep one source per skill and leave the app-managed `~/.cursor/skills-cursor/` directory alone. Local links do not provision cloud agents. [Grok skill discovery](https://docs.grok.com/build/agents-window/skills) · [Subagent locations](https://docs.grok.com/build/agents-window/subagents)
+
+### Obsidian skills
+
 Six official Obsidian skills are vendored unchanged. The [manifest](config/agent-skills/obsidian-vendor.json) records their names, upstream revision and SHA-256 hashes. To refresh, copy those six directories, including references, from `plugins/obsidian/skills/` at a reviewed upstream commit. Copy its `plugins/obsidian/LICENSE` to [OBSIDIAN-LICENSE](config/agent-skills/OBSIDIAN-LICENSE) and update the manifest from that checkout. Keep local behavior in [obsidian-vault](config/agent-skills/obsidian-vault/SKILL.md). Rerun `./install` if skill links change, then reload skills or restart the agent. [Upstream repository](https://github.com/obsidianmd/obsidian-skills)
 
 ## Whole-desktop session recovery
