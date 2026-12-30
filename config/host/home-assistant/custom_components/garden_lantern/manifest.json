@@ -1,0 +1,9 @@
+{
+  "domain": "garden_lantern",
+  "name": "Garden Lantern",
+  "version": "1.0.0",
+  "dependencies": ["camera"],
+  "iot_class": "local_polling",
+  "codeowners": [],
+  "requirements": []
+}

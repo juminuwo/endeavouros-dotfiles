@@ -52,6 +52,32 @@ The HTTP settings on this installation are managed by Home Assistant after its Y
 
 For Android, use the HTTPS URL from Serve as the external address and the LAN HTTP address on port 8123 as the internal address. Select the actual home Wi-Fi network and enable Tailscale DNS on the phone. Leave VPN detection out of the home network list so a remote VPN connection selects the external address. Test on mobile data before travel.
 
+## Garden wall lantern
+
+Copy `custom_components/garden_lantern` into `/config/custom_components/`.
+Add this entry to the live configuration, substituting the garden camera entity.
+
+```yaml
+binary_sensor:
+  - platform: garden_lantern
+    camera: camera.your_garden_fluent
+    scan_interval: 2
+```
+
+The sensor checks two consecutive frames while the sun is below the horizon
+and `sensor.household_wifi_presence` is home. It compares the lantern with a
+nearby reference area in memory. Recalibrate the rectangles in `binary_sensor.py`
+if the camera moves. The expected Fluent image is 1536 × 576. With the garden
+lights off and on respectively, the unlit lantern measured 16% and 30% brightness.
+The lit lantern measured 99% and 92%. Test all four combinations after adjustment.
+
+The live garden automation uses `binary_sensor.garden_wall_lantern` and a
+`lantern` option on `input_select.garden_light_session`. It leaves manually
+enabled lights alone. When the lantern goes dark, an active person or pet
+detection takes over the lighting session. Otherwise a lantern-owned session
+ends. These automation edits live in Home Assistant. The pre-install copies
+are `/config/configuration.yaml.before-lantern` and `/config/automations.yaml.before-lantern`.
+
 ## Update and roll back
 
 Before updating, create a backup in **Settings > System > Backups**. Download it and keep it and its emergency kit somewhere outside MAIN. Review the release notes, then update the tag and matching GHCR digest on the `image:` line in `compose.yaml` and record the change in Git. [Home Assistant releases](https://github.com/home-assistant/core/releases) · [Container backup and update guide](https://www.home-assistant.io/common-tasks/container/)
