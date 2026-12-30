@@ -113,4 +113,6 @@ Keep packages required by shared scripts in the portable manifests, even if a pa
 - Identify the source and backup drives before enabling their weekly mirror. [Drive sync setup](config/host/DRIVE-SYNC-SETUP.md)
 - Provision the credit-claim account and dedicated browser profile privately. [Credit claim setup](config/host/credit-claim/README.md)
 - Start Jellyfin with `docker compose up -d` in `config/host/jellyfin`. Check the media and state mounts first. [Jellyfin Compose file](config/host/jellyfin/docker-compose.yml)
-- Create the native Calibre library before starting Calibre-Web. Audit newly imported Japanese EPUBs. [Calibre-Web setup and repair](config/host/calibre-web/README.md)
+- MAIN uses desktop Calibre. Keep the native library separate from the optional [Calibre-Web setup and repair](config/host/calibre-web/README.md).
+- Run Home Assistant with Docker Compose for LAN device discovery. [Home Assistant setup and lifecycle](config/host/home-assistant/README.md)
+- Restrict inbound services and Docker forwarding on MAIN. [Firewall setup, tests and rollback](config/host/main-firewall/README.md)

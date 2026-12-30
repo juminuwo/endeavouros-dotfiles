@@ -1,0 +1,181 @@
+#!/usr/bin/env node
+
+const { spawnSync } = require('node:child_process');
+const { createHash, randomBytes } = require('node:crypto');
+const fs = require('node:fs');
+const { createServer } = require('node:http');
+const { homedir } = require('node:os');
+const { join } = require('node:path');
+
+const origin = 'http://127.0.0.1:8123';
+const directory = join(homedir(), '.config', 'home-assistant');
+const credential = join(directory, 'cli.cred');
+const credentialName = 'home-assistant-cli';
+
+async function request(path, { token, form, json } = {}) {
+  const headers = {};
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (form) headers['Content-Type'] = 'application/x-www-form-urlencoded';
+  if (json) headers['Content-Type'] = 'application/json';
+
+  const response = await fetch(origin + path, {
+    method: form || json ? 'POST' : 'GET',
+    body: form ? new URLSearchParams(form) : json ? JSON.stringify(json) : undefined,
+    headers,
+    redirect: 'error',
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) throw new Error(`Home Assistant returned HTTP ${response.status}`);
+  return response;
+}
+
+function crypt(operation, input) {
+  const result = spawnSync('systemd-creds', [
+    operation, '--user', `--name=${credentialName}`, '-', '-',
+  ], { input, encoding: 'utf8' });
+  if (result.status !== 0) throw new Error(`Could not ${operation} the local Home Assistant credential`);
+  return result.stdout;
+}
+
+function saveCredential(value) {
+  const ciphertext = crypt('encrypt', JSON.stringify(value));
+  const staging = fs.mkdtempSync(join(directory, '.enroll-'));
+  try {
+    const temporary = join(staging, 'cli.cred');
+    fs.writeFileSync(temporary, ciphertext, { mode: 0o600 });
+    fs.linkSync(temporary, credential);
+  } finally {
+    fs.rmSync(staging, { recursive: true, force: true });
+  }
+}
+
+async function revokeToken(refreshToken) {
+  await request('/auth/revoke', { form: { token: refreshToken } });
+}
+
+async function enroll() {
+  if (fs.existsSync(credential)) throw new Error('Already enrolled. Run status or revoke the existing enrollment first.');
+  fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
+  await request('/');
+  crypt('encrypt', 'preflight');
+
+  const state = randomBytes(24).toString('base64url');
+  const verifier = randomBytes(48).toString('base64url');
+  const challenge = createHash('sha256').update(verifier).digest('base64url');
+  let clientId;
+  let redirectUri;
+  let handling = false;
+
+  await new Promise((resolve, reject) => {
+    const server = createServer(async (incoming, outgoing) => {
+      const url = new URL(incoming.url, clientId);
+      outgoing.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      outgoing.setHeader('Cache-Control', 'no-store');
+      if (handling || incoming.method !== 'GET' || url.pathname !== '/callback' || url.searchParams.get('state') !== state) {
+        outgoing.writeHead(404).end('No Home Assistant enrollment matches this request.');
+        return;
+      }
+      handling = true;
+      let refreshToken;
+      try {
+        const code = url.searchParams.get('code');
+        if (!code) throw new Error('Home Assistant authorization was declined');
+        const response = await request('/auth/token', { form: {
+          grant_type: 'authorization_code', client_id: clientId, redirect_uri: redirectUri,
+          code, code_verifier: verifier,
+        } });
+        const tokens = await response.json();
+        refreshToken = tokens.refresh_token;
+        if (!refreshToken) throw new Error('Home Assistant did not issue a refresh token');
+        await request('/api/', { token: tokens.access_token });
+        saveCredential({ clientId, refreshToken });
+        outgoing.end('Home Assistant CLI enrolled. You can close this tab.');
+        resolve();
+      } catch (error) {
+        if (refreshToken) {
+          try {
+            await revokeToken(refreshToken);
+          } catch {
+            console.error('Could not revoke the failed enrollment. Remove its session from your Home Assistant profile.');
+          }
+        }
+        outgoing.writeHead(500).end('Home Assistant CLI enrollment failed. Check the terminal for the result.');
+        reject(error);
+      } finally {
+        clearTimeout(timer);
+        server.close();
+      }
+    });
+    const timer = setTimeout(() => {
+      if (handling) return;
+      server.close();
+      reject(new Error('Home Assistant enrollment timed out'));
+    }, 10 * 60 * 1000);
+    server.once('error', (error) => {
+      clearTimeout(timer);
+      reject(error);
+    });
+    server.listen(0, '127.0.0.1', () => {
+      const localCallback = `http://127.0.0.1:${server.address().port}`;
+      clientId = `${localCallback}/home-assistant-cli`;
+      redirectUri = `${localCallback}/callback`;
+      const query = new URLSearchParams({
+        response_type: 'code', client_id: clientId, redirect_uri: redirectUri,
+        state, code_challenge: challenge, code_challenge_method: 'S256',
+      });
+      console.log('Open this URL in a browser on MAIN to authorize the shared CLI:');
+      console.log(`${origin}/auth/authorize?${query}`);
+    });
+  });
+  console.log('Home Assistant CLI enrolled.');
+}
+
+async function main() {
+  const [command, entity, ...extra] = process.argv.slice(2);
+  const usage = 'Usage: home-assistant enroll | status | revoke | state ENTITY | on ENTITY | off ENTITY';
+  if (command === '--help' || !command) {
+    console.log(usage);
+    return;
+  }
+  const withEntity = ['state', 'on', 'off'].includes(command);
+  if (extra.length || (!withEntity && (entity || !['enroll', 'status', 'revoke'].includes(command)))) {
+    throw new Error(usage);
+  }
+  if (withEntity && !/^[a-z0-9_]+\.[a-z0-9_]+$/.test(entity || '')) {
+    throw new Error('Supply a Home Assistant entity ID, such as switch.garden_light');
+  }
+  if (['on', 'off'].includes(command) && !/^(light|switch)\./.test(entity)) {
+    throw new Error('On and off accept light and switch entities');
+  }
+  if (command === 'enroll') return enroll();
+  if (!fs.existsSync(credential)) throw new Error('Home Assistant CLI is not enrolled. Run home-assistant enroll on MAIN.');
+  const { clientId, refreshToken } = JSON.parse(crypt('decrypt', fs.readFileSync(credential)));
+  if (command === 'revoke') {
+    await revokeToken(refreshToken);
+    fs.unlinkSync(credential);
+    console.log('Home Assistant CLI enrollment revoked.');
+    return;
+  }
+  const response = await request('/auth/token', { form: {
+    grant_type: 'refresh_token', client_id: clientId, refresh_token: refreshToken,
+  } });
+  const { access_token: token } = await response.json();
+  if (command === 'status') {
+    await request('/api/', { token });
+    console.log('Home Assistant API is reachable and authenticated.');
+    return;
+  }
+  if (command === 'state') {
+    const result = await request(`/api/states/${entity}`, { token });
+    console.log((await result.json()).state);
+    return;
+  }
+  const domain = entity.split('.')[0];
+  await request(`/api/services/${domain}/turn_${command}`, { token, json: { entity_id: entity } });
+  console.log(`Requested ${command} for ${entity}.`);
+}
+
+main().catch((error) => {
+  console.error(`home-assistant: ${error.message}`);
+  process.exitCode = 1;
+});

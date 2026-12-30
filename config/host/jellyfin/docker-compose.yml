@@ -16,7 +16,7 @@ services:
       - /mnt/Main/Videos/anime:/data/anime:ro
       - /mnt/Main/Videos/Movies:/data/movies:ro
     ports:
-      - "8096:8096"
+      - "0.0.0.0:8096:8096"
     restart: unless-stopped
     deploy:
       resources:

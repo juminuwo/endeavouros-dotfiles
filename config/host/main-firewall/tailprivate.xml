@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<zone>
+  <short>MAIN Tailscale</short>
+  <interface name="tailscale0"/>
+  <service name="ssh"/>
+  <port port="443" protocol="tcp"/>
+  <port port="8443" protocol="tcp"/>
+  <port port="8096" protocol="tcp"/>
+  <port port="18555" protocol="tcp"/>
+  <port port="18555" protocol="udp"/>
+</zone>

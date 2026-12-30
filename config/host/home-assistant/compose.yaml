@@ -1,0 +1,16 @@
+name: home-assistant
+
+services:
+  home-assistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.4@sha256:c3df3045f5b54ba0d889fe0f584284fb0c0feb249e2cfd93c1908e831d6cbfea
+    network_mode: host
+    restart: unless-stopped
+    stop_grace_period: 60s
+    environment:
+      TZ: Europe/London
+    volumes:
+      - type: bind
+        source: ${HOME}/services/home-assistant/config
+        target: /config
+        bind:
+          create_host_path: false

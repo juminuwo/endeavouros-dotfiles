@@ -54,6 +54,7 @@
     ~/.claude/skills/dotfiles-autoupdate: config/agent-skills/dotfiles-autoupdate
     ~/.claude/skills/job-market-tracker: config/agent-skills/job-market-tracker
     ~/.claude/skills/career-search: config/agent-skills/career-search
+    ~/.claude/skills/home-assistant: config/agent-skills/home-assistant
     ~/.agents/skills/research-first: config/agent-skills/research-first
     ~/.agents/skills/tech-wiki: config/agent-skills/tech-wiki
     ~/.agents/skills/update-projects: config/agent-skills/update-projects
@@ -71,6 +72,7 @@
     ~/.agents/skills/dotfiles-autoupdate: config/agent-skills/dotfiles-autoupdate
     ~/.agents/skills/job-market-tracker: config/agent-skills/job-market-tracker
     ~/.agents/skills/career-search: config/agent-skills/career-search
+    ~/.agents/skills/home-assistant: config/agent-skills/home-assistant
     # Agents — legacy Claude reads markdown (.claude/agents/*.md), Codex reads TOML
     # (.codex/agents/*.toml). Formats differ, so we maintain both. The Codex
     # version is generated from the markdown source and must be regenerated
@@ -97,6 +99,7 @@
     ~/.local/bin/career: config/bin/career
     ~/.local/bin/backup-hermes-restic: config/bin/backup-hermes-restic
     ~/.local/bin/hermes-notify-hook: config/bin/hermes-notify-hook
+    ~/.local/bin/home-assistant: config/bin/home-assistant
     ~/.local/bin/dotfiles-autoupdate: config/bin/dotfiles-autoupdate
     ~/.local/bin/project-switch: config/bin/project-switch
     ~/.local/bin/project-session: config/bin/project-session

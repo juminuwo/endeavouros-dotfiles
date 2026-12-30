@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<zone>
+  <short>Public</short>
+  <service name="dhcpv6-client"/>
+  <service name="mdns"/>
+  <rule family="ipv4"><source address="192.168.50.0/24"/><port port="8096" protocol="tcp"/><accept/></rule>
+  <rule family="ipv4"><source address="192.168.50.0/24"/><port port="8123" protocol="tcp"/><accept/></rule>
+  <rule family="ipv4"><source address="192.168.50.0/24"/><port port="53317" protocol="tcp"/><accept/></rule>
+  <rule family="ipv4"><source address="192.168.50.0/24"/><port port="59010" protocol="udp"/><accept/></rule>
+</zone>

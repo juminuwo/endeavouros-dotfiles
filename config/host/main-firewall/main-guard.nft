@@ -1,0 +1,31 @@
+# Reload atomically without flushing Docker, Tailscale or firewalld.
+destroy table inet main_guard
+table inet main_guard {
+  chain input {
+    type filter hook input priority -10; policy accept;
+    iifname "lo" accept
+    ct state established,related accept
+    # Restrict SSH even on bridges and if firewalld changes zones.
+    iifname != "tailscale0" tcp dport 22 drop
+    # Also cover userland Docker proxies and packets accepted by other chains.
+    iifname "tailscale0" tcp dport { 22, 443, 8096, 8443, 18555 } accept
+    iifname "tailscale0" udp dport 18555 accept
+    iifname "tailscale0" meta l4proto { tcp, udp } drop
+    iifname { "eno1", "wlan0" } ip saddr 192.168.50.0/24 tcp dport { 8096, 8123, 53317 } accept
+    tcp dport { 8096, 8123, 53317, 54321-54327 } drop
+    iifname { "eno1", "wlan0" } ip saddr 192.168.50.0/24 udp dport 59010 accept
+    udp dport 59010 drop
+  }
+  chain forward {
+    type filter hook forward priority -10; policy accept;
+    ct state established,related accept
+    # Leave container egress and isolation to Docker. Allow only Jellyfin inbound.
+    iifname "docker0" accept
+    iifname "br-*" accept
+    oifname "br-*" ct status dnat ct original proto-dst 8096 tcp dport 8096 iifname "tailscale0" accept
+    oifname "br-*" ct status dnat ct original proto-dst 8096 tcp dport 8096 iifname { "eno1", "wlan0" } ip saddr 192.168.50.0/24 accept
+    oifname "br-*" drop
+    oifname "docker0" drop
+    iifname { "eno1", "wlan0", "tailscale0" } drop
+  }
+}
