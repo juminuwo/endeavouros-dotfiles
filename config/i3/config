@@ -377,6 +377,11 @@ for_window [class="Pamac-manager"] floating enable
 for_window [window_role="About"] floating enable
 for_window [class="weather-popup"] floating enable, move position center
 
+# Route the hidden voice overlay before i3 lays out the workspace.
+exec_always --no-startup-id flock -n "$XDG_RUNTIME_DIR/i3-chatgpt-mini.lock" /usr/bin/python3 ~/.config/i3/scripts/hide-chatgpt-mini.py
+no_focus [class="^Chatgpt$" title="^ChatGPT$" window_role="^chatgpt-mini$"]
+for_window [class="^Chatgpt$" title="^ChatGPT$" window_role="^chatgpt-mini$"] move scratchpad
+
 for_window [class="Code"] border pixel 5
 for_window [class="Cursor"] border pixel 5
 for_window [class="com.mitchellh.ghostty"] border pixel 5
