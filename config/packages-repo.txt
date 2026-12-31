@@ -218,3 +218,5 @@ android-tools
 android-udev
 anki
 lftp
+ddcui
+openai-codex-voice

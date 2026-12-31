@@ -18,3 +18,4 @@ spacex-grok-build
 sunshine-bin
 xmousepasteblock
 wheelwizard
+chatgpt-desktop
