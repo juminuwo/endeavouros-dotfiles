@@ -1,0 +1,24 @@
+event:
+  name: Camera detection
+  description: Prepare playback links and start an indoor recording when both phones are away.
+  fields:
+    room:
+      name: Camera
+      required: true
+      selector:
+        select:
+          options: [Kitchen, Living room, Garden]
+    sensor:
+      name: Person sensor
+      required: true
+      selector:
+        entity:
+          domain: binary_sensor
+    timestamp:
+      name: Detection time in Unix seconds
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 4102444800
+          mode: box

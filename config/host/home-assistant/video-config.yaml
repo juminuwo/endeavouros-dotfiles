@@ -1,0 +1,3 @@
+indoor_video:
+camera:
+  - platform: indoor_video

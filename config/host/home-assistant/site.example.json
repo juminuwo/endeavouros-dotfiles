@@ -1,0 +1,9 @@
+{
+  "cameraPrefix": "Example House",
+  "entityPrefix": "example_house",
+  "phone": "example_phone",
+  "ssid": "EXAMPLE_HOME_WIFI",
+  "wired": "192.0.2.10",
+  "wireless": "192.0.2.11",
+  "hostname": "ha.example.invalid"
+}

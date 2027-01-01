@@ -5,9 +5,10 @@ Docker Compose runs Home Assistant Container with host networking for LAN discov
 ## First start
 
 ```sh
+mountpoint -q /mnt/Main && mkdir -p /mnt/Main/Videos/Security
 mkdir -p -m 700 "$HOME/services/home-assistant/config"
 cd ~/git/endeavouros-dotfiles/config/host/home-assistant
-docker compose up -d
+docker compose up -d home-assistant
 ```
 
 Open [Home Assistant on MAIN](http://localhost:8123) and create the owner account. From another LAN device, use MAIN's LAN address on port 8123. Keep that port off your router's port-forwarding list. MAIN must stay awake for automations to run.
@@ -89,3 +90,34 @@ docker compose logs --tail=100
 ```
 
 To roll back, restore the earlier image reference from Git and recover the matching pre-update backup. If the new release migrated data, reverting the image alone can leave it incompatible with the older version.
+
+## Indoor video on MAIN
+
+The repository has **example** addresses, camera names, notification targets and Tasker imports. MAIN uses private values in `~/services/home-assistant/site.json`. Keep that file backed up separately. It contains no passwords. To set up another host, copy `site.example.json` there as `site.json` and edit its values. The SSID field accepts letters, numbers, underscores, spaces and hyphens. Use the same home time zone for HA and the cameras.
+
+From this directory run `node render-site.cjs`. This creates `~/services/home-assistant/rendered` without changing the running service. Use the files **from that directory** for the following steps.
+
+1. Install the rendered `custom_components/indoor_video` in `/config/custom_components`. Merge `video-config.yaml` into the existing configuration, combining camera platform lists as needed.
+2. Merge the single automation in `video-automation.yaml` by ID into `/config/automations.yaml`. Preserve other automations. Verify the Reolink entities, household Wi-Fi presence sensor and mobile app target exist.
+3. From the repository directory run `bash install-clip-player.sh` to rebuild the private files and install the viewer and HLS library. Check the configuration before restarting HA.
+4. Use the [Tasker import instructions](tasker/README.md) with the rendered XML files. The phone needs its own authorised Tailscale and HA sessions.
+
+For first-time setup, provision the two Reolink integrations before generating Reostream settings, then start the bridge with `docker compose up -d reostream`.
+
+Reostream publishes RTSP on loopback port 8561. Its control and HTTP endpoints stay inside the container. Run `bash reostream-init.sh` only for initial provisioning or after a camera credential/address change. It regenerates the private TOML from the two HA Reolink entries and rotates the control password. Restart Reostream after regeneration. Keep the TOML outside Git.
+
+The HA container mounts only /mnt/Main/Videos/Security at /media/Security. The recorder creates shared MMDDYYYY subdirectories in Europe/London time. Files follow the Reolink pattern CAMERA-01-HHMMSS-HHMMSS.mp4. Quotas span dates per camera. To migrate old event files when no recording is active, run `docker compose exec -T home-assistant python -B - /config/custom_components/indoor_video <migrate-clips.py`. MAIN's shared filesystem allows other local users to read and modify files. Jellyfin does not mount this folder. HA accounts with media access can view clips. Remote playback requires connectivity to HA.
+
+The pre-install YAML copies have the .before-video suffix.
+
+Each room writes H.264 video only in up to 60-second MP4s while both trackers are away. Ongoing detection starts another segment. Returning home stops capture and retains already captured footage. Each writer reserves 96 MB against a 2,000,000,000 byte budget and removes oldest matching completed files before starting. Keep these folders dedicated to this recorder. The notification waits 45 seconds. Opening an unfinished clip polls for completion. Garden links use Home Assistant’s Reolink media browser to find the SD card clip containing the detection time in the camera’s local time zone (Europe/London). The clip player opens the matching camera with View live. Run `bash install-clip-player.sh` to deploy the panel and its local, checksum-pinned HLS player. Today’s recordings opens the current London date in the local Security directory or on the Garden SD card. Run `node test-clip.cjs` to check link handling.
+
+Run checks from this directory.
+
+```sh
+docker compose exec -T home-assistant python -B - /config/custom_components/indoor_video <test-video.py
+docker compose exec -T -w /config home-assistant python -B - <test-events.py
+journalctl --user -u indoor-video-check
+```
+
+To revert this installation, first compare both live YAML files with their .before-video copies and preserve any subsequent edits. Restore the prior automation and remove the indoor_video configuration and camera platform. Restart HA before stopping Reostream. Saved clips remain on disk.

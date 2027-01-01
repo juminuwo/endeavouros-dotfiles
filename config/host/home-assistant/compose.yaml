@@ -14,3 +14,21 @@ services:
         target: /config
         bind:
           create_host_path: false
+
+      - type: bind
+        source: /mnt/Main/Videos/Security
+        target: /media/Security
+        bind:
+          create_host_path: false
+
+  reostream:
+    image: ghcr.io/volttech21/reostream:0.2.23@sha256:09137eb3a58e6d12c4d1b3b2cdc2a80830bada4cbc53707f3d7d590b3c6a0e33
+    user: "1000:1000"
+    restart: unless-stopped
+    stop_grace_period: 45s
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:8561:8561"
+    volumes:
+      - ${HOME}/services/reostream:/data

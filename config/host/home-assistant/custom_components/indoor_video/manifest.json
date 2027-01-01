@@ -1,0 +1,8 @@
+{
+  "domain":"indoor_video",
+  "name":"Indoor video",
+  "version":"1.0.0",
+  "dependencies":["panel_custom","media_source","stream"],
+  "codeowners":[],
+  "documentation":"https://github.com/VoltTech21/reostream"
+}
