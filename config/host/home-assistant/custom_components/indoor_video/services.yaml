@@ -22,3 +22,27 @@ event:
           min: 0
           max: 4102444800
           mode: box
+watch_arrival:
+  name: Watch for returning phones
+  description: Share five-second router checks during the 90-second camera notification delay in Auto mode.
+check_arrival:
+  name: Check for returning phones
+  description: Refresh router presence before sending a pending camera alert in Auto mode.
+transition_filter:
+  name: Check day and night transition
+  description: Check whether a brief motion alert coincided with a camera mode change.
+  fields:
+    room:
+      name: Camera
+      required: true
+      selector:
+        select:
+          options: [Kitchen, Living room, Garage]
+    timestamp:
+      name: Unix seconds of detection or Garage clip start
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 4102444800
+          mode: box

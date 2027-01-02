@@ -24,7 +24,7 @@ for mode, wifi in product(["Home", "Away", "Auto", "unavailable"], ["home", "not
         person = trigger["variables"]["person_sensor"]
         template = jinja2.Template(sensor["state"])
         for p, m in product(["off","on"], repeat=2):
-            values.update({"sensor.camera_profile_state":state, person:p, person[:-6]+"motion":m})
+            values.update({"sensor.camera_profile_state":state, person:p, ("binary_sensor.living_room_zone_motion" if trigger["id"]=="Living room" else person[:-6]+"motion"):m})
             result = template.render(is_state=lambda k,v:values[k]==v).strip()
             assert result == str(state=="not_home" and "on" in (p,m))
 for p, changed, expected in [("on",1,"Person"),("off",4,"Person"),("off",1,"Motion")]:

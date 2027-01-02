@@ -64,13 +64,53 @@ def moving(before, after):
     return changed.sum() >= 0.009 * changed.size
 
 
-def watch(url, stopped, notify, root=ROOT, clock=monotonic):
+class InfraredCheck:
+    """Recognise an isolated colour/monochrome switch in a completed clip."""
+    def __init__(self):
+        self.samples = deque(maxlen=320)
+
+    def observe(self, now, frame, motion):
+        import numpy as np
+
+        # Sample the native H.264 chroma planes without a second frame resize.
+        # Neutral U and V are both 128. Unknown formats stay ambiguous.
+        colour = 1.0
+        if frame.format.name in ("yuv420p", "yuvj420p"):
+            levels = []
+            for plane in frame.planes[1:]:
+                if plane.line_size < plane.width:
+                    break
+                view = np.ndarray((plane.height, plane.width), dtype=np.uint8,
+                                  buffer=plane, strides=(plane.line_size, 1))
+                levels.append(float(np.abs(view[::16, ::16].astype(np.int16) - 128).mean()))
+            if len(levels) == 2:
+                colour = sum(levels) / 2
+        self.samples.append((now, colour, motion))
+
+    def isolated(self, started):
+        samples = list(self.samples)
+        if not samples or samples[0][0] > started - 2 or samples[-1][0] < started + 55:
+            return False
+        if any(b[0] - a[0] > 1 for a, b in zip(samples, samples[1:])):
+            return False
+        # Ambiguous colour or motion outside the settling period keeps the alert.
+        before = [c for t, c, _ in samples if started - 3 <= t < started - 1.5]
+        after = [c for t, c, _ in samples if t > started + 1.5]
+        if len(before) < 2 or not after:
+            return False
+        switched = ((max(before) < 0.5 and min(after) > 3) or
+                    (min(before) > 3 and max(after) < 0.5))
+        return switched and not any(m for t, _, m in samples if abs(t - started) > 1.5)
+
+
+def watch(url, stopped, notify, root=ROOT, clock=monotonic, isolated=None):
     """Sample four frames/s. Copy compressed packets straight to MP4 on motion."""
     if stopped.is_set():
         return
     import av
 
     buffer = PreRoll()
+    infrared = InfraredCheck()
     last_sample = last_motion = float("-inf")
     previous = None
     hit = False
@@ -97,6 +137,8 @@ def watch(url, stopped, notify, root=ROOT, clock=monotonic):
                         continue
                     sample = frame.to_ndarray(width=160, height=90, format="gray")
                     motion = previous is not None and moving(previous, sample)
+                    if isolated is not None:
+                        infrared.observe(now, frame, motion)
                     if motion and hit:
                         last_motion = now
                         if output is None:
@@ -108,6 +150,8 @@ def watch(url, stopped, notify, root=ROOT, clock=monotonic):
                     output.close()
                     output = None
                     finish(tmp, dest)
+                    if isolated is not None and not continuing and infrared.isolated(started):
+                        isolated(int(stamp.timestamp()))
                     continuing = pending = now - last_motion < 3
                 if output is None:
                     buffer.append(now, packet)
@@ -147,6 +191,7 @@ def watch(url, stopped, notify, root=ROOT, clock=monotonic):
 
 
 def setup_garage(hass, links):
+    quiet_switches = deque(maxlen=8)
     registry = er.async_get(hass)
     wake = asyncio.Event()
     stop = Event()
@@ -166,7 +211,7 @@ def setup_garage(hass, links):
             # The installed Tasker project accepts Garden/<key>/<timestamp>.
             # GarageInside is a reserved local key, never a Reolink entry ID.
             data = links(f"/security-clip/Garden/GarageInside/{stamp:%Y%m%d%H%M%S}")
-            hass.bus.async_fire("indoor_video_garage_motion", data)
+            hass.bus.async_fire("indoor_video_garage_motion", {**data, "clip_start": int(stamp.timestamp())})
 
     async def run():
         while True:
@@ -185,8 +230,11 @@ def setup_garage(hass, links):
                             continue
                         url = await async_get_stream_source(hass, entry.entity_id)
                         if url and away() and not stop.is_set():
-                            await asyncio.to_thread(watch, url, stop, lambda stamp:
-                                hass.loop.call_soon_threadsafe(detected, stamp))
+                            await asyncio.to_thread(
+                                watch, url, stop,
+                                lambda stamp: hass.loop.call_soon_threadsafe(detected, stamp),
+                                isolated=lambda key: hass.loop.call_soon_threadsafe(quiet_switches.append, key),
+                            )
                         break
             except Exception as err:
                 # Never log an authenticated stream URL.
@@ -210,3 +258,4 @@ def setup_garage(hass, links):
 
     async_track_state_change_event(hass, [PRESENCE], changed)
     hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, start)
+    return quiet_switches

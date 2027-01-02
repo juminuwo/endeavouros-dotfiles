@@ -29,5 +29,5 @@ template:
         delay_off: "00:00:02"
         state: >-
           {{ is_state('sensor.camera_profile_state', 'not_home') and
-             (is_state('binary_sensor.example_house_living_room_motion', 'on') or
+             (is_state('binary_sensor.living_room_zone_motion', 'on') or
               is_state('binary_sensor.example_house_living_room_person', 'on')) }}

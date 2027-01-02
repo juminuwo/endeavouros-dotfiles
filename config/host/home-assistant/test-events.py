@@ -12,6 +12,8 @@ async def main():
     video.async_register_panel = AsyncMock()
     video.capture = AsyncMock(return_value=None)
     video.setup_garage = Mock()
+    video.setup_arrivals = Mock()
+    video.setup_transitions = Mock()
     await video.async_setup(hass, {})
     video.async_register_panel.assert_any_await(
         hass, "camera", "house-camera-index", sidebar_title="Camera", sidebar_icon="mdi:cctv",

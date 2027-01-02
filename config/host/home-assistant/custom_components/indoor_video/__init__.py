@@ -8,6 +8,8 @@ from homeassistant.core import SupportsResponse
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from .recorder import capture, source, start, mark_motion, ROOT, ROOMS
 from .garage import setup_garage
+from .arrival import setup_arrivals
+from .transitions import setup_transitions
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -29,7 +31,9 @@ async def async_setup(hass, config):
     await async_register_panel(hass, "overview", "house-overview",
                                sidebar_title="Overview", sidebar_icon="mdi:home-outline",
                                module_url="/local/home-overview.js?v=3", embed_iframe=False)
-    setup_garage(hass, links)
+    quiet_switches = setup_garage(hass, links)
+    setup_arrivals(hass)
+    setup_transitions(hass, quiet_switches)
     active = {}
     def away():
         return hass.states.is_state("sensor.camera_profile_state", "not_home")

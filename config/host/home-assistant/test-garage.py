@@ -52,7 +52,7 @@ async def lifecycle():
     hass.bus.async_listen_once.side_effect = lambda name, fn: callbacks.update({name:fn})
     finished = Event()
     started = asyncio.Event()
-    def fake_stream(url, stop, notify):
+    def fake_stream(url, stop, notify, *, isolated):
         notify(garage.datetime.now(garage.UTC))
         hass.loop.call_soon_threadsafe(started.set)
         if stop.wait(2):
@@ -119,3 +119,19 @@ for n in range(120):
 buffer.append(12, Obj(is_keyframe=True, size=garage.BUFFER_LIMIT + 1))
 assert buffer.size == 0 and not buffer.packets
 print("Compressed payload cap and keyframe eviction passed")
+
+for before, after in [(0, 5), (5, 0)]:
+    check = garage.InfraredCheck()
+    for i in range(-20, 241):
+        check.samples.append((i / 4, before if i < 0 else after, i in (-1, 0)))
+    assert check.isolated(0)
+    check.samples.append((60.25, after, True))
+    assert not check.isolated(0)
+    check.samples.pop()
+    check.samples.append((62, after, False))
+    assert not check.isolated(0)
+for level in (0, 1, 5):
+    check = garage.InfraredCheck()
+    check.samples.extend((i / 4, level, i == 0) for i in range(-20, 241))
+    assert not check.isolated(0)
+print("Both IR switches, later movement, missing samples and unchanged modes passed")

@@ -1,6 +1,6 @@
 - id: reolink_person_alerts_while_away
   alias: Camera alerts while away
-  description: Send a Home Assistant push if the camera profile stays armed for 45 seconds after detection.
+  description: Send a Home Assistant push if the camera profile stays armed for 90 seconds after detection.
   triggers:
     - trigger: event
       event_type: indoor_video_garage_motion
@@ -49,10 +49,14 @@
             sensor: "{{ trigger.entity_id }}"
             timestamp: "{{ as_timestamp(trigger.to_state.last_changed) | int }}"
           response_variable: video
+    - action: indoor_video.watch_arrival
+      continue_on_error: true
     - wait_template: "{{ not is_state('sensor.camera_profile_state', 'not_home') }}"
-      timeout: "00:00:45"
+      timeout: "00:01:30"
     - condition: template
       value_template: "{{ not wait.completed }}"
+    - action: indoor_video.check_arrival
+      continue_on_error: true
     - condition: state
       entity_id: sensor.camera_profile_state
       state: not_home
@@ -66,6 +70,19 @@
           {% else %}
             {{ detection_type | default('Detection') }}
           {% endif %}
+    - if: "{{ alert_type == 'Motion' and camera_name in ['Kitchen', 'Living room', 'Garage'] }}"
+      then:
+        - action: indoor_video.transition_filter
+          continue_on_error: true
+          data:
+            room: "{{ camera_name }}"
+            timestamp: >-
+              {{ trigger.event.data.clip_start if camera_name == 'Garage'
+                 else as_timestamp(trigger.to_state.last_changed) }}
+          response_variable: transition
+        - if: "{{ transition is defined and transition.suppress | default(false) }}"
+          then:
+            - stop: Brief motion during a day or night switch
     - if: "{{ video is defined and video.clip is defined }}"
       then:
         - action: notify.mobile_app_example_phone
