@@ -14,7 +14,7 @@ async def test():
         return await real("ffmpeg", "-v", "error", "-f", "lavfi", "-i",
                           "testsrc2=size=320x240:rate=15", "-c:v", "libx264",
                           *args[args.index("-t"):])
-    for _, directory in recorder.ROOMS.values():
+    for directory in recorder.LABEL:
         with tempfile.TemporaryDirectory(dir=recorder.ROOT, prefix=".video-test-") as tmp:
             root = Path(tmp)
             label=recorder.LABEL[directory]

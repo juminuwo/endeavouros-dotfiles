@@ -1,0 +1,33 @@
+input_select:
+  camera_profile:
+    name: Camera profile
+    icon: mdi:shield-home-outline
+    options: [Auto, Home, Away]
+
+template:
+  - sensor:
+      - name: Camera profile state
+        unique_id: camera_profile_state
+        default_entity_id: sensor.camera_profile_state
+        state: >-
+          {% set mode = states('input_select.camera_profile') %}
+          {{ 'home' if mode == 'Home' else 'not_home' if mode == 'Away'
+             else states('sensor.household_wifi_presence') if mode == 'Auto'
+             else 'unknown' }}
+  - binary_sensor:
+      - name: Kitchen camera activity
+        unique_id: kitchen_camera_activity
+        default_entity_id: binary_sensor.kitchen_camera_activity
+        delay_off: "00:00:02"
+        state: >-
+          {{ is_state('sensor.camera_profile_state', 'not_home') and
+             (is_state('binary_sensor.kitchen_example_house_kitchen_motion', 'on') or
+              is_state('binary_sensor.kitchen_example_house_kitchen_person', 'on')) }}
+      - name: Living room camera activity
+        unique_id: living_room_camera_activity
+        default_entity_id: binary_sensor.living_room_camera_activity
+        delay_off: "00:00:02"
+        state: >-
+          {{ is_state('sensor.camera_profile_state', 'not_home') and
+             (is_state('binary_sensor.example_house_living_room_motion', 'on') or
+              is_state('binary_sensor.example_house_living_room_person', 'on')) }}

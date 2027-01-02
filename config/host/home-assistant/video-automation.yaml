@@ -1,14 +1,18 @@
 - id: reolink_person_alerts_while_away
-  alias: Reolink person alerts while away
-  description: Send a Home Assistant push if both phones stay away for 45 seconds after detection.
+  alias: Camera alerts while away
+  description: Send a Home Assistant push if the camera profile stays armed for 45 seconds after detection.
   triggers:
+    - trigger: event
+      event_type: indoor_video_garage_motion
+      id: Garage
+      variables:
+        detection_type: Motion
     - trigger: state
-      entity_id: binary_sensor.kitchen_example_house_kitchen_person
-      from: "off"
+      entity_id: binary_sensor.kitchen_camera_activity
       to: "on"
       id: Kitchen
       variables:
-        detection_type: Person
+        person_sensor: binary_sensor.kitchen_example_house_kitchen_person
     - trigger: state
       entity_id: binary_sensor.example_house_garden_person
       from: "off"
@@ -17,24 +21,24 @@
       variables:
         detection_type: Person
     - trigger: state
-      entity_id: binary_sensor.example_house_living_room_person
-      from: "off"
+      entity_id: binary_sensor.living_room_camera_activity
       to: "on"
       id: Living room
       variables:
-        detection_type: Person
+        person_sensor: binary_sensor.example_house_living_room_person
   conditions:
     - condition: state
-      entity_id: sensor.household_wifi_presence
+      entity_id: sensor.camera_profile_state
       state: not_home
   actions:
     - variables:
+        video: "{{ dict(trigger.event.data) if trigger is defined and trigger.id | default('') == 'Garage' else {} }}"
         camera_name: "{{ trigger.id if trigger is defined and trigger.id is defined else 'Camera alert test' }}"
         detection_time: >-
           {{ (as_local(trigger.to_state.last_changed) if trigger is defined
               and trigger.to_state is defined else now()).strftime('%H:%M:%S') }}
     - condition: state
-      entity_id: sensor.household_wifi_presence
+      entity_id: sensor.camera_profile_state
       state: not_home
     - if: "{{ trigger is defined and trigger.to_state is defined }}"
       then:
@@ -45,19 +49,29 @@
             sensor: "{{ trigger.entity_id }}"
             timestamp: "{{ as_timestamp(trigger.to_state.last_changed) | int }}"
           response_variable: video
-    - wait_template: "{{ not is_state('sensor.household_wifi_presence', 'not_home') }}"
+    - wait_template: "{{ not is_state('sensor.camera_profile_state', 'not_home') }}"
       timeout: "00:00:45"
     - condition: template
       value_template: "{{ not wait.completed }}"
     - condition: state
-      entity_id: sensor.household_wifi_presence
+      entity_id: sensor.camera_profile_state
       state: not_home
+    - variables:
+        alert_type: >-
+          {% if person_sensor is defined %}
+            {% set person = states[person_sensor] %}
+            {{ 'Person' if person is not none and
+               (person.state == 'on' or (person.state == 'off' and
+                person.last_changed >= trigger.to_state.last_changed)) else 'Motion' }}
+          {% else %}
+            {{ detection_type | default('Detection') }}
+          {% endif %}
     - if: "{{ video is defined and video.clip is defined }}"
       then:
         - action: notify.mobile_app_example_phone
           data:
             title: Camera detection at home
-            message: "{{ camera_name }} · Person at {{ detection_time }}"
+            message: "{{ camera_name }} · {{ alert_type }} at {{ detection_time }}"
             data:
               clickAction: "deep-link://tasker://assistantactions?task=HAClip&par1={{ video.clip }}"
               actions:
@@ -73,5 +87,5 @@
             entity_id: notify.example_phone
           data:
             title: Camera detection at home
-            message: "{{ camera_name }} · {{ detection_type | default('Detection') }} at {{ detection_time }}"
+            message: "{{ camera_name }} · {{ alert_type }} at {{ detection_time }}"
   mode: parallel

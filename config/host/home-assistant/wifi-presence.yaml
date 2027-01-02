@@ -1,0 +1,10 @@
+      - name: Household Wi-Fi Presence
+        unique_id: household_wifi_presence
+        default_entity_id: sensor.household_wifi_presence
+        state: >-
+          {% set phones = [states('device_tracker.pixel_7'),
+                           states('device_tracker.pixel_7_3'),
+                           states('device_tracker.pixel_9')] %}
+          {{ 'home' if 'home' in phones else
+             'not_home' if phones | reject('eq', 'not_home') | list | count == 0
+             else 'unknown' }}

@@ -9,6 +9,6 @@ test "$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)" = "QeE7+eC4fQ
 tar -xOf "$file" package/dist/hls.light.min.mjs > "$tmp/hls-1.7.5.js"
 tar -xOf "$file" package/LICENSE > "$tmp/hls-1.7.5.LICENSE.txt"
 node render-site.cjs
-for asset in "$tmp"/hls-1.7.5.* "$HOME/services/home-assistant/rendered/security-clip.js"; do
+for asset in "$tmp"/hls-1.7.5.* "$HOME/services/home-assistant/rendered/"{security-clip,camera-index,home-overview}.js; do
   docker compose cp "$asset" "home-assistant:/config/www/${asset##*/}"
 done

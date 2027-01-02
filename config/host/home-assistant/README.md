@@ -13,6 +13,30 @@ docker compose up -d home-assistant
 
 Open [Home Assistant on MAIN](http://localhost:8123) and create the owner account. From another LAN device, use MAIN's LAN address on port 8123. Keep that port off your router's port-forwarding list. MAIN must stay awake for automations to run.
 
+## Home overview
+
+The `/overview` panel uses the same rendered asset installer and integration as the Camera panel. Set the account’s default dashboard to Overview and keep the built-in Home panel at `/home` as a fallback. The light switches issue explicit on or off commands. Tap the rest of each tile for Home Assistant controls. The weather header uses household Wi-Fi presence, and the Cameras button opens `/camera`. The Home Assistant dark colour scheme applies only to this panel.
+
+## Camera profile
+
+Overview shows the selected camera profile and its effective armed state. Auto follows the household Wi-Fi sensor. Home disarms Home Assistant camera recordings and alerts, including the Garage monitor and pending notifications. Away arms them regardless of phone presence. The selection survives restarts until changed. This setting leaves manual live viewing, camera SD cards, household presence and garden lighting alone.
+
+Merge the rendered `camera-profile.yaml` entries into the existing input_select and template sections, keeping the household sensor. Both the recorder and automation use `sensor.camera_profile_state`. Only an explicit not_home value arms them. Each indoor Reolink supplies motion and person sensors. The combined signal stays on while either is active, with a two-second gap before clearing to avoid double triggers. The notification prefers Person if detected within the 45-second delay. A motion-only clip carries a user.ha_detection file attribute. Preserve extended attributes when moving recordings. Older untagged clips retain the Person label.
+
+## Away rules and Garage
+
+Merge the sensor in `wifi-presence.yaml` under the template sensor list. ASUSWRT tracks devices by network address. The Pixel 7 has two confirmed identities (main Wi-Fi and the garage extender). The Pixel 9 uses only its original identity. Enable the listed router trackers in HA and verify their actual entity IDs for each installation. In Auto, any home state disarms the cameras. Unknown or unavailable trackers prevent arming unless another tracker already establishes that someone is home. If Android changes its network address, recheck the mapping.
+
+The Garage ONVIF motion region reported on continuously. Its registry entry identifies the camera device even when its video profile changes. While armed, MAIN reads one H.264 stream, samples 160×90 greyscale images at up to four per second and checks for changes in two consecutive samples after compensating for brightness shifts. The same worker buffers five seconds of compressed video in memory, starting at a decodable keyframe. Keyframe spacing can extend the lead-in slightly. A cold start or the 4 MB packet limit can shorten it. The buffer exists only while armed and is discarded on disarm or disconnect. Motion writes the buffered packets followed by up to 60 seconds of video without audio. Links and filenames use the first frame’s time, while the notification delay begins at detection. Sustained movement continues into the next segment. The existing recorder handles storage, retention and naming. Garage clips use the Motion label and have their own 2 GB allowance.
+
+The reserved Garden/GarageInside link carries a UTC timestamp through the installed Tasker v4 validation. The clip panel decodes it locally, without a Reolink lookup. No phone reimport is needed. Run `docker compose exec -T -w /config home-assistant python -B - <test-garage.py` for isolated synthetic tests.
+
+## Camera sidebar
+
+The indoor_video integration registers `/camera` for signed-in users. Run `bash install-clip-player.sh` to install the rendered Camera and clip panels, and restart Home Assistant after updating the integration. The Camera page loads Reolink snapshots on entry. The Garage row has View live and Recordings. Loading the panel does not request a Garage preview. View live opens the camera dialog. Recordings opens the Reolink resolution picker for Garden and Doorbell. For Kitchen, Living Room and Garage it opens Media → Home Assistant recordings (no SD card) filtered by room. This displays YYYY/MM/DD folders and authenticated thumbnails with start time, duration and the Person or Motion trigger. The raw Local media directory retains the Reolink desktop export names. Browse recordings in the clip player opens the corresponding camera archive. Today’s recordings skips to the current date (low resolution for Garden).
+
+Sidebar visibility is per account. Edit the sidebar to hide Map, Energy and History without disabling their integrations.
+
 ## Daily use
 
 Run these from the Compose directory as needed.
@@ -98,7 +122,7 @@ The repository has **example** addresses, camera names, notification targets and
 From this directory run `node render-site.cjs`. This creates `~/services/home-assistant/rendered` without changing the running service. Use the files **from that directory** for the following steps.
 
 1. Install the rendered `custom_components/indoor_video` in `/config/custom_components`. Merge `video-config.yaml` into the existing configuration, combining camera platform lists as needed.
-2. Merge the single automation in `video-automation.yaml` by ID into `/config/automations.yaml`. Preserve other automations. Verify the Reolink entities, household Wi-Fi presence sensor and mobile app target exist.
+2. Merge the helpers in `camera-profile.yaml`. Merge the single automation in `video-automation.yaml` by ID into `/config/automations.yaml`. Preserve other automations. Verify the Reolink entities, household Wi-Fi presence sensor and mobile app target exist.
 3. From the repository directory run `bash install-clip-player.sh` to rebuild the private files and install the viewer and HLS library. Check the configuration before restarting HA.
 4. Use the [Tasker import instructions](tasker/README.md) with the rendered XML files. The phone needs its own authorised Tailscale and HA sessions.
 
@@ -110,7 +134,7 @@ The HA container mounts only /mnt/Main/Videos/Security at /media/Security. The r
 
 The pre-install YAML copies have the .before-video suffix.
 
-Each room writes H.264 video only in up to 60-second MP4s while both trackers are away. Ongoing detection starts another segment. Returning home stops capture and retains already captured footage. Each writer reserves 96 MB against a 2,000,000,000 byte budget and removes oldest matching completed files before starting. Keep these folders dedicated to this recorder. The notification waits 45 seconds. Opening an unfinished clip polls for completion. Garden links use Home Assistant’s Reolink media browser to find the SD card clip containing the detection time in the camera’s local time zone (Europe/London). The clip player opens the matching camera with View live. Run `bash install-clip-player.sh` to deploy the panel and its local, checksum-pinned HLS player. Today’s recordings opens the current London date in the local Security directory or on the Garden SD card. Run `node test-clip.cjs` to check link handling.
+Kitchen and Living Room write H.264 video only in up to 60-second MP4s while the camera profile is armed. Ongoing detection starts another segment. Disarming stops capture and retains already captured footage. Each writer reserves 96 MB against a 2,000,000,000 byte budget and removes oldest matching completed files before starting. Keep these folders dedicated to this recorder. The notification waits 45 seconds. Opening an unfinished clip polls for completion. Garden links use Home Assistant’s Reolink media browser to find the SD card clip containing the detection time in the camera’s local time zone (Europe/London). The clip player opens the matching camera with View live. Run `bash install-clip-player.sh` to deploy the panel and its local, checksum-pinned HLS player. Today’s recordings opens the current London date in the local Security directory or on the Garden SD card. Run `node test-clip.cjs` to check link handling.
 
 Run checks from this directory.
 

@@ -17,7 +17,7 @@ for(const key of Object.keys(example)){
 process.umask(0o077);
 const names = Object.keys(example);
 const pattern = new RegExp(Object.values(example).map(v=>v.replaceAll(".", "\\.")).join("|"),"g");
-const files = ["video-automation.yaml","video-config.yaml","security-clip.js","test-clip.cjs",
+const files = ["camera-profile.yaml","video-automation.yaml","video-config.yaml","security-clip.js","camera-index.js","home-overview.js","test-clip.cjs",
   "tasker/HAClip.js","tasker/foreground.js","tasker/build.cjs","tasker/test.cjs","tasker/test-foreground.cjs",
   ...fs.readdirSync(path.join(__dirname,"custom_components/indoor_video"))
     .filter(f=>/\.(py|json|yaml)$/.test(f)).map(f=>"custom_components/indoor_video/"+f)];

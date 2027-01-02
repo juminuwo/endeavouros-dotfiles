@@ -1,3 +1,18 @@
+const garageAnchor = "camera.garage_example_house_garage_inside_profile_1";
+
+// Some ONVIF cameras issue fresh profile tokens on reconnect. HA keeps
+// the previous entities as unavailable, even when the device is online.
+function garageCamera({states,entities}) {
+  const device = entities?.[garageAnchor]?.device_id;
+  return Object.keys(states).find(id => {
+    if (!id.startsWith("camera.") || !states[id].state ||
+        ["unknown","unavailable"].includes(states[id].state)) return false;
+    if (id === garageAnchor) return true;
+    if (device && entities[id]?.device_id) return entities[id].device_id === device;
+    return /^camera\.garage_example_house_garage_inside_(?:happytimesoft_ipcamera_)?profile_1(?:_\d+)?$/.test(id);
+  });
+}
+
 const cameras = {
   Kitchen: "camera.kitchen_video",
   "Living-Room": "camera.living_video",
@@ -29,9 +44,9 @@ function london(date) {
   return {folder:month+day+year, day:[year,month,day].join("|"), time:hour+minute+second};
 }
 const indoorRoot="media-source://media_source/local/Security";
-function todayLink(garden, today) {
+function todayLink(garden, today, room) {
   const ids=garden ? ["playlist,media-source://reolink/DAY|"+garden[1]+"|0|sub|"+today.day]
-    : [","+indoorRoot,","+indoorRoot+"/"+today.folder];
+    : ["playlist,media-source://indoor_video/"+room,"playlist,media-source://indoor_video/"+room+"/"+today.folder];
   return "/media-browser/browser/"+ids.map(encodeURIComponent).join("/");
 }
 
@@ -67,7 +82,7 @@ class SecurityClip extends HTMLElement {
     const [room,name]=id.split("/");
     const [,ymd,hms]=name.split("-");
     const at=london(new Date(seconds(ymd+hms)*1000));
-    const label=room==="Kitchen" ? "Example House Kitchen" : "Example House Living Room";
+    const label={Kitchen:"Example House Kitchen","Living-Room":"Example House Living Room",Garage:"Example House Garage Inside"}[room];
     const prefix=label+"-01-"+at.time+"-";
     const folder=indoorRoot+"/"+at.folder;
     for (let i=0; i<45 && current(); i++) {
@@ -83,7 +98,9 @@ class SecurityClip extends HTMLElement {
     }
   }
   async loadClip() {
-    const id = location.pathname.slice("/security-clip/".length);
+    // Decode the reserved local route accepted by the installed Tasker v4 project.
+    const id = location.pathname.slice("/security-clip/".length)
+      .replace(/^Garden\/GarageInside\/(\d{8})(\d{6})$/, "Garage/event-$1-$2-000000.mp4");
     if (this.current===id) return;
     this.disconnectedCallback();
     this.current = id;
@@ -99,24 +116,28 @@ class SecurityClip extends HTMLElement {
     this.style.cssText="display:block;box-sizing:border-box;padding:20px;background:#101419;color:white;height:100%;overflow:auto";
     this.append(nav,status);
     const garden = /^Garden\/([a-zA-Z0-9_-]+)\/(\d{14})$/.exec(id);
-    if (!garden && !/^(Kitchen|Living-Room)\/event-\d{8}-\d{6}-\d{6}\.mp4$/.test(id)) {
+    if (!garden && !/^(Kitchen|Living-Room|Garage)\/event-\d{8}-\d{6}-\d{6}\.mp4$/.test(id)) {
       status.textContent="Invalid recording link.";
       return;
     }
     const room=id.split("/")[0];
+    back.href="/media-browser/browser/"+encodeURIComponent("playlist,media-source://"+
+      (garden ? "reolink/CAM|"+garden[1]+"|0" : "indoor_video/"+room));
     const video=document.createElement("video");
     const live=document.createElement("button");
     live.textContent="View live";
     live.style.cssText="min-height:46px;padding:0 20px;border:none;border-radius:24px;background:#9cddff;color:#06283b;font:inherit;font-weight:600;cursor:pointer";
     live.onclick=()=>{
       video.pause();
-      this.dispatchEvent(new CustomEvent("hass-more-info",{bubbles:true,composed:true,detail:{entityId:cameras[room]}}));
+      const entityId = room === "Garage" ? garageCamera(this.ha) : cameras[room];
+      if (!entityId) { status.textContent="Garage camera unavailable"; return; }
+      this.dispatchEvent(new CustomEvent("hass-more-info",{bubbles:true,composed:true,detail:{entityId}}));
     };
     const today=document.createElement("a");
     today.textContent="Today’s recordings";
-    today.href=todayLink(garden,london(new Date()));
+    today.href=todayLink(garden,london(new Date()),room);
     today.style.cssText="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #9cddff;border-radius:24px;color:#9cddff;text-decoration:none";
-    today.onclick=()=>{video.pause();today.href=todayLink(garden,london(new Date()));};
+    today.onclick=()=>{video.pause();today.href=todayLink(garden,london(new Date()),room);};
     nav.append(live,today);
     const title=room.replace("-"," ");
     // HAClip v4 reserves year 0000 for a direct live view after VPN startup.

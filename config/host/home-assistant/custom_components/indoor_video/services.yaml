@@ -1,6 +1,6 @@
 event:
   name: Camera detection
-  description: Prepare playback links and start an indoor recording when both phones are away.
+  description: Prepare playback links and start an indoor recording when the camera profile is armed.
   fields:
     room:
       name: Camera
@@ -9,7 +9,7 @@ event:
         select:
           options: [Kitchen, Living room, Garden]
     sensor:
-      name: Person sensor
+      name: Activity sensor
       required: true
       selector:
         entity:

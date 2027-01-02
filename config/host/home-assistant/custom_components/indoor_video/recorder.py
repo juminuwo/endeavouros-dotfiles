@@ -2,13 +2,14 @@
 import asyncio
 from datetime import datetime, timedelta, UTC
 from pathlib import Path
+import os
 import re
 import subprocess
 from zoneinfo import ZoneInfo
 
 ROOT = Path("/media/Security")
 ROOMS = {"Kitchen": ("kitchen", "Kitchen"), "Living room": ("living", "Living-Room")}
-LABEL = {"Kitchen": "Example House Kitchen", "Living-Room": "Example House Living Room"}
+LABEL = {"Kitchen": "Example House Kitchen", "Living-Room": "Example House Living Room", "Garage": "Example House Garage Inside"}
 ZONE = ZoneInfo("Europe/London")
 LIMIT = 2_000_000_000
 RESERVE = 96_000_000
@@ -87,7 +88,7 @@ async def attempt_capture(url, dest, allowed, seconds):
                 await asyncio.wait([waiter], timeout=1)
         if proc.returncode and allowed():
             raise ConnectionError(f"FFmpeg exited {proc.returncode}")
-        await asyncio.to_thread(finish, tmp, dest)
+        return await asyncio.to_thread(finish, tmp, dest)
     finally:
         if proc.returncode is None:
             proc.kill()
@@ -110,3 +111,20 @@ def finish(tmp, dest):
     final.hardlink_to(tmp)
     tmp.unlink()
     return final
+
+
+def mark_motion(path):
+    # Keep the Reolink filename and avoid orphaned metadata files on rotation.
+    os.setxattr(path, "user.ha_detection", b"Motion", follow_symlinks=False)
+
+
+def detection_label(room, path):
+    if room == "Garage":
+        return "Motion"
+    try:
+        if os.getxattr(path, "user.ha_detection", follow_symlinks=False) == b"Motion":
+            return "Motion"
+    except OSError:
+        pass
+    # Existing indoor clips predate motion recording.
+    return "Person"
